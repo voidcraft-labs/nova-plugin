@@ -183,6 +183,11 @@ earlier Search order rules. It sorts by number, date and text in the chosen dire
 with missing values last. Check the cases a worker receives at the result
 limit.
 
+In a simple text Search field's starting value, keep `numeric(value)` when the
+saved rule turns fixed text, the user name, the worker ID, or the device ID
+into a number. Text that cannot be read as a number cannot satisfy an
+ordering comparison.
+
 A form that opens directly from one Android case list with a companion
 lookup can use `case-list-lookup-count()` in a question calculation. The
 formula counts distinct keys the companion returned, including keys that

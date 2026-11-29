@@ -191,8 +191,9 @@ the lookup. Verify the heading on the installed Android app.
 For an argument that adds two fixed whole numbers, read the active
 `configure_case_list` schema and keep both operands in the sum. Android
 normally sends the result as text. In the legacy reporting-domain mode it
-sends the saved addition, such as `1 + 2`. Check the intended worker mode
-with the companion app.
+sends the saved addition, such as `1 + 2` or `1+2`. Keep `compactSum`
+when an imported argument has it so the companion receives the same text
+in legacy mode. Check the intended worker mode with the companion app.
 
 An ordinary top-level device list can show cases whose direct `host`
 connection leads to a case with a matching text property. Use one equality

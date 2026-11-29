@@ -223,13 +223,13 @@ compare the current effective wording with any saved translation marked out
 of date. Review or replace it explicitly.
 
 In a standalone Web Apps menu that opens with Search, a calculated column
-can show one submitted text answer on the result's Details screen. Give the
+can show one submitted Search value on the result's Details screen. Give the
 column `notOnList: true`, a literal text expression for an ordinary case
-opening, and `searchResultDetail` with the offered text input's UUID. An
-unanswered prompt contributes empty text. A brought-in Details column may
-instead keep fixed text for Search results while using its original ordinary
-case text. Test answered and unanswered Search plus an ordinary opening of
-the same case.
+opening, and `searchResultDetail` with the Search field's UUID. A hidden Text
+field that Search matches by name can show its starting value. A missing value
+contributes empty text. A brought-in Details column may keep fixed text for
+Search results while using its original ordinary case text. Test a search
+with a value, one without it, and an ordinary opening of the same case.
 
 A brought-in Web Apps list can keep a Short calculated column that shows a
 text property from a row returned by its preceding inline Search. Edit the

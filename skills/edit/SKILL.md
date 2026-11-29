@@ -173,8 +173,17 @@ Web Apps enforces Search requirements and checks that read Search answers.
 A visible field’s requirement can also count the worker’s restored cases of
 one declared type. Use `count(cases('patient')) > 0` to require the field when
 the worker has a restored patient case. Check the rule with and without a
-case of that type. Keep project-space search matching and claims for a check
-in the connected project space.
+case of that type. A count can compare each case's Text property with its
+named relationship ID, as in
+`count(cases('patient', #case/standing = linked-record-id('household'))) > 0`.
+Keep project-space search matching and claims for a check in the connected
+project space.
+
+A Search filter can read one Text property by position, as in
+`row-value(device-record-at('patient', 2), #case/region)`. That position follows
+the worker's stored case order. In Preview, use a scenario with equal candidate
+values or too few cases to reach the position. Verify distinct values on the
+worker platform.
 
 Use `edit_search_filter` to order the cases the server returns. In a Search
 that opens on results for a single record type with no prompts, related
@@ -188,13 +197,19 @@ saved rule turns fixed text, the user name, the worker ID, or the device ID
 into a number. Text that cannot be read as a number cannot satisfy an
 ordering comparison.
 
+In a case operation, a whole-number answer plus `numeric(a Text answer)` can
+save the sum to a Text property. The sum is blank when the Text answer cannot
+be read as a number.
+
 A form that opens directly from one Android case list with a companion
 lookup can use `case-list-lookup-count()` in a question calculation. The
 formula counts distinct keys the companion returned, including keys that
 match no local row. No response leaves the value blank. An empty response
 gives zero. Test those cases on the installed app with the intended companion.
 The results heading can have its own worker wording on the menu that opens
-the lookup. Verify the heading on the installed Android app.
+the lookup. When it returns keys with fixed text before or after the record
+ID or text property, preserve the prefix or suffix in `resultKeyAffixes`.
+Verify the heading and a returned key on the installed Android app.
 For an argument that adds two fixed whole numbers, read the active
 `configure_case_list` schema and keep both operands in the sum. Android
 normally sends the result as text. In the legacy reporting-domain mode it
@@ -247,8 +262,9 @@ A single root Web Apps case list can select up to 101 cases when its only
 form closes them and returns to the app home. Test ordered selection and
 confirm which cases the submitted form closes. When its only form collects
 text answers, makes no case changes, and returns to the app home, the list
-can select up to 500 cases. Check the selected cases and confirm they remain
-unchanged after submission. Either form can use constant Hidden Values.
+can keep a larger published Web Apps limit. Preview opens up to 500 cases in
+one form. Check the selected cases and confirm they remain unchanged after
+submission. Either form can use constant Hidden Values.
 The maximum for other multiple-case workflows is 100.
 
 A text badge on a menu or form can have its own worker wording in each
@@ -262,10 +278,11 @@ initial owner is kept when the condition is false. Test both branches in
 the same saved workflow and check the other values the form saves.
 
 A brought-in survey can change the type of a case it creates in the same
-submission and replace one Text property with a required Date answer. Keep
-both questions at the top level of the form, and keep the date visible and
-required. The create has no authored ID or links. Test that the new case
-keeps its ID and stores the selected date under the new type.
+submission and replace one Text property with a Date answer. Keep both
+questions at the top level of the form. The create has no authored ID or
+links. A required Date stays visible. An optional Date clears the earlier
+Text value if it is blank or hidden. Test that the new case keeps its ID
+and stores the replacement under the new type.
 
 A form can update a declared worker property once for each entry in one
 ordinary repeating section. Save to the worker's record through one case
@@ -295,6 +312,17 @@ use Web Apps, review an ASCII root before changing submitted paths.
 Use the case change tools for case effects. A case change brought in from HQ
 can have a position among the form's questions. Keep that position while
 editing its effect, unless the worker workflow calls for a different order.
+A repeated create can intentionally share one case across all rows using
+`shareKeyAcrossRows: true` and a Text or Whole number answer outside the
+repeat. Test two rows with the same key and include zero for a Whole number.
+If a brought-in form closes an existing case before a keyed repeat creates it
+again, preserve the types and placement of both changes. The case keeps its
+closed status and receives the name and owner from the repeat.
+
+A brought-in survey may create one of two named types before either type has a
+case list. Preserve the type choice and the source’s editor label. For a
+choice kept under its original primary-type label, the create runs on every
+submission. Check the saved case type under both answers.
 
 An Android follow-up brought in from HQ can save the calendar date of a
 Date and time answer as the selected case’s external ID. With **Save only if
@@ -375,7 +403,8 @@ record IDs. On a single-select source with `kind: "available-cases"`, set
 stored text, such as `{property: "survey_ready", text: "yes"}`, to narrow choices
 across case types. Add `alternateText` to `propertyMatch` to accept a second
 stored value. Set `alternateProperty` when that value belongs to a different
-property. For a `cases` source restricted to one type, filter with
+property. Set `requireBoth: true` with two different properties and their
+stored values to require both matches. For a `cases` source restricted to one type, filter with
 `#row/status = 'open'`
 when the worker needs only open records. Filters cannot fetch more records or
 broaden access. Test a representative worker with the intended assignments.

@@ -86,6 +86,8 @@ fields marked Android-only in the group heading. Web Apps shows those values
 when they sit below the heading.
 Use one saved connection name for the grouping, such as `parent` or
 `site.parent`. A hyphen or period can appear after the first character.
+Set `grouping.key` to `case-type` when cases linked to different records of
+the same type should share a heading. Leaving it out groups by the linked record.
 
 For a saved app's case search, read `get_preview_search_settings` before
 choosing the Preview destination. Record team-confirmed settings with

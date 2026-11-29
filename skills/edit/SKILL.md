@@ -238,13 +238,14 @@ compare the current effective wording with any saved translation marked out
 of date. Review or replace it explicitly.
 
 In a standalone Web Apps menu that opens with Search, a calculated column
-can show one submitted Search value on the result's Details screen. Give the
-column `notOnList: true`, a literal text expression for an ordinary case
-opening, and `searchResultDetail` with the Search field's UUID. A hidden Text
-field that Search matches by name can show its starting value. A missing value
-contributes empty text. A brought-in Details column may keep fixed text for
-Search results while using its original ordinary case text. Test a search
-with a value, one without it, and an ordinary opening of the same case.
+can show one submitted Search value on the result's Details screen. Set
+`notOnList: true`, use a literal Text expression for an ordinary case opening,
+and point `searchResultDetail.inputUuid` to a visible Text, Date, Date range,
+Barcode or single-choice field. The field's request key must match its saved
+name. A hidden simple Text field with that same key can show its starting
+value. A missing value contributes empty text. Use `searchResultDetail.text`
+for fixed wording on Search results. Test a submitted value, an empty value,
+and an ordinary opening of the same case.
 
 A brought-in Web Apps list can keep a Short calculated column that shows a
 text property from a row returned by its preceding inline Search. Edit the

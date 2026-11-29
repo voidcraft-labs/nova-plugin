@@ -291,8 +291,16 @@ change. The same record receives the entries in order. An irrelevant answer
 leaves the earlier value in place, and a relevant blank clears it. Test an
 empty repeat and two entries with different answers.
 
-Keep the order and declared case type of each connection in a saved case
-write. A basic follow-up can save an answer through `parent` then `user`
+Preserve the connection name and any declared case type in an imported case
+write. An ordinary follow-up or the first manually selected case in Advanced
+Case Management can save an answer through a single `parent` or `user`
+connection whose destination type the app leaves open. Keep that destination
+open. The selected record supplies the linked case ID. Different records can
+lead to different case types. Check the saved value on each linked record
+in Preview. If the connection changes while the form is open, reopen it
+before submitting again.
+
+A basic follow-up can save an answer through `parent` then `user`
 when the starting record and both destinations have distinct declared
 ordinary case types.
 Test the complete route and a missing connection. Keep the exact spelling of

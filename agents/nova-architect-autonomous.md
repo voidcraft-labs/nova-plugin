@@ -93,7 +93,7 @@ saved data merely to make the check pass; respect the intended workflow and the
 user's authority for data changes.
 
 Case-backed choices offer records already available to the worker and save exact
-record IDs. A single-select source `{kind: "available-cases", status: "open"}`
+record IDs. Set `labelProperty` to display a stored property and `sortProperty` to order by a different one. Across case types, use keys the worker’s restored cases share. A single-select source `{kind: "available-cases", status: "open"}`
 offers only open records across the case types restored for that worker. With
 `status` omitted, closed records still on the device can appear. Use
 `propertyMatch: {property, text}` to require an exact stored property value

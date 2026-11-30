@@ -116,14 +116,16 @@ empty array for a flat list. Web Apps workers can collapse headings and keep
 their answers. Android shows the fields in order without the headings.
 
 Address search on Web Apps needs advanced case search and the Geocoder plan
-feature. Use a visible text or multiple-choice field to receive parts from an
+feature. Use a text or choice field to receive parts from an
 address field on the same Search screen. Choose the parts in order. A
 multiple-choice answer fills only when a label matches uniquely. Workers can
 change the suggested answer, and on Android they enter it themselves. Before
 removing the address field, reassign or clear its receivers. When replacing
 a receiver with `update_search_input`, keep
 `addressReceiver: {kind: "address", source, parts}` in its replacement body.
-Use the address field's UUID for `source`.
+On Android, a single-choice Search picker stops if a selected saved value matches two offered rows. Search filters can separate rows with the same value. Web Apps accepts repeated keys in its single-choice picker.
+
+Use the address field's UUID for `source`. A hidden text receiver can supply later Search fields. Web Apps writes a unique matching label’s zero-based position as the saved value on a single-choice receiver. The position can select a different option or clear the field. Explain that behavior when choosing the field and leave its saved values intact. A saved `-1` can select an answer when the address has no match. Fields sharing a subscription update together. Preserve its suffix when present because it keeps independently addressed fields apart.
 
 A visible text field brought in from HQ may carry
 `addressReceiver: {kind: "unsubscribed-topic", topic: "home||city"}`.
@@ -133,8 +135,7 @@ To fill it from an address, replace the subscription with an address
 field's UUID and the parts to try. To clear it, omit `addressReceiver`
 from the replacement body.
 
-A text Search field can match records in the project space through up to three
-successive parent links. Preserve the path when editing an existing field.
+A text Search field can match records through successive named case links. Preserve every link identifier and its order when editing the field.
 The field’s Nova name can change while its chosen property and path stay the same.
 Check similar-word matches or unresolved parent links in the actual project
 space. Use a current-case Search field when a formula needs the worker’s
@@ -145,7 +146,7 @@ with fixed text using greater than. Both platforms read the operands as
 numbers. Preserve both operands when retaining the calculation.
 
 A date Search field in Web Apps can match the exact stored date on a
-parent or grandparent record. Keep the field’s property and each parent link
+record reached through the saved case links. Keep the field’s property and each link
 when you change its name. Verify the returned case with different dates on
 the related record and the child. For a grandparent field, give the direct
 parent a different date too.
@@ -185,17 +186,20 @@ the worker's stored case order. In Preview, use a scenario with equal candidate
 values or too few cases to reach the position. Verify distinct values on the
 worker platform.
 
-Use `edit_search_filter` to order the cases the server returns. In a Search
-that opens on results for a single record type with no prompts, related
-records or separate order, one `indexed-fallback` rule replaces
-earlier Search order rules. It sorts by number, date and text in the chosen direction,
+Use `edit_search_filter` to order the cases the server returns. In a built-in Search, each `indexed-fallback` term replaces every earlier ordering term. Later terms and the separate order break ties. It sorts by number, date and text in the chosen direction,
 with missing values last. Check the cases a worker receives at the result
 limit.
 
-In a simple text Search field's starting value, keep `numeric(value)` when the
-saved rule turns fixed text, the user name, the worker ID, or the device ID
-into a number. Text that cannot be read as a number cannot satisfy an
-ordering comparison.
+When a Search calculation orders text, the worker reads both operands as
+numbers. All four ordering operators keep this behavior. For example, `'007' <= '7'`
+is true. A nonnumeric operand makes the comparison false. Use `numeric(value)`
+for an explicit conversion and `string-length(value)` for a character count.
+
+To copy a value from a restored record identified by a Text answer, use
+`row-value(device-records(record-id() = #form/source_id), stored-property('score'))`.
+A selected case value keeps its spelling when saved to a numeric property.
+A new Whole number or Decimal answer still has to be numeric. Use `if()` for
+two outcomes or `cond(condition, value, condition, value, fallback)` for several.
 
 In a case operation, a whole-number answer plus `numeric(a Text answer)` can
 save the sum to a Text property. The sum is blank when the Text answer cannot
@@ -340,6 +344,12 @@ changed**, compare that date with the ID when the form opened. Verify a
 change of time on the same day, a different day, and a hidden picker. A
 visible picker left untouched still saves its displayed date and minute
 when the worker leaves the screen.
+
+To copy a saved case value, use the property itself as the value. A restored
+numeric property can hold `007` or `blue` after a type change. A copy keeps
+those characters, including when a condition selects that case property in
+one branch and a fresh Number answer in the other. Use a numeric conversion
+when the app should calculate with the value.
 
 With **Save only if changed**, a direct Number answer to a Text case
 property compares numerically with the stored text. Entering `7` leaves a

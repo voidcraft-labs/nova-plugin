@@ -293,9 +293,10 @@ empty repeat and two entries with different answers.
 
 Preserve the connection name and any declared case type in an imported case
 write. An ordinary follow-up or the first manually selected case in Advanced
-Case Management can save an answer through a single `parent` or `user`
-connection whose destination type the app leaves open. Keep that destination
-open. The selected record supplies the linked case ID. Different records can
+Case Management can save an answer through a path of `parent`, `host` or `user`
+connections. When the app leaves the destination type open, set
+`fromLinkedRecord` and give the steps in order without type qualifiers.
+Each record in the worker’s opening snapshot supplies the next case ID. Different records can
 lead to different case types. Check the saved value on each linked record
 in Preview. If the connection changes while the form is open, reopen it
 before submitting again.

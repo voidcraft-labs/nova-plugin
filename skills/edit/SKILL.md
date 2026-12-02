@@ -120,9 +120,11 @@ feature. Use a text or choice field to receive parts from an
 address field on the same Search screen. Choose the parts in order. A
 standalone multiple-choice receiver fills when a label matches uniquely.
 Workers can change the suggested answer. On Android they enter it themselves.
-Before removing the address field, reassign or clear its receivers. When replacing
-a receiver with `update_search_input`, keep
-`addressReceiver: {kind: "address", source, parts}` in its replacement body.
+Before removing the address field, reassign or clear its receivers. When
+replacing a receiver with `update_search_input`, preserve the complete
+`addressReceiver` returned by `get_module` unless the builder changes
+the subscription. For a new active subscription, use
+`{kind: "address", source, parts}`.
 On Android, a single-choice Search picker stops if a selected saved value matches two offered rows. Search filters can separate rows with the same value. Web Apps accepts repeated keys in its single-choice picker.
 
 Use the address field’s UUID for `source`. A hidden text receiver can
@@ -139,13 +141,13 @@ Web Apps adds a value to the selection or assigns a position. Preserve saved
 values and each subscription’s suffix. Explain the result to the builder
 and check what the worker sees and submits.
 
-A visible text field brought in from HQ may carry
-`addressReceiver: {kind: "unsubscribed-topic", topic: "home||city"}`.
-That saved topic has no matching picker. The worker enters the answer
-normally. Keep the returned topic when replacing the rest of the field.
-To fill it from an address, replace the subscription with an address
-field's UUID and the parts to try. To clear it, omit `addressReceiver`
-from the replacement body.
+A receiver brought in from HQ can keep an inactive `unsubscribed` or
+`unsubscribed-topic` subscription. The worker edits a visible field as
+usual. A retained `address-clear` subscription clears its answer when the
+picker updates it. Keep each returned subscription and suffix during
+unrelated edits. To connect it to a picker, supply an active subscription
+with that picker’s UUID and the parts to try. To remove the subscription,
+omit `addressReceiver` from the replacement body.
 
 A text Search field can match records through successive named case links. Preserve every link identifier and its order when editing the field.
 The field’s Nova name can change while its chosen property and path stay the same.

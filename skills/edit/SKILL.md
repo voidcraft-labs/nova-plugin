@@ -267,14 +267,12 @@ An automatic Web Apps Search can use that value as the screen opens. The
 address box opens blank. A manual Search sends the receiving fields’ answers.
 Android skips the picker and its default.
 
-A single root Web Apps case list can select up to 101 cases when its only
-form closes them and returns to the app home. Test ordered selection and
-confirm which cases the submitted form closes. When its only form collects
-text answers, makes no case changes, and returns to the app home, the list
-can keep a larger published Web Apps limit. Preview opens up to 500 cases in
-one form. Check the selected cases and confirm they remain unchanged after
-submission. Either form can use constant Hidden Values.
-The maximum for other multiple-case workflows is 100.
+A Web Apps case list can set its several-case maximum from 1 through
+2,147,483,647. The default is 100. Use a follow-up or close workflow that
+works over the whole selection. Preview keeps selected records in their
+original order across pages. Automatic selection opens the form with all
+eligible cases when they fit and stays on the list when there are too many.
+Test the case changes and which cases are left open after submission.
 
 A text badge on a menu or form can have its own worker wording in each
 language. Read and update that wording unit to keep the badge's usual text

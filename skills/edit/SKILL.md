@@ -125,7 +125,19 @@ a receiver with `update_search_input`, keep
 `addressReceiver: {kind: "address", source, parts}` in its replacement body.
 On Android, a single-choice Search picker stops if a selected saved value matches two offered rows. Search filters can separate rows with the same value. Web Apps accepts repeated keys in its single-choice picker.
 
-Use the address field's UUID for `source`. A hidden text receiver can supply later Search fields. Web Apps writes a unique matching label’s zero-based position as the saved value on a single-choice receiver. The position can select a different option or clear the field. Explain that behavior when choosing the field and leave its saved values intact. A saved `-1` can select an answer when the address has no match. Fields sharing a subscription update together. Preserve its suffix when present because it keeps independently addressed fields apart.
+Use the address field’s UUID for `source`. A hidden text receiver can
+supply later Search fields. A single-choice receiver on its own in Web Apps
+takes the zero-based position of a uniquely matching label as the saved
+value. That position can select a different answer or clear the field. An
+unmatched address can select an option whose saved value is `-1`.
+
+Fields sharing a subscription update together. If any receiver is text,
+Web Apps sends the raw address component to every receiver. For a shared
+subscription of choice fields, it matches across the whole group. Repeated
+matching labels can clear both fields. The first receiver determines whether
+Web Apps adds a value to the selection or assigns a position. Preserve saved
+values and each subscription’s suffix. Explain the result to the builder
+and check what the worker sees and submits.
 
 A visible text field brought in from HQ may carry
 `addressReceiver: {kind: "unsubscribed-topic", topic: "home||city"}`.
@@ -270,9 +282,11 @@ Android skips the picker and its default.
 A Web Apps case list can set its several-case maximum from 1 through
 2,147,483,647. The default is 100. Use a follow-up or close workflow that
 works over the whole selection. Preview keeps selected records in their
-original order across pages. Automatic selection opens the form with all
-eligible cases when they fit and stays on the list when there are too many.
-Test the case changes and which cases are left open after submission.
+original order across pages. Automatic selection carries all eligible cases
+when they fit. In a case-first menu, the worker still chooses a form. With
+zero eligible cases, the worker sees an empty list. If the selection exceeds
+the maximum, Web Apps reports how many cases were eligible and stops before
+opening a form. Test the submitted case changes and which cases stay open.
 
 A text badge on a menu or form can have its own worker wording in each
 language. Read and update that wording unit to keep the badge's usual text
@@ -419,18 +433,26 @@ choices when appropriate, and retry. Do not add a temporary option or change
 saved data merely to make the check pass; respect the intended workflow and the
 user's authority for data changes.
 
-Case-backed choices offer records already available to the worker and save exact
-record IDs. Set `labelProperty` to display a stored property and `sortProperty` to order by a different one. Across case types, use keys the worker’s restored cases share. On a single-select source with `kind: "available-cases"`, set
-`status` to `open` or `closed` to filter the worker's restored records. Omit
-`status` to include both. Set `propertyMatch` to a property name and its exact
-stored text, such as `{property: "survey_ready", text: "yes"}`, to narrow choices
-across case types. Add `alternateText` to `propertyMatch` to accept a second
-stored value. Set `alternateProperty` when that value belongs to a different
-property. Set `requireBoth: true` with two different properties and their
-stored values to require both matches. For a `cases` source restricted to one type, filter with
-`#row/status = 'open'`
-when the worker needs only open records. Filters cannot fetch more records or
-broaden access. Test a representative worker with the intended assignments.
+Case-backed choices read records already available to the worker. Both
+`kind: "cases"` and single-select `kind: "available-cases"` save case IDs.
+Use `labelProperty` for the displayed property and `sortProperty` for the
+property that orders the choices. Omit the sort to keep the device’s order.
+
+Use `kind: "query"` when choices need a different saved value, a row
+expression or several selections across case types. Supply `rows`,
+`rowLabel`, and `rowValue`, with `rowSort` when order matters. For example,
+query the worker’s restored clinic and outpost records, display `case_name`,
+save `service_code`, and sort by `priority`. Use properties available on the
+records the query can reach.
+
+An `available-cases` source can filter `status` to `open` or `closed`.
+Omit it to include both. Use `propertyMatch: {property, text}` for an exact
+stored value across restored case types. Add `alternateText` for another
+value. Set `alternateProperty` if it belongs to a different property. With
+two properties and their values, set `requireBoth: true` to require both.
+A `cases` source names one type. Use `#row/status = 'open'` when workers
+should see only open records of that type.
+Filters only narrow the worker’s restore. Test a worker with representative assignments.
 For batch checklists, test selection, deselection, Back, and submission; inspect which
 existing records changed. A retained repeating row alone does not prove final
 checklist membership.

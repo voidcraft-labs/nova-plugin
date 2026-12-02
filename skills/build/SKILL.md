@@ -141,14 +141,26 @@ user's authority for data changes.
 
 When the worker needs a list in a particular order, give the first rule priority zero and add a second rule for ties. A calculation can decide the order without adding another column to Results. For example, compare an appointment number stored as text using whole numbers so appointment 2 comes before appointment 10. Give the calculation a worker-facing name if people should be able to pick it in Sort by. Try the list with both values in Preview.
 
-Case-backed choices offer records already available to the worker and save exact
-record IDs. Set `labelProperty` to display a stored property and `sortProperty` to order by a different one. Across case types, use keys the worker’s restored cases share. On a single-select source with `kind: "available-cases"`, set
-`status` to `open` or `closed` to filter the worker's restored records. Omit
-`status` to include both. Set `propertyMatch` to a property name and its exact
-stored text, such as `{property: "survey_ready", text: "yes"}`, to narrow choices
-across case types. For a `cases` source restricted to one type, filter with `#row/status = 'open'`
-when the worker needs only open records. Filters cannot fetch more records or
-broaden access. Test a representative worker with the intended assignments.
+Case-backed choices read records already available to the worker. Both
+`kind: "cases"` and single-select `kind: "available-cases"` save case IDs.
+Use `labelProperty` for the displayed property and `sortProperty` for the
+property that orders the choices. Omit the sort to keep the device’s order.
+
+Use `kind: "query"` when choices need a different saved value, a row
+expression or several selections across case types. Supply `rows`,
+`rowLabel`, and `rowValue`, with `rowSort` when order matters. For example,
+query the worker’s restored clinic and outpost records, display `case_name`,
+save `service_code`, and sort by `priority`. Use properties available on the
+records the query can reach.
+
+An `available-cases` source can filter `status` to `open` or `closed`.
+Omit it to include both. Use `propertyMatch: {property, text}` for an exact
+stored value across restored case types. Add `alternateText` for another
+value. Set `alternateProperty` if it belongs to a different property. With
+two properties and their values, set `requireBoth: true` to require both.
+A `cases` source names one type. Use `#row/status = 'open'` when workers
+should see only open records of that type.
+Filters only narrow the worker’s restore. Test a worker with representative assignments.
 For batch checklists, test selection, deselection, Back, and submission; inspect which
 existing records changed. A retained repeating row alone does not prove final
 checklist membership.

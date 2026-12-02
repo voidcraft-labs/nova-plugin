@@ -118,9 +118,9 @@ their answers. Android shows the fields in order without the headings.
 Address search on Web Apps needs advanced case search and the Geocoder plan
 feature. Use a text or choice field to receive parts from an
 address field on the same Search screen. Choose the parts in order. A
-multiple-choice answer fills only when a label matches uniquely. Workers can
-change the suggested answer, and on Android they enter it themselves. Before
-removing the address field, reassign or clear its receivers. When replacing
+standalone multiple-choice receiver fills when a label matches uniquely.
+Workers can change the suggested answer. On Android they enter it themselves.
+Before removing the address field, reassign or clear its receivers. When replacing
 a receiver with `update_search_input`, keep
 `addressReceiver: {kind: "address", source, parts}` in its replacement body.
 On Android, a single-choice Search picker stops if a selected saved value matches two offered rows. Search filters can separate rows with the same value. Web Apps accepts repeated keys in its single-choice picker.

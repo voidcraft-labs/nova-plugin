@@ -116,25 +116,40 @@ empty array for a flat list. Web Apps workers can collapse headings and keep
 their answers. Android shows the fields in order without the headings.
 
 Address search on Web Apps needs advanced case search and the Geocoder plan
-feature. Use a visible text or multiple-choice field to receive parts from an
+feature. Use a text or choice field to receive parts from an
 address field on the same Search screen. Choose the parts in order. A
-multiple-choice answer fills only when a label matches uniquely. Workers can
-change the suggested answer, and on Android they enter it themselves. Before
-removing the address field, reassign or clear its receivers. When replacing
-a receiver with `update_search_input`, keep
-`addressReceiver: {kind: "address", source, parts}` in its replacement body.
-Use the address field's UUID for `source`.
+standalone multiple-choice receiver fills when a label matches uniquely.
+Workers can change the suggested answer. On Android they enter it themselves.
+Before removing the address field, reassign or clear its receivers. When
+replacing a receiver with `update_search_input`, preserve the complete
+`addressReceiver` returned by `get_module` unless the builder changes
+the subscription. For a new active subscription, use
+`{kind: "address", source, parts}`.
+On Android, a single-choice Search picker stops if a selected saved value matches two offered rows. Search filters can separate rows with the same value. Web Apps accepts repeated keys in its single-choice picker.
 
-A visible text field brought in from HQ may carry
-`addressReceiver: {kind: "unsubscribed-topic", topic: "home||city"}`.
-That saved topic has no matching picker. The worker enters the answer
-normally. Keep the returned topic when replacing the rest of the field.
-To fill it from an address, replace the subscription with an address
-field's UUID and the parts to try. To clear it, omit `addressReceiver`
-from the replacement body.
+Use the address field’s UUID for `source`. A hidden text receiver can
+supply later Search fields. A single-choice receiver on its own in Web Apps
+takes the zero-based position of a uniquely matching label as the saved
+value. That position can select a different answer or clear the field. An
+unmatched address can select an option whose saved value is `-1`.
 
-A text Search field can match records in the project space through up to three
-successive parent links. Preserve the path when editing an existing field.
+Fields sharing a subscription update together. If any receiver is text,
+Web Apps sends the raw address component to every receiver. For a shared
+subscription of choice fields, it matches across the whole group. Repeated
+matching labels can clear both fields. The first receiver determines whether
+Web Apps adds a value to the selection or assigns a position. Preserve saved
+values and each subscription’s suffix. Explain the result to the builder
+and check what the worker sees and submits.
+
+A receiver brought in from HQ can keep an inactive `unsubscribed` or
+`unsubscribed-topic` subscription. The worker edits a visible field as
+usual. A retained `address-clear` subscription clears its answer when the
+picker updates it. Keep each returned subscription and suffix during
+unrelated edits. To connect it to a picker, supply an active subscription
+with that picker’s UUID and the parts to try. To remove the subscription,
+omit `addressReceiver` from the replacement body.
+
+A text Search field can match records through successive named case links. Preserve every link identifier and its order when editing the field.
 The field’s Nova name can change while its chosen property and path stay the same.
 Check similar-word matches or unresolved parent links in the actual project
 space. Use a current-case Search field when a formula needs the worker’s
@@ -145,7 +160,7 @@ with fixed text using greater than. Both platforms read the operands as
 numbers. Preserve both operands when retaining the calculation.
 
 A date Search field in Web Apps can match the exact stored date on a
-parent or grandparent record. Keep the field’s property and each parent link
+record reached through the saved case links. Keep the field’s property and each link
 when you change its name. Verify the returned case with different dates on
 the related record and the child. For a grandparent field, give the direct
 parent a different date too.
@@ -179,23 +194,31 @@ named relationship ID, as in
 Keep project-space search matching and claims for a check in the connected
 project space.
 
+Keep literal index keys on a saved Search order. A plain index key such as
+`status` reads the stored property. The record status reads its open or closed
+state. A request row with `kind: "match-all"` keeps its place and leaves the
+other filters in effect.
+
 A Search filter can read one Text property by position, as in
 `row-value(device-record-at('patient', 2), #case/region)`. That position follows
 the worker's stored case order. In Preview, use a scenario with equal candidate
 values or too few cases to reach the position. Verify distinct values on the
 worker platform.
 
-Use `edit_search_filter` to order the cases the server returns. In a Search
-that opens on results for a single record type with no prompts, related
-records or separate order, one `indexed-fallback` rule replaces
-earlier Search order rules. It sorts by number, date and text in the chosen direction,
+Use `edit_search_filter` to order the cases the server returns. In a built-in Search, each `indexed-fallback` term replaces every earlier ordering term. Later terms and the separate order break ties. It sorts by number, date and text in the chosen direction,
 with missing values last. Check the cases a worker receives at the result
 limit.
 
-In a simple text Search field's starting value, keep `numeric(value)` when the
-saved rule turns fixed text, the user name, the worker ID, or the device ID
-into a number. Text that cannot be read as a number cannot satisfy an
-ordering comparison.
+When a Search calculation orders text, the worker reads both operands as
+numbers. All four ordering operators keep this behavior. For example, `'007' <= '7'`
+is true. A nonnumeric operand makes the comparison false. Use `numeric(value)`
+for an explicit conversion and `string-length(value)` for a character count.
+
+To copy a value from a restored record identified by a Text answer, use
+`row-value(device-records(record-id() = #form/source_id), stored-property('score'))`.
+A selected case value keeps its spelling when saved to a numeric property.
+A new Whole number or Decimal answer still has to be numeric. Use `if()` for
+two outcomes or `cond(condition, value, condition, value, fallback)` for several.
 
 In a case operation, a whole-number answer plus `numeric(a Text answer)` can
 save the sum to a Text property. The sum is blank when the Text answer cannot
@@ -253,20 +276,19 @@ column wording without changing the calculation. Check the same case after
 Search and when opening the ordinary list. An ordinary opening has no Search
 value for that column.
 
-A brought-in manual Search can keep an address picker’s saved starting text
-when no other field receives its address, including a saved calculation that
-joins two fixed text pieces or adds the signed-in worker’s username after
-a fixed prefix. The picker opens blank. Test the request after choosing an
-address and check the other Search answers.
+Use the address picker’s `default` expression for its starting calculation.
+An automatic Web Apps Search can use that value as the screen opens. The
+address box opens blank. A manual Search sends the receiving fields’ answers.
+Android skips the picker and its default.
 
-A single root Web Apps case list can select up to 101 cases when its only
-form closes them and returns to the app home. Test ordered selection and
-confirm which cases the submitted form closes. When its only form collects
-text answers, makes no case changes, and returns to the app home, the list
-can keep a larger published Web Apps limit. Preview opens up to 500 cases in
-one form. Check the selected cases and confirm they remain unchanged after
-submission. Either form can use constant Hidden Values.
-The maximum for other multiple-case workflows is 100.
+A Web Apps case list can set its several-case maximum from 1 through
+2,147,483,647. The default is 100. Use a follow-up or close workflow that
+works over the whole selection. Preview keeps selected records in their
+original order across pages. Automatic selection carries all eligible cases
+when they fit. In a case-first menu, the worker still chooses a form. With
+zero eligible cases, the worker sees an empty list. If the selection exceeds
+the maximum, Web Apps reports how many cases were eligible and stops before
+opening a form. Test the submitted case changes and which cases stay open.
 
 A text badge on a menu or form can have its own worker wording in each
 language. Read and update that wording unit to keep the badge's usual text
@@ -292,11 +314,13 @@ leaves the earlier value in place, and a relevant blank clears it. Test an
 empty repeat and two entries with different answers.
 
 Preserve the connection name and any declared case type in an imported case
-write. An ordinary follow-up or the first manually selected case in Advanced
-Case Management can save an answer through a single `parent` or `user`
-connection whose destination type the app leaves open. Keep that destination
-open. The selected record supplies the linked case ID. Different records can
-lead to different case types. Check the saved value on each linked record
+write. Basic follow-up and close forms follow `parent`, `host` or `user`
+connections. In Advanced Case Management, the form’s own case or first
+manually selected case can also follow named connections. When the app leaves
+the destination type open, set `fromLinkedRecord` and give the steps in order
+without type qualifiers. Each record in the worker’s opening snapshot supplies
+the next case ID. Different records can lead to different case types. Check the
+saved value on each linked record
 in Preview. If the connection changes while the form is open, reopen it
 before submitting again.
 
@@ -339,6 +363,12 @@ changed**, compare that date with the ID when the form opened. Verify a
 change of time on the same day, a different day, and a hidden picker. A
 visible picker left untouched still saves its displayed date and minute
 when the worker leaves the screen.
+
+To copy a saved case value, use the property itself as the value. A restored
+numeric property can hold `007` or `blue` after a type change. A copy keeps
+those characters, including when a condition selects that case property in
+one branch and a fresh Number answer in the other. Use a numeric conversion
+when the app should calculate with the value.
 
 With **Save only if changed**, a direct Number answer to a Text case
 property compares numerically with the stored text. Entering `7` leaves a
@@ -405,18 +435,26 @@ choices when appropriate, and retry. Do not add a temporary option or change
 saved data merely to make the check pass; respect the intended workflow and the
 user's authority for data changes.
 
-Case-backed choices offer records already available to the worker and save exact
-record IDs. On a single-select source with `kind: "available-cases"`, set
-`status` to `open` or `closed` to filter the worker's restored records. Omit
-`status` to include both. Set `propertyMatch` to a property name and its exact
-stored text, such as `{property: "survey_ready", text: "yes"}`, to narrow choices
-across case types. Add `alternateText` to `propertyMatch` to accept a second
-stored value. Set `alternateProperty` when that value belongs to a different
-property. Set `requireBoth: true` with two different properties and their
-stored values to require both matches. For a `cases` source restricted to one type, filter with
-`#row/status = 'open'`
-when the worker needs only open records. Filters cannot fetch more records or
-broaden access. Test a representative worker with the intended assignments.
+Case-backed choices read records already available to the worker. Both
+`kind: "cases"` and single-select `kind: "available-cases"` save case IDs.
+Use `labelProperty` for the displayed property and `sortProperty` for the
+property that orders the choices. Omit the sort to keep the device’s order.
+
+Use `kind: "query"` when choices need a different saved value, a row
+expression or several selections across case types. Supply `rows`,
+`rowLabel`, and `rowValue`, with `rowSort` when order matters. For example,
+query the worker’s restored clinic and outpost records, display `case_name`,
+save `service_code`, and sort by `priority`. Use properties available on the
+records the query can reach.
+
+An `available-cases` source can filter `status` to `open` or `closed`.
+Omit it to include both. Use `propertyMatch: {property, text}` for an exact
+stored value across restored case types. Add `alternateText` for another
+value. Set `alternateProperty` if it belongs to a different property. With
+two properties and their values, set `requireBoth: true` to require both.
+A `cases` source names one type. Use `#row/status = 'open'` when workers
+should see only open records of that type.
+Filters only narrow the worker’s restore. Test a worker with representative assignments.
 For batch checklists, test selection, deselection, Back, and submission; inspect which
 existing records changed. A retained repeating row alone does not prove final
 checklist membership.

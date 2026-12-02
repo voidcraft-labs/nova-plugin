@@ -180,6 +180,11 @@ named relationship ID, as in
 Keep project-space search matching and claims for a check in the connected
 project space.
 
+Keep literal index keys on a saved Search order. A plain index key such as
+`status` reads the stored property. The record status reads its open or closed
+state. A request row with `kind: "match-all"` keeps its place and leaves the
+other filters in effect.
+
 A Search filter can read one Text property by position, as in
 `row-value(device-record-at('patient', 2), #case/region)`. That position follows
 the worker's stored case order. In Preview, use a scenario with equal candidate
@@ -257,11 +262,10 @@ column wording without changing the calculation. Check the same case after
 Search and when opening the ordinary list. An ordinary opening has no Search
 value for that column.
 
-A brought-in manual Search can keep an address picker’s saved starting text
-when no other field receives its address, including a saved calculation that
-joins two fixed text pieces or adds the signed-in worker’s username after
-a fixed prefix. The picker opens blank. Test the request after choosing an
-address and check the other Search answers.
+Use the address picker’s `default` expression for its starting calculation.
+An automatic Web Apps Search can use that value as the screen opens. The
+address box opens blank. A manual Search sends the receiving fields’ answers.
+Android skips the picker and its default.
 
 A single root Web Apps case list can select up to 101 cases when its only
 form closes them and returns to the app home. Test ordered selection and
@@ -296,12 +300,13 @@ leaves the earlier value in place, and a relevant blank clears it. Test an
 empty repeat and two entries with different answers.
 
 Preserve the connection name and any declared case type in an imported case
-write. An ordinary follow-up or the first manually selected case in Advanced
-Case Management can save an answer through a path of `parent`, `host` or `user`
-connections. When the app leaves the destination type open, set
-`fromLinkedRecord` and give the steps in order without type qualifiers.
-Each record in the worker’s opening snapshot supplies the next case ID. Different records can
-lead to different case types. Check the saved value on each linked record
+write. Basic follow-up and close forms follow `parent`, `host` or `user`
+connections. In Advanced Case Management, the form’s own case or first
+manually selected case can also follow named connections. When the app leaves
+the destination type open, set `fromLinkedRecord` and give the steps in order
+without type qualifiers. Each record in the worker’s opening snapshot supplies
+the next case ID. Different records can lead to different case types. Check the
+saved value on each linked record
 in Preview. If the connection changes while the form is open, reopen it
 before submitting again.
 

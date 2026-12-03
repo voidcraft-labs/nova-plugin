@@ -366,10 +366,15 @@ language. Read and update that wording unit to keep the badge's usual text
 as the fallback. For a shared form, check the badge on each menu that
 lists it.
 
-For a survey that creates one fresh case, use `ownerAfterCreate` on that
-same case change to assign a later owner when its condition holds. The
-initial owner is kept when the condition is false. Test both branches in
-the same saved workflow and check the other values the form saves.
+Use `rename` to name an existing case or to give a new case a different name
+after creation. Add `renameCondition` when only the rename depends on an
+answer. Other values in the same case change still save when the rename
+doesn't run.
+
+Use `ownerAfterCreate` to assign a later owner in the same create. Omit its
+`condition` for an unconditional assignment. When the condition is false,
+the create keeps its initial owner. Check both branches of a conditional
+rename or owner assignment in Preview and check the sibling case writes.
 
 A brought-in survey can change the type of a case it creates in the same
 submission and replace one Text property with a Date answer. Keep both

@@ -88,10 +88,16 @@ list returns to one-case selection, if the tile setting is on.
 In a grouped tile for an app that runs on Web Apps, place map locations and
 fields marked Android-only in the group heading. Web Apps shows those values
 when they sit below the heading.
-Use one saved connection name for the grouping, such as `parent` or
-`site.parent`. A hyphen or period can appear after the first character.
+Use a saved connection name such as `parent` or `site.parent`, or `*` to
+consider all direct connections. Use `grouping.predicates` for ordered
+connection tests and positions. A position of `1` picks the first connection
+remaining after earlier tests. Later tests check that connection. Use
+`compare-position` to compare the current position with a number. CommCare
+can evaluate `position()` and stops on `last()` in this selector. A case with
+more than one matching connection stops the Web Apps list.
 Set `grouping.key` to `case-type` when cases linked to different records of
-the same type should share a heading. Leaving it out groups by the linked record.
+the same type should share a heading. Use `relationship` to group by connection
+kind. Leaving out the key groups by the linked record.
 
 For a saved app's case search, read `get_preview_search_settings` before
 choosing the Preview destination. Record team-confirmed settings with
@@ -251,11 +257,12 @@ In a case operation, a whole-number answer plus `numeric(a Text answer)` can
 save the sum to a Text property. The sum is blank when the Text answer cannot
 be read as a number.
 
-A form that opens directly from one Android case list with a companion
-lookup can use `case-list-lookup-count()` in a question calculation. The
-formula counts distinct keys the companion returned, including keys that
-match no local row. No response leaves the value blank. An empty response
-gives zero. Test those cases on the installed app with the intended companion.
+Use `case-list-lookup-count()` in a form reached through one physical
+Android companion lookup selection. Each route to that form or a shared
+copy must reach the same lookup detail. The formula counts distinct keys
+the companion returned, including keys that match no local row. It stays
+blank when no lookup ran and gives zero for an empty response. Test those
+cases on the installed app with the intended companion.
 When the form is reached through more than one lookup, use
 `count(case-list-lookup-counts())` to count the results that are present.
 Use `case-list-lookup-counts(1)` or a later one-based position inside a
@@ -325,6 +332,15 @@ or choice field can show its submitted starting value. A missing value
 contributes empty text. Use `searchResultDetail.text`
 for fixed wording on Search results. Test a submitted value, an empty value,
 and an ordinary opening of the same case.
+
+For a plain column in standalone Web Apps Search, use
+`searchResultCalculation.expression` to combine the current record with more
+than one submitted answer in Results or Details. The ordinary `expression`
+continues to run outside Search. Refer to prompts as `#search/<name>` or
+`search('<prompt UUID>')`. Use `string(...)` for the submitted text and
+`count(...)` to distinguish an omitted answer. Keep the column and prompt
+identities when changing the formula. Verify it with a submitted value, a
+missing value, and an ordinary opening of the same case.
 
 A brought-in Web Apps list can keep a Short calculated column that shows a
 text property from a row returned by its preceding inline Search. Edit the
@@ -409,6 +425,18 @@ Use a supported ASCII name when the form runs in Web Apps. Android can
 write a supported non-ASCII name. A form can still read that connection
 from a restored record without writing it.
 
+In an Advanced open action, `relationshipQuestion` can refer to the UUID of
+a Text or Single choice question outside a repeat. The submitted value must
+be `child` or `extension`. When several links take their relationships
+from an answer, the last of those links supplies the new owner's initial
+value. Verify the connection and the owner together.
+
+Retain a brought-in case ID calculation and its relationship references.
+CommCare HQ can combine different date-time spellings into one saved ID.
+The worker can still select and update each written ID before syncing. In
+Preview, verify the follow-up on the written ID, then sync and check the
+received record.
+
 An ordinary Advanced follow-up can save a passive message to the selected case.
 A visible message contributes `OK`. When a condition hides the message, the
 previous value stays in place. Check both paths on the selected record. Use a
@@ -430,11 +458,13 @@ Use the case change tools for case effects. A case change brought in from HQ
 can have a position among the form's questions. Keep that position while
 editing its effect, unless the worker workflow calls for a different order.
 A repeated create can intentionally share one case across all rows using
-`shareKeyAcrossRows: true` and a Text or Whole number answer outside the
-repeat. Test two rows with the same key and include zero for a Whole number.
+`shareKeyAcrossRows: true` and a Text, Whole number, Date, Single choice or
+Hidden Value outside the repeat. Test two rows with the same key, and
+include zero for a Whole number and a leap day for a Date.
 If a brought-in form closes an existing case before a keyed repeat creates it
 again, preserve the types and placement of both changes. The case keeps its
-closed status and receives the name and owner from the repeat.
+closed status and receives the name and owner from the repeat. Properties
+that either operation writes independently keep their values.
 
 A brought-in survey may create one of two named types before either type has a
 case list. Preserve the type choice and the source’s editor label. For a

@@ -81,6 +81,10 @@ form or changing which forms the second menu lists.
 
 Use `configure_case_list` with `calculatedSorts` for a Default order rule that reads an independent value. Its priority is shared with the column rules. Keep the returned `calculatedSortUuids` for later edits. To change a rule, supply its `sortUuid` and its complete desired settings. To remove it, send the ID in `removeCalculatedSorts`. A hidden tile field can have a `sort.menuPosition` when its place among worker choices differs from its default priority. Independent choices follow the order of `calculatedSorts`. Check the worker’s order on two unequal values and a tie. Distance uses the worker’s location on Android.
 
+When `configure_case_selection` enables several-case selection, keep the
+Results tile setting. Web Apps shows the tile above forms again when the
+list returns to one-case selection, if the tile setting is on.
+
 In a grouped tile for an app that runs on Web Apps, place map locations and
 fields marked Android-only in the group heading. Web Apps shows those values
 when they sit below the heading.
@@ -108,16 +112,32 @@ permission. Saving also needs `nova.preview.search.write`. On
 `scope_missing`, name the permission the tool requested and let the person
 approve it through the MCP connection or choose an API key with that scope.
 
-Read `get_module` before changing Search. To arrange headings in one edit,
-use `configure_case_list.searchGroups` with ordered entries containing
+Read `get_module` before changing Search. Keep an existing parameter
+field’s exact `name`, including punctuation or internal spaces. Its UUID
+identifies the field in expressions. Its case property or relation path
+identifies what the field matches when it also filters cases. If HQ uses the
+same wording entry for a field label and a hint or error message, the later
+Search row supplies the wording. An imported heading caption can also read a
+hidden field’s hint, a generated check, another heading, or an app translation.
+Keep the wording source and preserve the field identities and row order unless
+the builder asks to change what workers see.
+
+To arrange headings in one edit, use `configure_case_list.searchGroups` with ordered entries containing
 `label` and `searchInputUuids`. Include each Search field once and keep the
-`groupUuid` of an existing heading so its translations follow it. Use an
-empty array for a flat list. Web Apps workers can collapse headings and keep
-their answers. Android shows the fields in order without the headings.
+`groupUuid` of an existing heading so its translations follow it. A blank
+`label` groups the fields without a collapse control in Web Apps. When a
+heading and field already share a worker label, keep that link by omitting
+`sharedLabelWith`. The later row supplies the shared wording. Nova keeps any hint saved on the heading when you rearrange the groups. Use the field UUID
+to link the wording and `null` to separate it. An empty `searchGroups` array
+makes a flat list. Android keeps the fields in order.
 
 Address search on Web Apps needs advanced case search and the Geocoder plan
-feature. Use a text or choice field to receive parts from an
-address field on the same Search screen. Choose the parts in order. A
+feature. Preserve `allowBlank` on an address picker when it is already set.
+In Web Apps, ticking it leaves the receiving answers as they were. A receiving
+choice field can show its blank checkbox as checked after another answer
+refreshes it. Use a text or choice field to receive parts from an address field
+on the same Search screen. Give a picker a name without hyphens if other
+fields will receive its answers. Choose the parts in order. A
 standalone multiple-choice receiver fills when a label matches uniquely.
 Workers can change the suggested answer. On Android they enter it themselves.
 Before removing the address field, reassign or clear its receivers. When
@@ -127,8 +147,9 @@ the subscription. For a new active subscription, use
 `{kind: "address", source, parts}`.
 On Android, a single-choice Search picker stops if a selected saved value matches two offered rows. Search filters can separate rows with the same value. Web Apps accepts repeated keys in its single-choice picker.
 
-Use the address field’s UUID for `source`. A hidden text receiver can
-supply later Search fields. A single-choice receiver on its own in Web Apps
+Use the address field’s UUID for `source`. A hidden text receiver can narrow
+Search or supply later Search fields according to its matching setting. A
+single-choice receiver on its own in Web Apps
 takes the zero-based position of a uniquely matching label as the saved
 value. That position can select a different answer or clear the field. An
 unmatched address can select an option whose saved value is `-1`.
@@ -216,6 +237,12 @@ for an explicit conversion and `string-length(value)` for a character count.
 
 To copy a value from a restored record identified by a Text answer, use
 `row-value(device-records(record-id() = #form/source_id), stored-property('score'))`.
+When an Android app brings in a Unicode property name from Advanced
+Case Management, keep the exact key when editing its write or any reads.
+Basic Case Management and Save to Case use ASCII property names. A form
+that writes a Unicode case property needs Android because Web Apps cannot
+open its generated form instance.
+
 A selected case value keeps its spelling when saved to a numeric property.
 A new Whole number or Decimal answer still has to be numeric. Use `if()` for
 two outcomes or `cond(condition, value, condition, value, fallback)` for several.
@@ -229,6 +256,19 @@ lookup can use `case-list-lookup-count()` in a question calculation. The
 formula counts distinct keys the companion returned, including keys that
 match no local row. No response leaves the value blank. An empty response
 gives zero. Test those cases on the installed app with the intended companion.
+When the form is reached through more than one lookup, use
+`count(case-list-lookup-counts())` to count the results that are present.
+Use `case-list-lookup-counts(1)` or a later one-based position inside a
+count guard. Positions describe the order of present results. A skipped
+lookup contributes no entry, and a returned result with zero keys
+contributes zero. A position does not tell you which list supplied it.
+
+An imported form may keep a computed opening value in the same
+session slot as companion results. Its formula uses
+`case-list-lookup-values()`. The opening value appears first as text, followed
+by the returned counts. Keep the opening value even when no companion is
+available. Web Apps keeps that value without the Android results.
+
 The results heading can have its own worker wording on the menu that opens
 the lookup. When it returns keys with fixed text before or after the record
 ID or text property, preserve the prefix or suffix in `resultKeyAffixes`.
@@ -239,6 +279,18 @@ normally sends the result as text. In the legacy reporting-domain mode it
 sends the saved addition, such as `1 + 2` or `1+2`. Keep `compactSum`
 when an imported argument has it so the companion receives the same text
 in legacy mode. Check the intended worker mode with the companion app.
+
+Use the active `configure_case_list` schema for lookup calculations. An
+argument's `formula` runs before choosing a case. Preserve its `uuid` on
+edits. A `resultFormula` runs on each available case and supplies the full
+matching key. Use it in place of `resultProperty` and `resultKeyAffixes`.
+Android can filter a custom tile list by those same keys. It only shows
+the result heading in a row layout.
+Keep the order and exact names of the lookup's rows. Android sends the
+last argument with a given name and checks fallback responses from first
+to last. Preserve saved spelling and evaluation controls on unrelated
+edits. To make an earlier argument active, choose the value it should send
+as part of the same edit.
 
 An ordinary top-level device list can show cases whose direct `host`
 connection leads to a case with a matching text property. Use one equality
@@ -263,10 +315,14 @@ of date. Review or replace it explicitly.
 In a standalone Web Apps menu that opens with Search, a calculated column
 can show one submitted Search value on the result's Details screen. Set
 `notOnList: true`, use a literal Text expression for an ordinary case opening,
-and point `searchResultDetail.inputUuid` to a visible Text, Date, Date range,
-Barcode or single-choice field. The field's request key must match its saved
-name. A hidden simple Text field with that same key can show its starting
-value. A missing value contributes empty text. Use `searchResultDetail.text`
+and point `searchResultDetail.inputUuid` to a Text, Date, Date range,
+Barcode, single-choice or multiple-choice field. When a worker selects several
+choices, Details shows their submitted values in question order separated by
+`#,#`. A prompt that matches a property on a related case uses that
+connection's request key. Keep the prompt's UUID on the column so its
+Details text follows that prompt when the builder renames it. A hidden Text
+or choice field can show its submitted starting value. A missing value
+contributes empty text. Use `searchResultDetail.text`
 for fixed wording on Search results. Test a submitted value, an empty value,
 and an ordinary opening of the same case.
 
@@ -289,6 +345,21 @@ when they fit. In a case-first menu, the worker still chooses a form. With
 zero eligible cases, the worker sees an empty list. If the selection exceeds
 the maximum, Web Apps reports how many cases were eligible and stops before
 opening a form. Test the submitted case changes and which cases stay open.
+
+When a create derives its case type from a worker’s answers, send
+`typeExpression` in place of `caseType`. Read the existing operation with
+`get_case_operations` before replacing it. For a formula that can return an
+unlisted type, keep its case-property writes as text. Check a known answer and
+an unlisted one in Preview. The unlisted case type does not add a definition
+to Case data.
+
+Use `retypeExpression` to calculate the type after a create or update.
+Keep `caseType` or `typeExpression` for the initial type and use
+`retypeCondition` when the new type only applies under a condition. Check
+in Preview that the case keeps its ID and that the other writes run even
+when the type stays the same. Values already saved remain with the case.
+A copy from another case also keeps the source spelling. A new numeric
+answer still needs to be a number.
 
 A text badge on a menu or form can have its own worker wording in each
 language. Read and update that wording unit to keep the badge's usual text
@@ -338,6 +409,14 @@ A visible message contributes `OK`. When a condition hides the message, the
 previous value stays in place. Check both paths on the selected record. Use a
 question when the record needs the text the worker enters.
 
+Use `submissionConfirmation` on the current form-update tool to set the
+Markdown receipt for a successful Web Apps submission. It follows the
+worker's account language and then the released app's default language.
+Each language can have different wording. Keep the receipt when changing
+the submit button or where the form goes afterward. For a shared form,
+check the last released entry with the same answer namespace, which
+supplies the receipt. Android shows its standard receipt.
+
 Keep the submitted answer root of a form brought in from HQ when editing
 its questions. A root with non-ASCII characters needs Android. If workers
 use Web Apps, review an ASCII root before changing submitted paths.
@@ -369,6 +448,10 @@ numeric property can hold `007` or `blue` after a type change. A copy keeps
 those characters, including when a condition selects that case property in
 one branch and a fresh Number answer in the other. Use a numeric conversion
 when the app should calculate with the value.
+
+A case changing type can keep existing text under a Date property. A case
+write whose condition is false leaves that value in place. A relevant Date
+answer replaces it, and an optional Date answer can save a blank value.
 
 With **Save only if changed**, a direct Number answer to a Text case
 property compares numerically with the stored text. Entering `7` leaves a
@@ -423,6 +506,11 @@ root and hidden value namespaces on ordinary wording edits.
 An HQ editing lock describes what an editor can change in that project space. Nova Project roles govern who can edit in Nova. On a reading refusal about a submitted name, use the stated recovery. An Android-only form can retain some names that Web Apps consumes as transactions.
 
 For a Search question with a date range, use `default: {from, to}` with inclusive ISO calendar dates when the dates should stay fixed. Use a text calculation when the worker supplies the dates. `get_module` returns that distinction. In a form check, pass both `name:from` and `name:to` when changing the range.
+If another field already uses the exact name of a bound, use `=from:name`
+or `=to:name` for that bound. Use `=blank:name` when a field already uses
+`name:blank` and the worker wants to search for blank. For a saved Search
+field name that needs quoting in a form expression, use the Search field ID
+with `search('<field UUID>')`.
 
 Inline choice starting values must contain only choices the question offers,
 or be blank. Nova checks returned branches and the app's record writers, including

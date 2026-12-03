@@ -87,7 +87,10 @@ and fictional records or place assignments within the isolated test session.
 Observe selection, record details, answers, submission effects and the next task.
 Selecting a record opens its Details where the list's step shows them; a parent
 case a basic menu asks for goes on at once. From Details, follow the offered
-`routeContinue` action; `routeBack` revisits the prior screen. In a sectioned
+`routeContinue` action. `routeBack` revisits the prior screen. On a several-case
+list, use `checkRecords` for the record IDs visible on each page. Page through
+the list, then use `continueSelection` to open the task for the checked records.
+In a sectioned
 form, `pageNext` and `pagePrevious` turn form pages; the offered `section`
 action also selects a page. Answer the current page before
 advancing. Investigate failed behavior through ordinary authoring tools, then
@@ -112,9 +115,11 @@ For a Search question with a date range, use `default: {from, to}` with inclusiv
 
 Plan how the worker enters each menu before adding Search. A child form can
 read the completed parent Search as `#search/<parent module id>/<prompt name>`
-and its own menu's answer as `#search/<prompt name>`. Check both answers
-through the actual route, including any other menu that lists the same form.
-On a route that never ran the parent Search, its answer is blank.
+and its own menu's answer as `#search/<prompt name>`. If a saved prompt name
+contains spaces or punctuation outside the reference syntax, use
+`search('<field UUID>')` with its Search field ID. Check both answers through
+the actual route, including any other menu that lists the same form. On a
+route that never ran the parent Search, its answer is blank.
 
 Search choices come from a Project table. Read `get_lookup_tables` before
 creating or reusing one, and use the actual column or detail selectors.

@@ -479,6 +479,13 @@ A repeated create can intentionally share one case across all rows using
 `shareKeyAcrossRows: true` and a Text, Whole number, Date, Single choice or
 Hidden Value outside the repeat. Test two rows with the same key, and
 include zero for a Whole number and a leap day for a Date.
+Older HQ registrations can use a case ID allocated at entry by an inactive
+Basic action. Preserve that action and the separate change that creates the
+case. In a case change, `new-case-id()` reads the registration’s own
+allocated ID and `new-case-id('episode')` reads the first allocated ID for
+that type. Keep the second argument when it names a specific case change
+that supplies the ID.
+
 If a brought-in form closes an existing case before a keyed repeat creates it
 again, preserve the types and placement of both changes. The case keeps its
 closed status and receives the name and owner from the repeat. Properties

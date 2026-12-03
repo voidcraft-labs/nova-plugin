@@ -287,7 +287,8 @@ by the returned counts. Keep the opening value even when no companion is
 available. Web Apps keeps that value without the Android results.
 
 The results heading can have its own worker wording on the menu that opens
-the lookup. When it returns keys with fixed text before or after the record
+the lookup. Keep an empty `resultHeading` when scores should appear under a
+blank heading. Omitting the setting turns off the score column. When it returns keys with fixed text before or after the record
 ID or text property, preserve the prefix or suffix in `resultKeyAffixes`.
 Verify the heading and a returned key on the installed Android app.
 For an argument that adds two fixed whole numbers, read the active

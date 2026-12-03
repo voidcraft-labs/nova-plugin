@@ -288,8 +288,9 @@ available. Web Apps keeps that value without the Android results.
 
 The results heading can have its own worker wording on the menu that opens
 the lookup. Keep an empty `resultHeading` when scores should appear under a
-blank heading. Omitting the setting turns off the score column. When it returns keys with fixed text before or after the record
-ID or text property, preserve the prefix or suffix in `resultKeyAffixes`.
+blank heading. Omitting the setting turns off the score column. The companion’s
+keys can match the record ID, name, or a property from any record type in the
+list. Keep fixed text before or after the key in `resultKeyAffixes`.
 Verify the heading and a returned key on the installed Android app.
 For an argument that adds two fixed whole numbers, read the active
 `configure_case_list` schema and keep both operands in the sum. Android
@@ -301,14 +302,17 @@ in legacy mode. Check the intended worker mode with the companion app.
 Use the active `configure_case_list` schema for lookup calculations. An
 argument's `formula` runs before choosing a case. Preserve its `uuid` on
 edits. A `resultFormula` runs on each available case and supplies the full
-matching key. Use it in place of `resultProperty` and `resultKeyAffixes`.
+matching key. A Search result can supply that row without also adding it to
+the worker’s restored cases. Use it in place of `resultProperty` and `resultKeyAffixes`.
 Android can filter a custom tile list by those same keys. It only shows
 the result heading in a row layout.
 Keep the order and exact names of the lookup's rows. Android sends the
 last argument with a given name and checks fallback responses from first
 to last. Preserve saved spelling and evaluation controls on unrelated
-edits. To make an earlier argument active, choose the value it should send
-as part of the same edit.
+edits. Imported `legacyText` carries a saved argument that ordinary Android
+skips because it cannot parse it as a calculation. The legacy reporting
+domain can still send that exact text. To make an earlier argument active,
+choose the value it should send as part of the same edit.
 
 An ordinary top-level device list can show cases whose direct `host`
 connection leads to a case with a matching text property. Use one equality

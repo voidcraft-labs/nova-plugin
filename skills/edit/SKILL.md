@@ -182,6 +182,16 @@ Check similar-word matches or unresolved parent links in the actual project
 space. Use a current-case Search field when a formula needs the worker’s
 answer.
 
+An ordinary case property keeps its name in a default Search filter, including
+a name that starts with `x_commcare_`. If the property is already saved on an
+imported filter, keep it when editing the filter’s value. Check the records
+that match before and after the edit.
+
+In a Web Apps menu that workers can reach only through Search, a long Details
+calculation can read the submitted Search answers. Keep the calculation’s
+Search-only setting and its fallback when editing it. Test a Search with the
+answer present and one where the worker leaves it blank.
+
 A visible text Search field's starting value can compare the worker name
 with fixed text using greater than. Both platforms read the operands as
 numbers. Preserve both operands when retaining the calculation.
@@ -425,11 +435,18 @@ Use a supported ASCII name when the form runs in Web Apps. Android can
 write a supported non-ASCII name. A form can still read that connection
 from a restored record without writing it.
 
-In an Advanced open action, `relationshipQuestion` can refer to the UUID of
-a Text or Single choice question outside a repeat. The submitted value must
-be `child` or `extension`. When several links take their relationships
-from an answer, the last of those links supplies the new owner's initial
-value. Verify the connection and the owner together.
+In an Advanced open action, `relationshipQuestion` can refer to the UUID of a
+Text, Single choice, Multiple choice or Hidden Value outside repeats. The
+submitted value must be `child` or `extension`. A Multiple choice question
+supplies one selected choice. CommCare HQ clears a relationship question inside
+a repeat when you save Case Management. A question outside repeats can still
+supply the relationship for every case opened by a repeated action.
+
+When several links take their relationships from an answer, the last of those
+links supplies the new case’s initial owner. A `child` answer assigns the
+worker and an `extension` answer leaves the case without an owner. An explicit
+owner saved by that action takes effect after creation. Verify the connections
+and owner together.
 
 Retain a brought-in case ID calculation and its relationship references.
 CommCare HQ can combine different date-time spellings into one saved ID.

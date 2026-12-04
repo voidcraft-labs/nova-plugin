@@ -650,8 +650,9 @@ and region, with the worker's initial language first. Set
 team chooses the worker separately for each destination.
 
 Keep the saved HTTP or HTTPS address of a brought-in navigation icon.
-On Android, binding a menu row with that address stops the displayed screen.
-Check the language, installation, and menu the worker reaches. Other languages
+On Android, binding a menu row with that address or preparing a case list’s
+Register action can stop the screen. Check the language, installation, and
+menu the worker reaches. Other languages
 in the same installation can use a packaged image. A builder can replace the
 address with an uploaded image.
 

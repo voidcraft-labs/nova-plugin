@@ -925,7 +925,8 @@ use external HQ case IDs, never Nova case row IDs. Preserve order and supply
 every required selection. A single-case argument needs one ID. Web Apps can
 receive several cases in the supplied order, and an ID can occur more than
 once. A menu’s checkbox limit applies when the worker chooses cases on that
-list. If the form lists case creations under `caseCreations.supplied`, also send
+list. Public HQ links change spaces in case IDs to plus signs. Use a case ID
+without spaces when sharing such a link. If the form lists case creations under `caseCreations.supplied`, also send
 `creations: [{operation_uuid, case_id}]` with a fresh external case ID for
 each supplied creation. A selected case's ID cannot also name a new case.
 

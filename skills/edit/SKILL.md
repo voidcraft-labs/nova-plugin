@@ -164,6 +164,15 @@ replacing a receiver with `update_search_input`, preserve the complete
 `addressReceiver` returned by `get_module` unless the builder changes
 the subscription. For a new active subscription, use
 `{kind: "address", source, parts}`.
+
+To let several address fields fill one answer, use `kind: "address-events"`.
+Each entry in `subscriptions` has `event: {kind: "picker", source}`, where
+`source` is the picker UUID. Use `before: ""` for the first entry,
+`before: " "` for the rest, and `trailingSpace: ""`. The ordered `parts`
+apply to every picker. When editing a receiver brought in from HQ, keep
+saved namespaces, inactive events, spacing and the suffix unless the
+builder changes the subscription.
+
 On Android, a single-choice Search picker stops if a selected saved value matches two offered rows. Search filters can separate rows with the same value. Web Apps accepts repeated keys in its single-choice picker.
 
 Use the address field’s UUID for `source`. A hidden text receiver can narrow

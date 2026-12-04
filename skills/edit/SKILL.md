@@ -257,6 +257,10 @@ When a Search calculation orders text, the worker reads both operands as
 numbers. All four ordering operators keep this behavior. For example, `'007' <= '7'`
 is true. A nonnumeric operand makes the comparison false. Use `numeric(value)`
 for an explicit conversion and `string-length(value)` for a character count.
+Use `normalize-space(value)` in a Search calculation to collapse runs of
+spaces, tabs, and line breaks and remove leading and trailing spaces.
+A saved owner exclusion can apply to Search alone. Keep its value separate
+from the assigned-list filter when the app uses different rules for them.
 
 To copy a value from a restored record identified by a Text answer, use
 `row-value(device-records(record-id() = #form/source_id), stored-property('score'))`.

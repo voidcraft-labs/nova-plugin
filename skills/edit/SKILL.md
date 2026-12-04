@@ -554,6 +554,11 @@ change of time on the same day, a different day, and a hidden picker. A
 visible picker left untouched still saves its displayed date and minute
 when the worker leaves the screen.
 
+A brought-in form can show `device-date()` in a Hidden Value's calculation.
+Keep that function when changing the surrounding logic. It preserves how
+CommCare reads the saved timestamp text. The Hidden Value can keep the clock
+in the submission while a separate case property receives only the date.
+
 To copy a saved case value, use the property itself as the value. A restored
 numeric property can hold `007` or `blue` after a type change. A copy keeps
 those characters, including when a condition selects that case property in

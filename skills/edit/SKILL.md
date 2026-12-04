@@ -171,7 +171,12 @@ Each entry in `subscriptions` has `event: {kind: "picker", source}`, where
 `before: " "` for the rest, and `trailingSpace: ""`. The ordered `parts`
 apply to every picker. When editing a receiver brought in from HQ, keep
 saved namespaces, inactive events, spacing and the suffix unless the
-builder changes the subscription.
+builder changes the subscription. Keep `eventName` and `otherSources` on a
+picker event when Nova returns them. These preserve which pickers can fill
+the field under the event aliases used in Web Apps. A saved
+`dormant-subscription` has no publisher. Keep its selector while editing
+unrelated settings, or replace the receiver if the builder wants a picker
+to fill it.
 
 On Android, a single-choice Search picker stops if a selected saved value matches two offered rows. Search filters can separate rows with the same value. Web Apps accepts repeated keys in its single-choice picker.
 
@@ -468,10 +473,12 @@ A basic follow-up can save an answer through `parent` then `user`
 when the starting record and both destinations have distinct declared
 ordinary case types.
 Test the complete route and a missing connection. Keep the exact spelling of
-an Advanced connection while the change stays in an Advanced open action.
+an imported connection while the change stays in Case Management.
+Generated Basic and Advanced connections can use a period in the name.
 Use a supported ASCII name when the form runs in Web Apps. Android can
 write a supported non-ASCII name. A form can still read that connection
-from a restored record without writing it.
+from a restored record without writing it. When moving a write into Save
+to Case, check that its name is valid in that editor before applying the edit.
 
 In an Advanced open action, `relationshipQuestion` can refer to the UUID of a
 Text, Single choice, Multiple choice or Hidden Value outside repeats. The

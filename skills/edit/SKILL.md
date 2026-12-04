@@ -640,8 +640,15 @@ An HQ editing lock describes what an editor can change in that project space. No
 Check the list's existing additional record types before changing them.
 A brought-in list may still let workers choose a type whose separate menu
 was renamed. Keep those choices if the workflow depends on them. HQ keeps
-the saved list when its Settings page has no selected additional type to
-send. If the page sends another selected type, HQ drops types it cannot show.
+the saved list when its Settings page sends no additional type. The picker
+may be hidden in that project space. If the page sends a selection, HQ drops
+types it cannot show.
+
+A standalone Search can request every type in the list and offer only its
+main type for workers to open. Keep the saved choice when editing Search.
+Use `setCaseSearchAdvanced.resultRecordTypes: "primary-only"` when the builder
+wants that behavior, or `null` to request the menu's usual choices. Check the
+project-space compatibility result before publishing an app with this setup.
 
 For a Search question with a date range, use `default: {from, to}` with inclusive ISO calendar dates when the dates should stay fixed. Use a text calculation when the worker supplies the dates. `get_module` returns that distinction. In a form check, pass both `name:from` and `name:to` when changing the range.
 If another field already uses the exact name of a bound, use `=from:name`

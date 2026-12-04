@@ -697,8 +697,8 @@ run the query and read its answers. Before adding a Search answer to a form,
 check which kind of entry opens it. In Preview, walk the form from the
 menu and check the cases available on that route.
 
-When changing advanced Search settings, omit `formsReadSearch` to keep the
-saved choice. On a case-list-first menu it stays saved for a later switch
+When using `setCaseSearchAdvanced`, pass `formsReadSearch: "keep"` to retain
+the saved choice. On a case-list-first menu it stays saved for a later switch
 to Search first or Results first. Use `null` when the builder wants to turn
 it off.
 

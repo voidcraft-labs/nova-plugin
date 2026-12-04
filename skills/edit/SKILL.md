@@ -530,6 +530,12 @@ allocated ID and `new-case-id('episode')` reads the first allocated ID for
 that type. Keep the second argument when it names a specific case change
 that supplies the ID.
 
+A case change that runs for each selected case can use
+`selected-case-row-id()` in a condition to update only the matching cases.
+A shared answer can still save to every selected case in the same form.
+Preserve separate name and owner conditions when editing a form brought in
+from HQ, and test a matching and a nonmatching case in the same submission.
+
 If a brought-in form closes an existing case before a keyed repeat creates it
 again, preserve the types and placement of both changes. The case keeps its
 closed status and receives the name and owner from the repeat. Properties

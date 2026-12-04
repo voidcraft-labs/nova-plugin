@@ -649,11 +649,11 @@ and region, with the worker's initial language first. Set
 `requiresPracticeWorker` when the installation needs practice data. The
 team chooses the worker separately for each destination.
 
-If a brought-in translation uses an HTTP or HTTPS navigation icon, keep its
-saved address for Web Apps. An Android installation whose menus display
-that icon cannot open the affected screen. Choose an installation with
-packaged icons or ask the builder which image should replace the address.
-Check each changed installation separately.
+Keep the saved HTTP or HTTPS address of a brought-in navigation icon.
+On Android, binding a menu row with that address stops the displayed screen.
+Check the language, installation, and menu the worker reaches. Other languages
+in the same installation can use a packaged image. A builder can replace the
+address with an uploaded image.
 
 Journey tests accept a configured worker language at start and a `language`
 action without clearing answers or repeat rows. Use the structured language

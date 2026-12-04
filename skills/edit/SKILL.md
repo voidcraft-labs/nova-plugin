@@ -105,9 +105,13 @@ Use a saved connection name such as `parent` or `site.parent`, or `*` to
 consider all direct connections. Use `grouping.predicates` for ordered
 connection tests and positions. A position of `1` picks the first connection
 remaining after earlier tests. Later tests check that connection. Use
-`compare-position` to compare the current position with a number. CommCare
-can evaluate `position()` and stops on `last()` in this selector. A case with
-more than one matching connection stops the Web Apps list.
+`compare-position` to compare the current position with a number. A
+`match-text` test can compare a connection value with literal text, another
+connection value, or a join. It can check equality, a prefix, a suffix or a
+substring. Use `text-present` to check for a nonempty value and `choose` to
+select a test based on another condition. CommCare can evaluate
+`position()` and stops if it evaluates `last()` in this selector. A case
+with more than one matching connection stops the Web Apps list.
 Set `grouping.key` to `case-type` when cases linked to different records of
 the same type should share a heading. Use `relationship` to group by connection
 kind. Leaving out the key groups by the linked record.

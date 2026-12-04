@@ -559,6 +559,12 @@ Keep that function when changing the surrounding logic. It preserves how
 CommCare reads the saved timestamp text. The Hidden Value can keep the clock
 in the submission while a separate case property receives only the date.
 
+Keep `device-datetime-default()` when editing a brought-in starting value
+that uses it. This preserves the original clock cast when the form opens.
+If a date-and-time Hidden Value calculates a clock in one branch and text in
+another, check both outcomes in Case Management. A direct native save can
+store the clock's day in one branch and the exact text in the other.
+
 To copy a saved case value, use the property itself as the value. A restored
 numeric property can hold `007` or `blue` after a type change. A copy keeps
 those characters, including when a condition selects that case property in

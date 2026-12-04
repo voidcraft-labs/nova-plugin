@@ -455,11 +455,11 @@ change. The same record receives the entries in order. An irrelevant answer
 leaves the earlier value in place, and a relevant blank clears it. Test an
 empty repeat and two entries with different answers.
 
-To transfer the submitting worker's record, set `owner` on its update and
-use `ownerCondition` if it should transfer only for some answers. Test both
-paths in Preview. The record should keep its ID and worker association, and
-the other saves should run in both paths. A transfer can affect who receives
-the record on their next sync.
+Use `rename` to change the case name of the submitting worker's record and
+`owner` to transfer its ownership. Use `renameCondition` and `ownerCondition`
+to gate each change independently. Test each path in Preview. The record
+keeps its ID and worker association, and other saves can run on either path.
+A transfer can affect who receives the record on their next sync.
 
 Keep a brought-in Advanced link tied to the same opening selection when
 the form changes that record's type. Preserve the link's saved type label.

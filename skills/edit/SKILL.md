@@ -691,6 +691,12 @@ field with no known type is text. An inline search under a chosen parent
 needs the real case relationship in its results. A text column named
 `index` cannot supply that relationship. Use a native check for these results.
 
+An Advanced form can select cases from the worker’s device while its menu
+keeps inline Search settings. A Basic form that uses that menu’s list can
+run the query and read its answers. Before adding a Search answer to a form,
+check which kind of entry opens it. In Preview, walk the form from the
+menu and check the cases available on that route.
+
 Read the table definition before editing records that use row details or
 repeated values. Keep the returned column and detail IDs, types, exact text
 and occurrence order. Use `get_lookup_table_rows` with `readerPage` at

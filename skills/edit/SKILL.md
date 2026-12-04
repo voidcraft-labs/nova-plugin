@@ -678,6 +678,9 @@ Register action can stop the screen. Check the language, installation, and
 menu the worker reaches. Other languages
 in the same installation can use a packaged image. A builder can replace the
 address with an uploaded image.
+When editing image settings, keep a returned image reference unless the
+builder asks to replace it. HQ can reuse a published icon in a question,
+choice, case image or lookup button.
 
 Journey tests accept a configured worker language at start and a `language`
 action without clearing answers or repeat rows. Use the structured language

@@ -531,7 +531,8 @@ that type. Keep the second argument when it names a specific case change
 that supplies the ID.
 
 A case change that runs for each selected case can use
-`selected-case-row-id()` in a condition to update only the matching cases.
+`selected-case-row-id()` in a condition to update only the matching cases,
+or use it as the value to save each selected case’s ID on its own record.
 A shared answer can still save to every selected case in the same form.
 Preserve separate name and owner conditions when editing a form brought in
 from HQ, and test a matching and a nonmatching case in the same submission.

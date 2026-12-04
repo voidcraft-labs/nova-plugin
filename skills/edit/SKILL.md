@@ -43,6 +43,13 @@ reads the table's name column and `instance('locations')/locations/location/name
 reads the worker's places. Preserve the source shown by the field read when
 editing the formula.
 
+For menu media, use `set_menu_media` with only the slots you want to change.
+For example, send `icon` alone when the tile should keep its spoken label,
+including a recording address saved in HQ. Send null for a slot to clear the
+shared file or restore the shared file for the selected language. Use
+`useDefaultFile.icon` or `useDefaultFile.audioLabel` to use the default file
+across worker languages while keeping the translations available for later.
+
 When the request refers to a document already in the Project's library, use
 `list_media_assets` with a focused `query` and optional `kind`, then `read_source`
 against the same `work_id` or `app_id`. Prefer the returned asset id over an

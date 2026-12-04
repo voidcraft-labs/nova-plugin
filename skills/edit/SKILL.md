@@ -88,6 +88,12 @@ form or changing which forms the second menu lists.
 
 Use `configure_case_list` with `calculatedSorts` for a Default order rule that reads an independent value. Its priority is shared with the column rules. Keep the returned `calculatedSortUuids` for later edits. To change a rule, supply its `sortUuid` and its complete desired settings. To remove it, send the ID in `removeCalculatedSorts`. A hidden tile field can have a `sort.menuPosition` when its place among worker choices differs from its default priority. Independent choices follow the order of `calculatedSorts`. Check the worker’s order on two unequal values and a tie. Distance uses the worker’s location on Android.
 
+For a fixed tile that came from CommCare HQ, keep each order rule on its
+existing column when editing its priority or comparison. Several source
+rules can use the same displayed value. The worker may see the arrow on
+an earlier tile slot. Check Preview's default order and each affected
+choice in Sort by after editing the priorities.
+
 When `configure_case_selection` enables several-case selection, keep the
 Results tile setting. Web Apps shows the tile above forms again when the
 list returns to one-case selection, if the tile setting is on.
@@ -431,6 +437,13 @@ change. The same record receives the entries in order. An irrelevant answer
 leaves the earlier value in place, and a relevant blank clears it. Test an
 empty repeat and two entries with different answers.
 
+Keep a brought-in Advanced link tied to the same opening selection when
+the form changes that record's type. Preserve the link's saved type label.
+Check the selected ID and the later Case Management writes after submitting
+in Preview. For a guarded worker update, test both paths through the guard.
+An omitted answer can leave the earlier value while a relevant blank clears
+it.
+
 Preserve the connection name and any declared case type in an imported case
 write. Basic follow-up and close forms follow `parent`, `host` or `user`
 connections. In Advanced Case Management, the form’s own case or first
@@ -635,6 +648,12 @@ one profile. Supply structured app language identities, including any script
 and region, with the worker's initial language first. Set
 `requiresPracticeWorker` when the installation needs practice data. The
 team chooses the worker separately for each destination.
+
+If a brought-in translation uses an HTTP or HTTPS navigation icon, keep its
+saved address for Web Apps. An Android installation whose menus display
+that icon cannot open the affected screen. Choose an installation with
+packaged icons or ask the builder which image should replace the address.
+Check each changed installation separately.
 
 Journey tests accept a configured worker language at start and a `language`
 action without clearing answers or repeat rows. Use the structured language

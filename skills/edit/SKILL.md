@@ -637,6 +637,12 @@ root and hidden value namespaces on ordinary wording edits.
 
 An HQ editing lock describes what an editor can change in that project space. Nova Project roles govern who can edit in Nova. On a reading refusal about a submitted name, use the stated recovery. An Android-only form can retain some names that Web Apps consumes as transactions.
 
+Check the list's existing additional record types before changing them.
+A brought-in list may still let workers choose a type whose separate menu
+was renamed. Keep those choices if the workflow depends on them. HQ keeps
+the saved list when its Settings page has no selected additional type to
+send. If the page sends another selected type, HQ drops types it cannot show.
+
 For a Search question with a date range, use `default: {from, to}` with inclusive ISO calendar dates when the dates should stay fixed. Use a text calculation when the worker supplies the dates. `get_module` returns that distinction. In a form check, pass both `name:from` and `name:to` when changing the range.
 If another field already uses the exact name of a bound, use `=from:name`
 or `=to:name` for that bound. Use `=blank:name` when a field already uses

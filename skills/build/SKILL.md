@@ -87,7 +87,10 @@ and fictional records or place assignments within the isolated test session.
 Observe selection, record details, answers, submission effects and the next task.
 Selecting a record opens its Details where the list's step shows them; a parent
 case a basic menu asks for goes on at once. From Details, follow the offered
-`routeContinue` action. `routeBack` revisits the prior screen. On a several-case
+`routeContinue` action. `routeBack` revisits the prior screen. Choose a
+Details tab with `detailTab`. A tab that lists records returns the row
+identities and displayed fields under `records`. Use `page` to advance
+the offset when the tab has more rows. On a several-case
 list, use `checkRecords` for the record IDs visible on each page. Page through
 the list, then use `continueSelection` to open the task for the checked records.
 In a sectioned

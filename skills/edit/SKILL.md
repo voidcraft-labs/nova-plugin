@@ -197,6 +197,12 @@ worker groups with `count(worker-groups())` and places with
 unless the builder asks to change its labels. That binding keeps its saved values
 and shows blank labels in Web Apps.
 
+A child Search can read answers from a completed named inline parent Search
+when every route into the child loads that query. Keep the parent menu
+reference and test the route through a case selected in the parent’s results.
+A separate parent Search that returns to the list carries no answer instance
+into the child.
+
 Use the address field’s UUID for `source`. A hidden text receiver can narrow
 Search or supply later Search fields according to its matching setting. A
 single-choice receiver on its own in Web Apps

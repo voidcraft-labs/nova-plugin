@@ -471,6 +471,14 @@ when the type stays the same. Values already saved remain with the case.
 A copy from another case also keeps the source spelling. A new numeric
 answer still needs to be a number.
 
+To claim a case when the form is submitted, use a create operation with
+`caseType: "commcare-case-claim"` and one `host` link with relationship
+`"extension"`. Point it to the case opened by the form or the case an
+earlier change creates. Leave the claim’s owner unset to use the submitting
+worker. The original case keeps its owner and becomes available on the
+worker’s next sync. Test the condition that creates the claim and the
+path that skips it.
+
 A text badge on a menu or form can have its own worker wording in each
 language. Read and update that wording unit to keep the badge's usual text
 as the fallback. For a shared form, check the badge on each menu that

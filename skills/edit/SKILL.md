@@ -597,6 +597,12 @@ use Web Apps, review an ASCII root before changing submitted paths.
 Use the case change tools for case effects. A case change brought in from HQ
 can have a position among the form's questions. Keep that position while
 editing its effect, unless the worker workflow calls for a different order.
+Use `modifiedAt` and `modifiedBy` for a Save to Case change that supplies a
+particular modification time or worker ID. These values apply to that case
+change. A close records them as its closing time and worker. Use
+`form-start-time()` to record when the worker opened the form. If a separate
+Case Management update also saves to the case, exercise both changes in
+Preview and check the case after sync.
 A repeated create can intentionally share one case across all rows using
 `shareKeyAcrossRows: true` and a Text, Whole number, Decimal, Date, Single choice or
 Hidden Value outside the repeat. Test two rows with the same key. Include

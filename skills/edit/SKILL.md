@@ -252,26 +252,30 @@ Keep worker and session values distinct from a case that has yet to be
 selected. Starting values can use declared worker information or session
 values appropriate to the expression's scope. Read the active
 `get_authoring_guide` for expressions that read worker records and sessions.
-Web Apps enforces Search requirements and checks that read Search answers.
-A visible field’s requirement can also count the worker’s restored cases of
-one declared type. Use `count(cases('patient')) > 0` to require the field when
-the worker has a restored patient case. Check the rule with and without a
-case of that type. A count can compare each case's Text property with its
+Web Apps enforces Search requirements and checks that read Search answers
+or count the worker’s restored cases. Use `count(device-records()) > 0` to
+count across types or `count(cases('patient')) > 0` for one type. Either can
+filter its records. A count can compare each case's Text property with its
 named relationship ID, as in
 `count(cases('patient', #case/standing = linked-record-id('household'))) > 0`.
-Keep project-space search matching and claims for a check in the connected
-project space.
+Search checks can read a relationship name that contains a period. HQ
+interprets the period when building a requirement. When Previewing across
+types, use the destination's worker-record setting and test with matching
+and nonmatching records. Keep project-space search matching and claims for
+a check in the connected project space.
 
 Keep literal index keys on a saved Search order. A plain index key such as
 `status` reads the stored property. The record status reads its open or closed
 state. A request row with `kind: "match-all"` keeps its place and leaves the
 other filters in effect.
 
-A Search filter can read one Text property by position, as in
-`row-value(device-record-at('patient', 2), #case/region)`. That position follows
-the worker's stored case order. In Preview, use a scenario with equal candidate
-values or too few cases to reach the position. Verify distinct values on the
-worker platform.
+A Search filter can read a property by position after filtering, as in
+`row-value(device-record-at('patient', 2, #case/district = 'north'), #case/region)`.
+Omit the case type to look across types. Use `stored-property('region')` to
+read the stored property in that case, or `record-attribute('external_id')`
+to read its external ID. The position follows the worker's restored case
+order. Verify with distinct values and with too few matching cases to reach
+the position.
 
 Use `edit_search_filter` to order the cases the server returns. In a built-in Search, each `indexed-fallback` term replaces every earlier ordering term. Later terms and the separate order break ties. It sorts by number, date and text in the chosen direction,
 with missing values last. Check the cases a worker receives at the result

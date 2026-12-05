@@ -449,8 +449,9 @@ links. A required Date stays visible. An optional Date clears the earlier
 Text value if it is blank or hidden. Test that the new case keeps its ID
 and stores the replacement under the new type.
 
-A form can update a declared worker property once for each entry in one
-ordinary repeating section. Save to the worker's record through one case
+A form can update a worker case property once for each entry in one
+ordinary repeating section. Updating a case-only key does not add a worker
+profile field. Save to the worker's record through one case
 change. The same record receives the entries in order. An irrelevant answer
 leaves the earlier value in place, and a relevant blank clears it. Test an
 empty repeat and two entries with different answers.
@@ -459,7 +460,15 @@ Use `rename` to change the case name of the submitting worker's record and
 `owner` to transfer its ownership. Use `renameCondition` and `ownerCondition`
 to gate each change independently. Test each path in Preview. The record
 keeps its ID and worker association, and other saves can run on either path.
-A transfer can affect who receives the record on their next sync.
+A transfer can affect who receives the record on their next sync. A form can
+also write the case's copy of a profile value. The next profile save can reset
+those values. Changing the case's external ID or `hq_user_id` can make profile
+sync create a replacement while keeping the original case and its history.
+
+When a brought-in form creates and separately updates one case under a
+shared key, keep its saved block positions. Check the case in the continuing
+Preview run and again after sync. The device applies the form's block order
+while CommCare HQ applies create blocks first for the same case.
 
 Keep a brought-in Advanced link tied to the same opening selection when
 the form changes that record's type. Preserve the link's saved type label.
@@ -784,7 +793,9 @@ menu and check the cases available on that route.
 When using `setCaseSearchAdvanced`, pass `formsReadSearch: "keep"` to retain
 the saved choice. On a case-list-first menu it stays saved for a later switch
 to Search first or Results first. Use `null` when the builder wants to turn
-it off.
+it off. A saved Search button condition still belongs to the ordinary case
+list. Opening the form and choosing **Search again** follow the inline Search
+workflow while the forms read Search.
 
 Read the table definition before editing records that use row details or
 repeated values. Keep the returned column and detail IDs, types, exact text

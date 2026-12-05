@@ -920,9 +920,11 @@ ToolSearch({query: "select:mcp__plugin_nova_nova__get_entry_points,mcp__nova__ge
 Read `get_entry_points` to choose the authored immutable `entryPointUuid` and
 its `requiredSelections`. Call `get_entry_point_link` with
 `{app_id, server, domain, entry_point_uuid, selections}`, using the exact
-selected server and project space. Each selection is `{module_uuid, case_ids}`;
-use external HQ case IDs, never Nova case row IDs. Preserve order and supply
-every required selection. A single-case argument needs one ID. Web Apps can
+selected server and project space. Each selection supplies `module_uuid`
+and `case_ids`. Include `selection_uuid` from the required selection’s
+`selectionUuid` when present. A form can take two separately named choices
+from the same list. Use external HQ case IDs and supply every required
+selection. A single-case argument needs one ID. Web Apps can
 receive several cases in the supplied order, and an ID can occur more than
 once. A menu’s checkbox limit applies when the worker chooses cases on that
 list. Public HQ links change spaces in case IDs to plus signs. Use a case ID

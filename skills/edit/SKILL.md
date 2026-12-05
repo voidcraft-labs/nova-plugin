@@ -117,6 +117,10 @@ substring. Use `text-present` to check for a nonempty value and `choose` to
 select a test based on another condition. CommCare can evaluate
 `position()` and stops if it evaluates `last()` in this selector. A case
 with more than one matching connection stops the Web Apps list.
+A `calculate-position` predicate compares the integer part of its value with
+each connection’s one-based position after the preceding rules. Keep the
+order of the predicates when editing a brought-in group.
+
 Set `grouping.key` to `case-type` when cases linked to different records of
 the same type should share a heading. Use `relationship` to group by connection
 kind. Leaving out the key groups by the linked record.
@@ -565,6 +569,9 @@ owner saved by that action takes effect after creation. Verify the connections
 and owner together.
 
 Retain a brought-in case ID calculation and its relationship references.
+`substr(text, start, end)` can keep part of a generated ID or a submitted value.
+Offsets begin at zero, and negative offsets count from the end. Keep the app’s
+existing calculation and test the resulting ID in Preview and CommCare.
 CommCare HQ can combine different date-time spellings into one saved ID.
 The worker can still select and update each written ID before syncing. In
 Preview, verify the follow-up on the written ID, then sync and check the

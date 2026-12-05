@@ -188,10 +188,13 @@ For calculated Search choices, keep `options.kind: "query"` and the
 editor's `tableId`. Use the returned device expressions for `rows`,
 `rowLabel`, `rowValue`, and `rowSort` when replacing the field through
 `update_search_input`. The choice rows may read another available source,
-including a lookup table or the Search answers. A table read only by the
-label, value, or sort needs another expression in the same Search entry to
-load it. Preserve `labelAsTranslationId` on an imported field unless the
-builder asks to change its labels. That binding keeps its saved values
+including a lookup table or the Search answers. A filter on a selected
+lookup value can read a sibling column in the same row. A fixture read only
+by the label, value, or sort needs another expression in the same Search
+entry to load it. Starting values and hidden answers can read restored
+worker groups with `count(worker-groups())` and places with
+`count(places())`. Preserve `labelAsTranslationId` on an imported field
+unless the builder asks to change its labels. That binding keeps its saved values
 and shows blank labels in Web Apps.
 
 Use the address field’s UUID for `source`. A hidden text receiver can narrow

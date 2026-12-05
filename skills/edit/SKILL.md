@@ -226,6 +226,12 @@ Check similar-word matches or unresolved parent links in the actual project
 space. Use a current-case Search field when a formula needs the worker’s
 answer.
 
+An imported Search field can send a stored key such as `external-id` as a
+parameter. Keep the exact `name` and `sendAnswer` when changing its wording
+or starting value. Set `sendAnswer` to false when only a Search calculation
+should read the answer. For a date range parameter, send the same fixed date
+pair or starting-value calculation as for other date-range fields.
+
 An ordinary case property keeps its name in a default Search filter, including
 a name that starts with `x_commcare_`. If the property is already saved on an
 imported filter, keep it when editing the filter’s value. Check the records

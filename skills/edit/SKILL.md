@@ -86,6 +86,11 @@ to include or hide a form on that menu. Keep the worker's entry menu and form
 together when following the offered route. Check both entries after moving a
 form or changing which forms the second menu lists.
 
+In a calculated case list or Details field, `detail-language()` reads the app’s
+language value. It defaults to the worker’s language code. An app can set a
+different value for each language, and Nova retains existing HQ overrides.
+Use the session language read when you need the device’s language code.
+
 Use `configure_case_list` with `calculatedSorts` for a Default order rule that reads an independent value. Its priority is shared with the column rules. Keep the returned `calculatedSortUuids` for later edits. To change a rule, supply its `sortUuid` and its complete desired settings. To remove it, send the ID in `removeCalculatedSorts`. A hidden tile field can have a `sort.menuPosition` when its place among worker choices differs from its default priority. Independent choices follow the order of `calculatedSorts`. Check the worker’s order on two unequal values and a tie. Distance uses the worker’s location on Android.
 
 For a fixed tile that came from CommCare HQ, keep each order rule on its

@@ -421,14 +421,20 @@ contributes empty text. Use `searchResultDetail.text`
 for fixed wording on Search results. Test a submitted value, an empty value,
 and an ordinary opening of the same case.
 
-For a plain column in standalone Web Apps Search, use
-`searchResultCalculation.expression` to combine the current record with more
-than one submitted answer in Results or Details. The ordinary `expression`
-continues to run outside Search. Refer to prompts as `#search/<name>` or
-`search('<prompt UUID>')`. Use `string(...)` for the submitted text and
-`count(...)` to distinguish an omitted answer. Keep the column and prompt
-identities when changing the formula. Verify it with a submitted value, a
-missing value, and an ordinary opening of the same case.
+Use `searchResultCalculation.expression` for calculations over completed
+Search results. The column's ordinary `expression` continues to run outside
+Search. Use `search-results('displayed')` for the case on screen,
+`search-results('matches')` for the matches, or `search-results('all')` to
+include supporting records. Use `search-result-at('matches', 2)` for the
+second match in the order Search returned. A filter works on each returned
+record before the position is chosen.
+
+In Web Apps, the same calculation can combine returned records with submitted
+answers. Refer to prompts as `#search/<name>` or `search('<prompt UUID>')`.
+Use `string(...)` for the submitted text and `count(...)` to distinguish an
+omitted answer. Keep the column and prompt identities when changing the
+formula. Check different responses, a missing answer, and an ordinary
+opening of the same case.
 
 A brought-in Web Apps list can keep a Short calculated column that shows a
 text property from a row returned by its preceding inline Search. Edit the
@@ -577,9 +583,10 @@ Use the case change tools for case effects. A case change brought in from HQ
 can have a position among the form's questions. Keep that position while
 editing its effect, unless the worker workflow calls for a different order.
 A repeated create can intentionally share one case across all rows using
-`shareKeyAcrossRows: true` and a Text, Whole number, Date, Single choice or
-Hidden Value outside the repeat. Test two rows with the same key, and
-include zero for a Whole number and a leap day for a Date.
+`shareKeyAcrossRows: true` and a Text, Whole number, Decimal, Date, Single choice or
+Hidden Value outside the repeat. Test two rows with the same key. Include
+zero for a Whole number, two spellings of the same Decimal such as
+`1.25` and `1.250`, and a leap day for a Date.
 Older HQ registrations can use a case ID allocated at entry by an inactive
 Basic action. Preserve that action and the separate change that creates the
 case. In a case change, `new-case-id()` reads the registration’s own
@@ -824,9 +831,11 @@ needs the real case relationship in its results. A text column named
 
 An Advanced form can select cases from the worker’s device while its menu
 keeps inline Search settings. A Basic form that uses that menu’s list can
-run the query and read its answers. Before adding a Search answer to a form,
-check which kind of entry opens it. In Preview, walk the form from the
-menu and check the cases available on that route.
+run the query and read the returned cases. Web Apps also keeps the submitted
+answers and claims an unheld result when the form opens. Android opens a
+result the phone already holds. Before adding a Search answer to a form,
+check which entry opens it and where the app runs. In Preview, walk the form
+from the menu and check the cases available on that route.
 
 When using `setCaseSearchAdvanced`, pass `formsReadSearch: "keep"` to retain
 the saved choice. On a case-list-first menu it stays saved for a later switch

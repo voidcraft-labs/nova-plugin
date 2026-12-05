@@ -271,8 +271,10 @@ When a child form reads an answer used to find its parent record, qualify it
 as `#search/<parent module id>/<prompt name>`. The child menu's own answers
 use `#search/<prompt name>`. Opening the form without that parent Search
 leaves its answer blank. Test the route through both searches, including a
-shared form through each menu that lists it. Check the actual next screen
-after submission. If Nova refuses an inline Search return that would need a
+shared form through each menu that lists it. The original menu supplies the
+case types and selection order. A listing menu can keep its own columns,
+filters, and immediate parent screen. Check which cases the worker can pick
+and where they land after submitting. If Nova refuses an inline Search return that would need a
 case the form creates only sometimes, follow the refusal. Choose First menu
 after submit to keep the conditional creation, or have the form always create
 the case when the workflow calls for it.
@@ -330,11 +332,11 @@ from the assigned-list filter when the app uses different rules for them.
 
 To copy a value from a restored record identified by a Text answer, use
 `row-value(device-records(record-id() = #form/source_id), stored-property('score'))`.
-When an Android app brings in a Unicode property name from Advanced
-Case Management, keep the exact key when editing its write or any reads.
-Basic Case Management and Save to Case use ASCII property names. A form
-that writes a Unicode case property needs Android because Web Apps cannot
-open its generated form instance.
+When an Android app brings in a Unicode case property name, keep the exact
+key when editing its write or any reads. Web Apps cannot open a generated
+form that writes a Unicode property name. HQ's Data Dictionary can list
+names up to 255 characters. A form may still save to a longer name within
+HQ's submission limit of 50,000 UTF-8 bytes.
 
 A selected case value keeps its spelling when saved to a numeric property.
 A new Whole number or Decimal answer still has to be numeric. Use `if()` for

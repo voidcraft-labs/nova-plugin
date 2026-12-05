@@ -285,6 +285,10 @@ When a Search calculation orders text, the worker reads both operands as
 numbers. All four ordering operators keep this behavior. For example, `'007' <= '7'`
 is true. A nonnumeric operand makes the comparison false. Use `numeric(value)`
 for an explicit conversion and `string-length(value)` for a character count.
+Keep `server-number('2147483648.0')` when a server Search condition uses
+a decimal token. HQ can match it to a different stored value than the whole
+number `2147483648`. The same expression keeps the full digits of large
+integer tokens.
 Use `normalize-space(value)` in a Search calculation to collapse runs of
 spaces, tabs, and line breaks and remove leading and trailing spaces.
 A saved owner exclusion can apply to Search alone. Keep its value separate

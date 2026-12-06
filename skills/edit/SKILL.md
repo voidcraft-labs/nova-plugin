@@ -346,6 +346,12 @@ Keep `server-number('2147483648.0')` when a server Search condition uses
 a decimal token. HQ can match it to a different stored value than the whole
 number `2147483648`. The same expression keeps the full digits of large
 integer tokens.
+Keep `keyword-equals(property, value)` and `keyword-not-equals(property, value)`
+when an imported Search condition compares the exact text HQ indexed. A
+calculated timestamp can match its UTC spelling while another spelling of the
+same instant gives a different result. In a server Search shift, keep the
+fourth argument of `date-add(base, quantity, 'days', 'datetime')` when present.
+It selects a calendar date or a date and time independently of the base.
 Use `normalize-space(value)` in a Search calculation to collapse runs of
 spaces, tabs, and line breaks and remove leading and trailing spaces.
 A saved owner exclusion can apply to Search alone. Keep its value separate

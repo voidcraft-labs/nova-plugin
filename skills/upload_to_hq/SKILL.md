@@ -229,6 +229,14 @@ Project data and start the agreed update window after the team has paused
 table edits and worker syncs. Once the publisher says the window is open,
 continue the same upload with the returned `lookup_continuation`.
 
+If the publish message asks for an assignment review, send the current
+publisher to the table's **Review published assignments** action in Nova
+Project data. They start the review for the named project space, download
+just that table from CommCare HQ, and add the new workbook to Nova. They
+confirm the file was downloaded after the review opened, then review and
+confirm the assignments. Retry for the same app and project
+space. The prior publisher's HQ checkpoint belongs to their connection.
+
 The first upload of a case change records where CommCare HQ keeps it, which
 changes the saved app. Work begun with `begin_work` before the upload must be
 begun again.

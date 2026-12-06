@@ -227,6 +227,12 @@ reference and test the route through a case selected in the parent’s results.
 A separate parent Search that returns to the list carries no answer instance
 into the child.
 
+Keep `relationshipQuestion` on an Advanced case connection when editing its
+name, location or other case changes. It identifies the form answer outside
+a repeat that supplies `child` or `extension`. When several links take an
+answer, the last such link sets the starting owner. An explicit owner
+update can then set the final owner.
+
 Use the address field’s UUID for `source`. A hidden text receiver can narrow
 Search or supply later Search fields according to its matching setting. A
 single-choice receiver on its own in Web Apps

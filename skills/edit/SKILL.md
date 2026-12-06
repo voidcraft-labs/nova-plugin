@@ -372,6 +372,19 @@ calculated timestamp can match its UTC spelling while another spelling of the
 same instant gives a different result. In a server Search shift, keep the
 fourth argument of `date-add(base, quantity, 'days', 'datetime')` when present.
 It selects a calendar date or a date and time independently of the base.
+An imported Search shift can calculate its third argument. Preserve that
+interval and test each result the worker can select. A shift by months or
+years needs a whole number. A shift by days or weeks can use a fraction.
+If only the original two-digit year is saved on a case, Preview uses HQ’s
+current date-indexing window. The saved case text stays intact.
+
+Keep `search-template(<text>, <answer>, <text>, …)` in an imported Search
+filter. Its text fragments hold the original position of each worker answer,
+including inside a quoted value or a list. Test the actual Search with blank
+and punctuated answers. Keep `ancestor-id(ancestor('parent'), value)` where
+it tests the saved ID on a case link. This comparison can match even when
+the linked case is missing from the Search index.
+
 Use `normalize-space(value)` in a Search calculation to collapse runs of
 spaces, tabs, and line breaks and remove leading and trailing spaces.
 A saved owner exclusion can apply to Search alone. Keep its value separate

@@ -257,6 +257,12 @@ a name that starts with `x_commcare_`. If the property is already saved on an
 imported filter, keep it when editing the filter’s value. Check the records
 that match before and after the edit.
 
+Preserve the comparison in an imported Search filter. HQ can distinguish
+`007` from `7` in an exact match and include either spelling in a numeric
+range. Test a historical value beside an ordinary number. For Search on a
+custom date-and-time property, check values within the same second whenever a
+bound has no fractional part.
+
 In a Web Apps menu that workers can reach only through Search, a long Details
 calculation can read the submitted Search answers. Keep the calculation’s
 Search-only setting and its fallback when editing it. Test a Search with the

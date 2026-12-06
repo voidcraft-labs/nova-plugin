@@ -735,6 +735,13 @@ On a failed upload, surface `error_type` and `message` from the response:
   `review_digest`. For an assigned table, include the corresponding
   `source_review_token`, the file in `current_workbook_base64`, and
   `confirmed_current_workbook: true` after the user confirms the download.
+  For a workbook larger than the inline tool limit, use
+  `stage_lookup_source_workbook` with `purpose: "takeover"`, the current
+  review digest and token, and the original file's byte count. Send the
+  original file in consecutive base64 parts using the returned part size,
+  upload ID and byte offset. Pass the completed ID in
+  `current_workbook_upload_id` with the confirmation. Keep the same ID
+  and offset if a part needs to be retried.
   If the tool returns an `error_type`, relay its `message` and stop. Both
   calls need HQ Write, HQ Import and access to the Project.
   For a table result, read `ok` and `reason`. The change landed only where the

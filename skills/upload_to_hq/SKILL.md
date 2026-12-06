@@ -223,6 +223,12 @@ with the returned `lookup_continuation`. Carry forward the user's existing
 confirmations and use the latest continuation on each retry. Treat only a
 successful upload as confirmation that the app reached CommCare HQ.
 
+If the upload returns `hq_lookup_coordination_needed`, share the table and
+project space from the result. Ask the publisher to open that table in Nova
+Project data and start the agreed update window after the team has paused
+table edits and worker syncs. Once the publisher says the window is open,
+continue the same upload with the returned `lookup_continuation`.
+
 The first upload of a case change records where CommCare HQ keeps it, which
 changes the saved app. Work begun with `begin_work` before the upload must be
 begun again.

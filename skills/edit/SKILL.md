@@ -385,6 +385,12 @@ and punctuated answers. Keep `ancestor-id(ancestor('parent'), value)` where
 it tests the saved ID on a case link. This comparison can match even when
 the linked case is missing from the Search index.
 
+Keep `search-count-compare(count, 'gte', 'quoted', value)` for an imported
+child-case count, along with its comparison and threshold mode. HQ reads
+quoted thresholds as integer text and truncates bare decimal thresholds
+toward zero. Keep the final `'saved'` argument when Nova returns a fixed
+threshold with its original spelling.
+
 Use `normalize-space(value)` in a Search calculation to collapse runs of
 spaces, tabs, and line breaks and remove leading and trailing spaces.
 A saved owner exclusion can apply to Search alone. Keep its value separate

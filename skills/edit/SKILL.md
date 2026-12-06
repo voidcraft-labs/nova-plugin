@@ -526,7 +526,12 @@ sync create a replacement while keeping the original case and its history.
 When a brought-in form creates and separately updates one case under a
 shared key, keep its saved block positions. Check the case in the continuing
 Preview run and again after sync. The device applies the form's block order
-while CommCare HQ applies create blocks first for the same case.
+while CommCare HQ applies create blocks first for the same case. In a
+registration, a separate Save to Case update can target a case an earlier
+authored block creates. If Basic Case Management creates the registration’s
+case, keep its initial property writes in Case Management. Its new case ID
+can be available during the form while the case itself is created after the
+authored blocks run.
 
 Keep a brought-in Advanced link tied to the same opening selection when
 the form changes that record's type. Preserve the link's saved type label.

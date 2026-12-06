@@ -424,8 +424,9 @@ copy must reach the same lookup detail. The formula counts distinct keys
 the companion returned, including keys that match no local row. It stays
 blank when no lookup ran and gives zero for an empty response. Test those
 cases on the installed app with the intended companion.
-When the form is reached through more than one lookup, use
-`count(case-list-lookup-counts())` to count the results that are present.
+Use `count(case-list-lookup-counts())` to count the results that are present,
+including when a form can receive results from more than one lookup. That
+count is zero in Web Apps. A guarded calculation can use its fallback there.
 Use `case-list-lookup-counts(1)` or a later one-based position inside a
 count guard. Positions describe the order of present results. A skipped
 lookup contributes no entry, and a returned result with zero keys

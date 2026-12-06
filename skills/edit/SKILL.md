@@ -362,6 +362,10 @@ or selected-all received a native numeric argument. HQ also accepts negative
 numbers for fuzzy matching. For the other checks, quote a negative value to
 search for its text. A blank phonetic query matches no cases, so its negation
 matches every case in the current Search scope.
+Keep `search-radius(value)` around text a server Search uses as a positive
+distance, including a value written with an exponent. Keep the fifth
+`'as-written'` argument of `within-distance(...)` where Nova returns it. It
+passes the coordinate text as HQ reads it.
 Keep `keyword-equals(property, value)` and `keyword-not-equals(property, value)`
 when an imported Search condition compares the exact text HQ indexed. A
 calculated timestamp can match its UTC spelling while another spelling of the

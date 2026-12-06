@@ -159,6 +159,15 @@ hidden field’s hint, a generated check, another heading, or an app translation
 Keep the wording source and preserve the field identities and row order unless
 the builder asks to change what workers see.
 
+Keep whether a Search filter brought in from HQ matches exact saved text or
+an indexed range. A filter for the exact text `007` can match a different
+set of cases from `7`. A numeric range reads both as seven. A quoted
+timestamp in an exact comparison keeps its saved spelling. A date or date-and-time
+range reads the indexed date. When checking a shared form, name each record
+with `openingRecords` as `get_form` lists it. Use a record the worker can
+reach from that choice’s list. A calculated replacement supplies the case
+that its ID reaches, including when that case has another type.
+
 To arrange headings in one edit, use `configure_case_list.searchGroups` with ordered entries containing
 `label` and `searchInputUuids`. Include each Search field once and keep the
 `groupUuid` of an existing heading so its translations follow it. A blank

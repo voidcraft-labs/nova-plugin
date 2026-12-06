@@ -356,9 +356,12 @@ Keep `search-index-key('key')` for a quoted literal key and
 functions HQ reads the written step as an index key. Its predicates do not
 filter case records. Keep `search-selected-all(property, 'first second')`
 when both words must occur in the same indexed value.
-Server Search can match a numeric token with phonetic matching or a prefix.
-A blank phonetic query matches no cases, so its negation matches every case
-in the current Search scope.
+Server Search accepts unquoted positive numbers for phonetic matching, prefix
+and selected checks. Keep `server-number('19')` when selected, selected-any
+or selected-all received a native numeric argument. HQ also accepts negative
+numbers for fuzzy matching. For the other checks, quote a negative value to
+search for its text. A blank phonetic query matches no cases, so its negation
+matches every case in the current Search scope.
 Keep `keyword-equals(property, value)` and `keyword-not-equals(property, value)`
 when an imported Search condition compares the exact text HQ indexed. A
 calculated timestamp can match its UTC spelling while another spelling of the

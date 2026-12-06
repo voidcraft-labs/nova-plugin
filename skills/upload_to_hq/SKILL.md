@@ -217,6 +217,12 @@ Wait for confirmation. If the user declines, stop. Then call Nova's
 `{app_id: "<resolved app_id>", domain: "<target>"}`. Always pass the exact
 target explicitly.
 
+If the upload returns `hq_lookup_publish_checkpoint`, Nova saved its progress
+on the lookup data. Call the tool again for the same app and project space,
+with the returned `lookup_continuation`. Carry forward the user's existing
+confirmations and use the latest continuation on each retry. Treat only a
+successful upload as confirmation that the app reached CommCare HQ.
+
 The first upload of a case change records where CommCare HQ keeps it, which
 changes the saved app. Work begun with `begin_work` before the upload must be
 begun again.

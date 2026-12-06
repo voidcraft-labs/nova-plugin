@@ -728,9 +728,15 @@ On a failed upload, surface `error_type` and `message` from the response:
   changes nothing and answers what the change does. Show its `title`, `lines`
   and `apps`, and ask. Where its `title` is null and `lines` is empty, the
   table is already managed in Nova: there is nothing to ask, so upload again.
-  Only on a yes, send the same call again with that answer's
-  `review_digest`. If the tool returns an `error_type`, relay its `message`
-  and stop. Both calls need HQ Write, HQ Import and access to the Project.
+  When the preview has `source_workbook_required: true`, ask the user to
+  download just that table from `source_workbook_href` after the current
+  review opened. Ask them to confirm the download timing and provide the file.
+  Only once they agree to the transfer, send the same call with the preview's
+  `review_digest`. For an assigned table, include the corresponding
+  `source_review_token`, the file in `current_workbook_base64`, and
+  `confirmed_current_workbook: true` after the user confirms the download.
+  If the tool returns an `error_type`, relay its `message` and stop. Both
+  calls need HQ Write, HQ Import and access to the Project.
   For a table result, read `ok` and `reason`. The change landed only where the
   second call answers `ok: true` with `managed_by: "nova"`; relay its
   `message`, then upload again. Where `ok` is false, nothing changed, and

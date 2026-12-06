@@ -522,6 +522,13 @@ after creation. Add `renameCondition` when only the rename depends on an
 answer. Other values in the same case change still save when the rename
 doesn't run.
 
+Use a `date_opened` write with a calendar date to correct when a record
+was opened. Preserve an existing timestamp calculation on an HQ form if
+the builder is editing something else. HQ can keep its full instant while
+the device’s case database expects a day. In a form brought in with both a
+rename and a separate `name` write, keep both. The worker first sees the
+device’s case name, and the next restore uses the name that HQ saved.
+
 Use `ownerAfterCreate` to assign a later owner in the same create. Omit its
 `condition` for an unconditional assignment. When the condition is false,
 the create keeps its initial owner. Check both branches of a conditional

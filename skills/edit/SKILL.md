@@ -609,6 +609,11 @@ A visible message contributes `OK`. When a condition hides the message, the
 previous value stays in place. Check both paths on the selected record. Use a
 question when the record needs the text the worker enters.
 
+A Web Apps form can have different Submit wording in different menus. The
+form’s ordinary Submit label applies in its own menu. When another menu lists
+that form, open it through that menu in Preview and check the listed route’s
+wording. Keep its own saved wording unit when editing languages.
+
 Use `submissionConfirmation` on the current form-update tool to set the
 Markdown receipt for a successful Web Apps submission. It follows the
 worker's account language and then the released app's default language.
@@ -813,7 +818,9 @@ On Android, binding a menu row with that address or preparing a case list’s
 Register action can stop the screen. Check the language, installation, and
 menu the worker reaches. Other languages
 in the same installation can use a packaged image. A builder can replace the
-address with an uploaded image.
+address with an uploaded image. A relative path that starts with `./`
+also stops Android where the menu has no media context. Keep saved translated
+recording aliases when the selected Android installation contains the file.
 When editing image settings, keep a returned image reference unless the
 builder asks to replace it. HQ can reuse a published icon in a question,
 choice, case image or lookup button.

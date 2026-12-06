@@ -435,8 +435,10 @@ contributes zero. A position does not tell you which list supplied it.
 An imported form may keep a computed opening value in the same
 session slot as companion results. Its formula uses
 `case-list-lookup-values()`. The opening value appears first as text, followed
-by the returned counts. Keep the opening value even when no companion is
-available. Web Apps keeps that value without the Android results.
+by the returned counts. When the slot holds only a computed value, read it
+by name with `opening-value('fingerprintquery')`. A filter can read its text,
+for example `count(opening-value('fingerprintquery')[. = 'Clinic A'])`.
+Web Apps keeps the opening value without the Android results.
 
 The results heading can have its own worker wording on the menu that opens
 the lookup. Keep an empty `resultHeading` when scores should appear under a

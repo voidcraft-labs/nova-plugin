@@ -483,6 +483,12 @@ zero eligible cases, the worker sees an empty list. If the selection exceeds
 the maximum, Web Apps reports how many cases were eligible and stops before
 opening a form. Test the submitted case changes and which cases stay open.
 
+A case change can connect a case to the submitting worker’s record. Set the
+link’s `target` to `{"kind":"worker-record"}` and `targetType` to
+`commcare-user` for a new link. Preserve the saved label of a connection
+brought in from HQ. Preview resolves the worker record from the form’s
+opening. When none was available then, the connection is empty.
+
 When a create derives its case type from a worker’s answers, send
 `typeExpression` in place of `caseType`. Read the existing operation with
 `get_case_operations` before replacing it. For a formula that can return an

@@ -154,6 +154,13 @@ Case-backed choices read records already available to the worker. Both
 Use `labelProperty` for the displayed property and `sortProperty` for the
 property that orders the choices. Omit the sort to keep the device’s order.
 
+If different choices have the same label, Web Apps radio buttons,
+checkboxes, and multiple-choice dropdowns save the first matching value from
+the choices the worker can see. Android and Web Apps single-choice dropdowns
+can select rows with distinct values independently. Keep existing saved
+codes and try the question in the language and platform workers use before
+changing labels or row rules.
+
 Use `kind: "query"` when choices need a different saved value, a row
 expression or several selections across case types. Supply `rows`,
 `rowLabel`, and `rowValue`, with `rowSort` when order matters. For example,

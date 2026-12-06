@@ -23,6 +23,11 @@ before anything else, and once they have read them, offer `dismiss_app_notice`
 with each notice's `id` as `notice_id`.
 For an Android app question, read the owning action, sent expressions and named result destinations with the form. A second question can use the same action while receiving its own answer. Preserve the existing result destinations when changing a single input.
 
+Keep the saved codes on existing form choices with matching labels. Test
+them by platform and worker language before changing labels or filtering.
+Web Apps radio buttons and checkboxes use the first matching choice's code.
+Android can keep two choices with distinct codes separate.
+
 Discover those tools as needed. Preserve unrelated work, and
 consider saved data, dependent rules, translations and navigation when making
 a change. Ask about consequential intent; read existing state yourself.

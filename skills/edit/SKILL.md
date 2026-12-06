@@ -25,8 +25,9 @@ For an Android app question, read the owning action, sent expressions and named 
 
 Keep the saved codes on existing form choices with matching labels. Test
 them by platform and worker language before changing labels or filtering.
-Web Apps radio buttons and checkboxes use the first matching choice's code.
-Android can keep two choices with distinct codes separate.
+Web Apps radio buttons, checkboxes and multiple-choice dropdowns use the
+first matching choice's code. Single-choice dropdowns and searchable choices
+use the selected row. Android keeps choices with distinct codes separate.
 
 Discover those tools as needed. Preserve unrelated work, and
 consider saved data, dependent rules, translations and navigation when making

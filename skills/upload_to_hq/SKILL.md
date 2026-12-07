@@ -731,8 +731,12 @@ On a failed upload, surface `error_type` and `message` from the response:
   When the preview has `source_workbook_required: true`, ask the user to
   download just that table from `source_workbook_href` after the current
   review opened. Ask them to confirm the download timing and provide the file.
-  Only once they agree to the transfer, send the same call with the preview's
-  `review_digest`. For an assigned table, include the corresponding
+  For a global table with repeated declarations of the same field, Nova can
+  usually verify the index flags through the worker fixture. If the transfer
+  asks for a workbook to identify the indexed declarations, show the current
+  review and ask for the same fresh download confirmation.
+  Once the user agrees to the transfer, send the same call with the current
+  `review_digest`. When using a workbook, include the corresponding
   `source_review_token`, the file in `current_workbook_base64`, and
   `confirmed_current_workbook: true` after the user confirms the download.
   For a workbook larger than the inline tool limit, use

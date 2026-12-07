@@ -49,6 +49,11 @@ reads the table's name column and `instance('locations')/locations/location/name
 reads the worker's places. Preserve the source shown by the field read when
 editing the formula.
 
+A saved lookup formula can read a value detail that the worker still receives
+from the original HQ table after its definition stopped listing it. Keep the
+saved detail when changing other parts of the formula. Query expressions show
+it as `source-detail('zone')` inside `value-with` or `value-detail`.
+
 For menu media, use `set_menu_media` with only the slots you want to change.
 For example, send `icon` alone when the tile should keep its spoken label,
 including a recording address saved in HQ. Send null for a slot to clear the

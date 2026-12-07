@@ -799,6 +799,29 @@ they have already given in this upload, `confirm_plan_features`,
 together, plus the new one, until an upload goes ahead.
 Never ask the user the same question twice.
 
+## Returning lookup table management to CommCare HQ
+
+Read the management preview with `set_lookup_table_management` and
+`managed_by: "commcare-hq"`. Explain that the source columns and rows
+replace the Nova copy, including any unpublished Nova edits. Show the
+affected apps and confirm the change with the current `review_digest`.
+
+For a paused direct read, show `pending_hand_back.rows_read` if available.
+Use the same management confirmation to resume. When the user asks to cancel
+the direct read, send its `generation_id` as `cancel_hand_back_generation`
+with `managed_by: "commcare-hq"`.
+
+If CommCare HQ cannot list the rows, open the workbook review with
+`open_hand_back_workbook_review: true`, `managed_by: "commcare-hq"` and
+the current `review_digest`. Ask the user to download just this table after
+the review opens and confirm when they downloaded it. Stage larger files with
+`stage_lookup_source_workbook`, `purpose: "hand-back"`, the same digest and
+`source_review_token`. To confirm the hand-back, send the digest, token,
+`confirmed_current_workbook: true` and either `current_workbook_upload_id` or
+`current_workbook_base64`. If the check pauses, reopen the workbook review
+and continue with its returned upload ID. When the user chooses to replace a
+paused workbook, send `restart_workbook_review: true` when opening the review.
+
 ## Changes made in CommCare HQ
 
 A target previously kept its ordinary app-wide automatic location setting.

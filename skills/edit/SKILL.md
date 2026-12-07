@@ -117,8 +117,12 @@ consider all direct connections. Use `grouping.predicates` for ordered
 connection tests and positions. A position of `1` picks the first connection
 remaining after earlier tests. Later tests check that connection. Use
 `compare-position` to compare the current position with a number. A
-`match-text` test can compare a connection value with literal text, another
-connection value, or a join. It can check equality, a prefix, a suffix or a
+`match-text` test can compare a connection value with literal text, a value on
+the current case, another connection value, or a join. Use
+`{kind: 'case-leaf', leaf: {name: 'case_name'}}` to read the current case's
+name. Use `{operation: 'count-case-leaf', leaf: {name: 'visit_group'}}` to
+count the field, including a saved blank. Text comparisons treat missing
+values as empty. A test can check equality, a prefix, a suffix or a
 substring. Use `text-present` to check for a nonempty value and `choose` to
 select a test based on another condition. CommCare can evaluate
 `position()` and stops if it evaluates `last()` in this selector. A case

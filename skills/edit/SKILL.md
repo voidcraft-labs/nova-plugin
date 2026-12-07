@@ -55,8 +55,11 @@ saved detail when changing other parts of the formula. Query expressions show
 it as `source-detail('zone')` inside `value-with` or `value-detail`.
 
 For menu media, use `set_menu_media` with only the slots you want to change.
-For example, send `icon` alone when the tile should keep its spoken label,
-including a recording address saved in HQ. Send null for a slot to clear the
+Use `target: case-list-registration` for a case list's Register button,
+including one offered after an empty search. Read its `useDefaultFile` and
+`files_by_language` settings with `get_module`. A language can have an HQ
+`icon_address` or `audio_address` alongside the file fields. Leave a slot
+out when changing another part of the button or keeping its saved address. Send null for a slot to clear the
 shared file or restore the shared file for the selected language. Use
 `useDefaultFile.icon` or `useDefaultFile.audioLabel` to use the default file
 across worker languages while keeping the translations available for later.

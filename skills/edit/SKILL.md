@@ -120,7 +120,10 @@ remaining after earlier tests. Later tests check that connection. Use
 `match-text` test can compare a connection value with literal text, a value on
 the current case, another connection value, or a join. Use
 `{kind: 'case-leaf', leaf: {name: 'case_name'}}` to read the current case's
-name. Use `{operation: 'count-case-leaf', leaf: {name: 'visit_group'}}` to
+name. Use `{kind: 'case-leaf', leaf: {connection: 'peer'}}` for another
+connection on that case. Add `indexAttribute: 'case_type'` to that leaf
+to read the type of the connected case. Use
+`{operation: 'count-case-leaf', leaf: {name: 'visit_group'}}` to
 count the field, including a saved blank. Text comparisons treat missing
 values as empty. A test can check equality, a prefix, a suffix or a
 substring. Use `text-present` to check for a nonempty value and `choose` to

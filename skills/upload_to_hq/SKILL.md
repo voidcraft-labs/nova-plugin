@@ -742,6 +742,14 @@ On a failed upload, surface `error_type` and `message` from the response:
   upload ID and byte offset. Pass the completed ID in
   `current_workbook_upload_id` with the confirmation. Keep the same ID
   and offset if a part needs to be retried.
+  To recover an incomplete read-only source inventory, start an
+  `inspect_lookup_source` workbook review before asking for the same download
+  confirmation. Stage the file with `purpose: "inspect"`. Call
+  `inspect_lookup_source` with `operation: "workbook"`, the
+  `workbook_upload_id`, `source_review_token`,
+  `confirmed_current_workbook: true` and `refresh_inventory: true`.
+  If HQ pauses requests, use the same completed upload and review token to
+  resume. The receipt is available after Nova checks the complete inventory.
   If the tool returns an `error_type`, relay its `message` and stop. Both
   calls need HQ Write, HQ Import and access to the Project.
   For a table result, read `ok` and `reason`. The change landed only where the

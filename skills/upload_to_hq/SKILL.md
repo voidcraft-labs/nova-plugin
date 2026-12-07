@@ -234,8 +234,11 @@ publisher to the table's **Review published assignments** action in Nova
 Project data. They start the review for the named project space, download
 just that table from CommCare HQ, and add the new workbook to Nova. They
 confirm the file was downloaded after the review opened, then review and
-confirm the assignments. Retry for the same app and project
-space. The prior publisher's HQ checkpoint belongs to their connection.
+confirm the assignments. Retry for the same app and project space. If HQ
+already has the pending assignments, Nova records them and closes the update
+window used for that edit. A remaining change to who receives the table
+requires a new update window when publishing resumes. The prior publisher's
+HQ checkpoint belongs to their connection.
 
 A table brought in from HQ can keep its original row assignments even
 while it goes to every worker. If the publisher took over the table

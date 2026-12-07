@@ -475,6 +475,10 @@ matching key. A Search result can supply that row without also adding it to
 the worker’s restored cases. Use it in place of `resultProperty` and `resultKeyAffixes`.
 Android can filter a custom tile list by those same keys. It only shows
 the result heading in a row layout.
+An HQ result mapping cleared in the Case List editor can give every case
+an empty key. Nova keeps this behavior as an empty text result formula.
+Keep the explicit formula when editing the lookup unless the builder wants
+the companion to match a different key.
 Keep the order and exact names of the lookup's rows. Android sends the
 last argument with a given name and checks fallback responses from first
 to last. Preserve saved spelling and evaluation controls on unrelated

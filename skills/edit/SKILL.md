@@ -544,6 +544,13 @@ zero eligible cases, the worker sees an empty list. If the selection exceeds
 the maximum, Web Apps reports how many cases were eligible and stops before
 opening a form. Test the submitted case changes and which cases stay open.
 
+Set `surface: "list"` in `setCaseListFilter` to change a device list without
+changing its online search. A number chooses a position among the open cases
+before display sorting. Position 1 is first. A formula can return a number for
+one case and a condition for another. CommCare uses the result as a condition
+when the list also applies an assigned-case exclusion in the same expression.
+Keep a brought-in condition's meaning and check which cases the worker sees.
+
 A case change can connect a case to the submitting worker’s record. Set the
 link’s `target` to `{"kind":"worker-record"}` and `targetType` to
 `commcare-user` for a new link. Preserve the saved label of a connection

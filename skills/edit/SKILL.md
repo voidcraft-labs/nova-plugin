@@ -58,7 +58,12 @@ For menu media, use `set_menu_media` with only the slots you want to change.
 Use `target: case-list-registration` for a case list's Register button,
 including one offered after an empty search. Keep an existing Register
 button when a tiled case list's forms appear on the menu above. Its return
-uses the menu that displays those forms. Read the button's `useDefaultFile`
+uses the menu that displays those forms. A basic menu can keep Register
+on a list that workers reach through a form or its own menu item, even with
+survey forms beside it. A menu listing another menu's forms uses the source
+menu's case type. If several saved buttons open the same form and return to
+the same menu, keep their menu order and their individual return settings.
+Read the button's `useDefaultFile`
 and `files_by_language` settings with `get_module`. A language can have an HQ
 `icon_address` or `audio_address` alongside the file fields. Leave a slot
 out when changing another part of the button or keeping its saved address. Send null for a slot to clear the

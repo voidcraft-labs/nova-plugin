@@ -750,6 +750,9 @@ On a failed upload, surface `error_type` and `message` from the response:
   `confirmed_current_workbook: true` and `refresh_inventory: true`.
   If HQ pauses requests, use the same completed upload and review token to
   resume. The receipt is available after Nova checks the complete inventory.
+  If the user chooses to discard that check, send its original review token
+  and upload ID to `stage_lookup_source_workbook` with `purpose: "inspect"`
+  and `discard: true`.
   If the tool returns an `error_type`, relay its `message` and stop. Both
   calls need HQ Write, HQ Import and access to the Project.
   For a table result, read `ok` and `reason`. The change landed only where the

@@ -56,8 +56,10 @@ it as `source-detail('zone')` inside `value-with` or `value-detail`.
 
 For menu media, use `set_menu_media` with only the slots you want to change.
 Use `target: case-list-registration` for a case list's Register button,
-including one offered after an empty search. Read its `useDefaultFile` and
-`files_by_language` settings with `get_module`. A language can have an HQ
+including one offered after an empty search. Keep an existing Register
+button when a tiled case list's forms appear on the menu above. Its return
+uses the menu that displays those forms. Read the button's `useDefaultFile`
+and `files_by_language` settings with `get_module`. A language can have an HQ
 `icon_address` or `audio_address` alongside the file fields. Leave a slot
 out when changing another part of the button or keeping its saved address. Send null for a slot to clear the
 shared file or restore the shared file for the selected language. Use

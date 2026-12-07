@@ -280,8 +280,10 @@ answer.
 An imported Search field can send a stored key such as `external-id` as a
 parameter. Keep the exact `name` and `sendAnswer` when changing its wording
 or starting value. Set `sendAnswer` to false when only a Search calculation
-should read the answer. For a date range parameter, send the same fixed date
-pair or starting-value calculation as for other date-range fields.
+should read the answer. In ordinary Search, a text answer can match a related
+case under a saved key such as `parent/name`. A Date Range uses the whole key
+on the result case. A separately submitted blank uses the related case. Keep
+Project Search endpoint names exactly as the service supplies them.
 
 An ordinary case property keeps its name in a default Search filter, including
 a name that starts with `x_commcare_`. If the property is already saved on an

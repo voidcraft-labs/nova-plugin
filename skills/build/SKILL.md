@@ -115,6 +115,8 @@ A worker-controlled repeating group starts empty. In an app test, add a row befo
 A photo or file question starts empty. The worker can select or record the file when they reach the question. Use a required condition and its message when the answer must include a file.
 
 For a Search question with a date range, use `default: {from, to}` with inclusive ISO calendar dates when the dates should stay fixed. Use a text calculation when the worker supplies the dates. `get_module` returns that distinction. In a form check, pass both `name:from` and `name:to` when changing the range.
+A Date Range matches a date on the result case. Use a related Date field for
+an exact date on another case, or an explicit related-case condition.
 
 Plan how the worker enters each menu before adding Search. A child form can
 read the completed parent Search as `#search/<parent module id>/<prompt name>`

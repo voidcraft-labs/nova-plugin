@@ -237,6 +237,14 @@ confirm the file was downloaded after the review opened, then review and
 confirm the assignments. Retry for the same app and project
 space. The prior publisher's HQ checkpoint belongs to their connection.
 
+A table brought in from HQ can keep its original row assignments even
+while it goes to every worker. If the publisher took over the table
+without its workbook, they can use **Review published assignments**
+while it still goes to every worker. They start the review before
+downloading the selected table, then choose **Keep HQ assignments**.
+This records the saved assignments without replacing Nova's pending
+row edits.
+
 The first upload of a case change records where CommCare HQ keeps it, which
 changes the saved app. Work begun with `begin_work` before the upload must be
 begun again.

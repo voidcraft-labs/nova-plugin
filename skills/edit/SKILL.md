@@ -479,6 +479,8 @@ An HQ result mapping cleared in the Case List editor can give every case
 an empty key. Nova keeps this behavior as an empty text result formula.
 Keep the explicit formula when editing the lookup unless the builder wants
 the companion to match a different key.
+An argument or result formula can use `case-list-lookup-counts()` for earlier
+case selections. Its own result becomes available after that selection.
 Keep the order and exact names of the lookup's rows. Android sends the
 last argument with a given name and checks fallback responses from first
 to last. Preserve saved spelling and evaluation controls on unrelated

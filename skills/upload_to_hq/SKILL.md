@@ -819,8 +819,12 @@ the review opens and confirm when they downloaded it. Stage larger files with
 `source_review_token`. To confirm the hand-back, send the digest, token,
 `confirmed_current_workbook: true` and either `current_workbook_upload_id` or
 `current_workbook_base64`. If the check pauses, reopen the workbook review
-and continue with its returned upload ID. When the user chooses to replace a
-paused workbook, send `restart_workbook_review: true` when opening the review.
+and continue with its returned upload ID. The management preview exposes
+`pending_hand_back_workbook` with the upload ID and checked row count. When
+the user asks to cancel the workbook check, send that ID in
+`cancel_hand_back_workbook_upload`, including when a later edit makes the
+workbook ineligible to resume. When the user chooses to replace a paused
+workbook, send `restart_workbook_review: true` when opening the review.
 
 ## Changes made in CommCare HQ
 

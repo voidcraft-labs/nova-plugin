@@ -759,6 +759,16 @@ A shared answer can still save to every selected case in the same form.
 Preserve separate name and owner conditions when editing a form brought in
 from HQ, and test a matching and a nonmatching case in the same submission.
 
+A case change can copy a value another case change calculates in the same
+form. Use `case-change-name('create_visit')` for the generated name and
+`case-change-property('create_visit', 'visit_reason')` for the value written
+to that property. In a repeat, the read follows the matching row. Preserve
+any path arguments Nova returns when reading a brought-in expression. Try
+one row where the first change runs and one where its condition hides it.
+A question can also read the ID of a case the form creates. In Preview,
+check the value after the repeat creates its rows and verify that it
+matches the saved case.
+
 If a brought-in form closes an existing case before a keyed repeat creates it
 again, preserve the types and placement of both changes. The case keeps its
 closed status and receives the name and owner from the repeat. Properties

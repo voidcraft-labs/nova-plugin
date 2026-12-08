@@ -762,7 +762,12 @@ from HQ, and test a matching and a nonmatching case in the same submission.
 A case change can copy a value another case change calculates in the same
 form. Use `case-change-name('create_visit')` for the generated name and
 `case-change-property('create_visit', 'visit_reason')` for the value written
-to that property. In a repeat, the read follows the matching row. Preserve
+to that property. A creation also offers `case-change-type('create_visit')`
+and `case-change-owner('create_visit')`. Read a case link with
+`case-change-link('create_visit', 'worker')` for its ID,
+`case-change-link-type('create_visit', 'worker')` for its recorded type, or
+`case-change-link-relationship('create_visit', 'worker')` for its relationship.
+In a repeat, the read follows the matching row. Preserve
 any path arguments Nova returns when reading a brought-in expression. Try
 one row where the first change runs and one where its condition hides it.
 A question can also read the ID of a case the form creates. In Preview,

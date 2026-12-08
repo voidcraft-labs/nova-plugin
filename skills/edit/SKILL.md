@@ -825,6 +825,13 @@ A case changing type can keep existing text under a Date property. A case
 write whose condition is false leaves that value in place. A relevant Date
 answer replaces it, and an optional Date answer can save a blank value.
 
+A calculation using `date()` on a restored timestamp string takes the
+calendar date written in that string. For example, it reads
+`2024-01-02T01:00:00Z` as January 2. It does not resolve relative phrases
+such as `tomorrow`. If a condition selects either saved date text or a number,
+CommCare parses the selected text as a date and counts the selected number
+as days from its date epoch.
+
 With **Save only if changed**, a direct Number answer to a Text case
 property compares numerically with the stored text. Entering `7` leaves a
 stored `007` as written. A genuinely changed answer is saved as text.

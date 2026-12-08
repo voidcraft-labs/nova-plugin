@@ -774,6 +774,19 @@ A question can also read the ID of a case the form creates. In Preview,
 check the value after the repeat creates its rows and verify that it
 matches the saved case.
 
+Use `case-change-modifier('create_visit')` for the recorded worker and
+`case-change-modified-at('create_visit')` for the timestamp the case change
+sends. When the form converts that timestamp to a string, CommCare uses
+the worker’s local day.
+
+A filtered read can use
+`filter-case-change(case-change-name('create_visit', 'absolute'), form-step('/data/members', 2))`
+to read the generated name from the second row of the `members` repeat.
+Use the step names returned by Nova. Several filters on one step run
+from left to right. A filter on the case value runs within each matching
+parent. Use `count(...)` when several values can match. A calculation
+that expects one value stops the submission if several match.
+
 If a brought-in form closes an existing case before a keyed repeat creates it
 again, preserve the types and placement of both changes. The case keeps its
 closed status and receives the name and owner from the repeat. Properties

@@ -223,13 +223,12 @@ with the returned `lookup_continuation`. Carry forward the user's existing
 confirmations and use the latest continuation on each retry. Treat only a
 successful upload as confirmation that the app reached CommCare HQ.
 
-If the upload returns `hq_upload_failed` with a message that a lookup table
-update needs a time when workers aren't syncing and nobody is editing the
-table, relay the table and project space it names. Ask the publisher to open
-that table in Nova Project data and start the update window after the team
-has paused table edits and worker syncs. Once the publisher says the window
-is open, upload again for the same app and project space with the user's
-existing confirmations.
+If the upload returns `hq_lookup_coordination_needed`, relay its message,
+which names the table and project space. Ask the publisher to open that table
+in Nova Project data and start the update window after the team has paused
+table edits and worker syncs. Once the publisher says the window is open,
+upload again for the same app and project space with the returned
+`lookup_continuation` and the user's existing confirmations.
 
 If the publish message asks for an assignment review, send the current
 publisher to the table's **Review published assignments** action in Nova

@@ -223,11 +223,13 @@ with the returned `lookup_continuation`. Carry forward the user's existing
 confirmations and use the latest continuation on each retry. Treat only a
 successful upload as confirmation that the app reached CommCare HQ.
 
-If the upload returns `hq_lookup_coordination_needed`, share the table and
-project space from the result. Ask the publisher to open that table in Nova
-Project data and start the agreed update window after the team has paused
-table edits and worker syncs. Once the publisher says the window is open,
-continue the same upload with the returned `lookup_continuation`.
+If the upload returns `hq_upload_failed` with a message that a lookup table
+update needs a time when workers aren't syncing and nobody is editing the
+table, relay the table and project space it names. Ask the publisher to open
+that table in Nova Project data and start the update window after the team
+has paused table edits and worker syncs. Once the publisher says the window
+is open, upload again for the same app and project space with the user's
+existing confirmations.
 
 If the publish message asks for an assignment review, send the current
 publisher to the table's **Review published assignments** action in Nova
@@ -836,6 +838,8 @@ the user asks to cancel the workbook check, send that ID in
 `cancel_hand_back_workbook_upload`, including when a later edit makes the
 workbook ineligible to resume. When the user chooses to replace a paused
 workbook, send `restart_workbook_review: true` when opening the review.
+`stage_lookup_source_workbook` needs HQ Import, and HQ Write as well when its
+`purpose` is `takeover` or `hand-back`.
 
 ## Changes made in CommCare HQ
 

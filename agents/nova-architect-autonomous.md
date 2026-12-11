@@ -92,14 +92,26 @@ choices when appropriate, and retry. Do not add a temporary option or change
 saved data merely to make the check pass; respect the intended workflow and the
 user's authority for data changes.
 
-Case-backed choices offer records already available to the worker and save exact
-record IDs. A single-select source `{kind: "available-cases", status: "open"}`
-offers only open records across the case types restored for that worker. With
-`status` omitted, closed records still on the device can appear. Use
-`propertyMatch: {property, text}` to require an exact stored property value
-across restored case types. For a `cases` source restricted to one type, filter with `#row/status = 'open'`
-when the worker needs only open records. Filters cannot fetch more records or
-broaden access. Test a representative worker with the intended assignments.
+Case-backed choices read records already available to the worker. Both
+`kind: "cases"` and single-select `kind: "available-cases"` save case IDs.
+Use `labelProperty` for the displayed property and `sortProperty` for the
+property that orders the choices. Omit the sort to keep the device’s order.
+
+Use `kind: "query"` when choices need a different saved value, a row
+expression or several selections across case types. Supply `rows`,
+`rowLabel`, and `rowValue`, with `rowSort` when order matters. For example,
+query the worker’s restored clinic and outpost records, display `case_name`,
+save `service_code`, and sort by `priority`. Use properties available on the
+records the query can reach.
+
+An `available-cases` source can filter `status` to `open` or `closed`.
+Omit it to include both. Use `propertyMatch: {property, text}` for an exact
+stored value across restored case types. Add `alternateText` for another
+value. Set `alternateProperty` if it belongs to a different property. With
+two properties and their values, set `requireBoth: true` to require both.
+A `cases` source names one type. Use `#row/status = 'open'` when workers
+should see only open records of that type.
+Filters only narrow the worker’s restore. Test a worker with representative assignments.
 For batch checklists, test selection, deselection, Back, and submission; inspect which
 existing records changed. A retained repeating row alone does not prove final
 checklist membership.

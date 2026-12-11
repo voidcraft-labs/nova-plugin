@@ -87,7 +87,13 @@ and fictional records or place assignments within the isolated test session.
 Observe selection, record details, answers, submission effects and the next task.
 Selecting a record opens its Details where the list's step shows them; a parent
 case a basic menu asks for goes on at once. From Details, follow the offered
-`routeContinue` action; `routeBack` revisits the prior screen. In a sectioned
+`routeContinue` action. `routeBack` revisits the prior screen. Choose a
+Details tab with `detailTab`. A tab that lists records returns the row
+identities and displayed fields under `records`. Use `page` to advance
+the offset when the tab has more rows. On a several-case
+list, use `checkRecords` for the record IDs visible on each page. Page through
+the list, then use `continueSelection` to open the task for the checked records.
+In a sectioned
 form, `pageNext` and `pagePrevious` turn form pages; the offered `section`
 action also selects a page. Answer the current page before
 advancing. Investigate failed behavior through ordinary authoring tools, then
@@ -109,12 +115,16 @@ A worker-controlled repeating group starts empty. In an app test, add a row befo
 A photo or file question starts empty. The worker can select or record the file when they reach the question. Use a required condition and its message when the answer must include a file.
 
 For a Search question with a date range, use `default: {from, to}` with inclusive ISO calendar dates when the dates should stay fixed. Use a text calculation when the worker supplies the dates. `get_module` returns that distinction. In a form check, pass both `name:from` and `name:to` when changing the range.
+A Date Range matches a date on the result case. Use a related Date field for
+an exact date on another case, or an explicit related-case condition.
 
 Plan how the worker enters each menu before adding Search. A child form can
 read the completed parent Search as `#search/<parent module id>/<prompt name>`
-and its own menu's answer as `#search/<prompt name>`. Check both answers
-through the actual route, including any other menu that lists the same form.
-On a route that never ran the parent Search, its answer is blank.
+and its own menu's answer as `#search/<prompt name>`. If a saved prompt name
+contains spaces or punctuation outside the reference syntax, use
+`search('<field UUID>')` with its Search field ID. Check both answers through
+the actual route, including any other menu that lists the same form. On a
+route that never ran the parent Search, its answer is blank.
 
 Search choices come from a Project table. Read `get_lookup_tables` before
 creating or reusing one, and use the actual column or detail selectors.
@@ -141,14 +151,33 @@ user's authority for data changes.
 
 When the worker needs a list in a particular order, give the first rule priority zero and add a second rule for ties. A calculation can decide the order without adding another column to Results. For example, compare an appointment number stored as text using whole numbers so appointment 2 comes before appointment 10. Give the calculation a worker-facing name if people should be able to pick it in Sort by. Try the list with both values in Preview.
 
-Case-backed choices offer records already available to the worker and save exact
-record IDs. On a single-select source with `kind: "available-cases"`, set
-`status` to `open` or `closed` to filter the worker's restored records. Omit
-`status` to include both. Set `propertyMatch` to a property name and its exact
-stored text, such as `{property: "survey_ready", text: "yes"}`, to narrow choices
-across case types. For a `cases` source restricted to one type, filter with `#row/status = 'open'`
-when the worker needs only open records. Filters cannot fetch more records or
-broaden access. Test a representative worker with the intended assignments.
+Case-backed choices read records already available to the worker. Both
+`kind: "cases"` and single-select `kind: "available-cases"` save case IDs.
+Use `labelProperty` for the displayed property and `sortProperty` for the
+property that orders the choices. Omit the sort to keep the device’s order.
+
+If different choices have the same label, Web Apps radio buttons,
+checkboxes, and multiple-choice dropdowns save the first matching value from
+the choices the worker can see. Android and Web Apps single-choice dropdowns
+can select rows with distinct values independently. Keep existing saved
+codes and try the question in the language and platform workers use before
+changing labels or row rules.
+
+Use `kind: "query"` when choices need a different saved value, a row
+expression or several selections across case types. Supply `rows`,
+`rowLabel`, and `rowValue`, with `rowSort` when order matters. For example,
+query the worker’s restored clinic and outpost records, display `case_name`,
+save `service_code`, and sort by `priority`. Use properties available on the
+records the query can reach.
+
+An `available-cases` source can filter `status` to `open` or `closed`.
+Omit it to include both. Use `propertyMatch: {property, text}` for an exact
+stored value across restored case types. Add `alternateText` for another
+value. Set `alternateProperty` if it belongs to a different property. With
+two properties and their values, set `requireBoth: true` to require both.
+A `cases` source names one type. Use `#row/status = 'open'` when workers
+should see only open records of that type.
+Filters only narrow the worker’s restore. Test a worker with representative assignments.
 For batch checklists, test selection, deselection, Back, and submission; inspect which
 existing records changed. A retained repeating row alone does not prove final
 checklist membership.

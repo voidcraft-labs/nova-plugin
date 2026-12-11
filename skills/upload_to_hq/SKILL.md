@@ -217,6 +217,38 @@ Wait for confirmation. If the user declines, stop. Then call Nova's
 `{app_id: "<resolved app_id>", domain: "<target>"}`. Always pass the exact
 target explicitly.
 
+If the upload returns `hq_lookup_publish_checkpoint`, Nova saved its progress
+on the lookup data. Call the tool again for the same app and project space,
+with the returned `lookup_continuation`. Carry forward the user's existing
+confirmations and use the latest continuation on each retry. Treat only a
+successful upload as confirmation that the app reached CommCare HQ.
+
+If the upload returns `hq_lookup_coordination_needed`, relay its message,
+which names the table and project space. Ask the publisher to open that table
+in Nova Project data and start the update window after the team has paused
+table edits and worker syncs. Once the publisher says the window is open,
+upload again for the same app and project space with the returned
+`lookup_continuation` and the user's existing confirmations.
+
+If the publish message asks for an assignment review, send the current
+publisher to the table's **Review published assignments** action in Nova
+Project data. They start the review for the named project space, download
+just that table from CommCare HQ, and add the new workbook to Nova. They
+confirm the file was downloaded after the review opened, then review and
+confirm the assignments. Retry for the same app and project space. If HQ
+already has the pending assignments, Nova records them and closes the update
+window used for that edit. A remaining change to who receives the table
+requires a new update window when publishing resumes. The prior publisher's
+HQ checkpoint belongs to their connection.
+
+A table brought in from HQ can keep its original row assignments even
+while it goes to every worker. If the publisher took over the table
+without its workbook, they can use **Review published assignments**
+while it still goes to every worker. They start the review before
+downloading the selected table, then choose **Keep HQ assignments**.
+This records the saved assignments without replacing Nova's pending
+row edits.
+
 The first upload of a case change records where CommCare HQ keeps it, which
 changes the saved app. Work begun with `begin_work` before the upload must be
 begun again.
@@ -708,9 +740,37 @@ On a failed upload, surface `error_type` and `message` from the response:
   changes nothing and answers what the change does. Show its `title`, `lines`
   and `apps`, and ask. Where its `title` is null and `lines` is empty, the
   table is already managed in Nova: there is nothing to ask, so upload again.
-  Only on a yes, send the same call again with that answer's
-  `review_digest`. If the tool returns an `error_type`, relay its `message`
-  and stop. Both calls need HQ Write, HQ Import and access to the Project.
+  When the preview has `source_workbook_required: true`, ask the user to
+  download just that table from `source_workbook_href` after the current
+  review opened. Ask them to confirm the download timing and provide the file.
+  For a global table with repeated declarations of the same field, Nova can
+  usually verify the index flags through the worker fixture. If the transfer
+  asks for a workbook to identify the indexed declarations, show the current
+  review and ask for the same fresh download confirmation.
+  Once the user agrees to the transfer, send the same call with the current
+  `review_digest`. When using a workbook, include the corresponding
+  `source_review_token`, the file in `current_workbook_base64`, and
+  `confirmed_current_workbook: true` after the user confirms the download.
+  For a workbook larger than the inline tool limit, use
+  `stage_lookup_source_workbook` with `purpose: "takeover"`, the current
+  review digest and token, and the original file's byte count. Send the
+  original file in consecutive base64 parts using the returned part size,
+  upload ID and byte offset. Pass the completed ID in
+  `current_workbook_upload_id` with the confirmation. Keep the same ID
+  and offset if a part needs to be retried.
+  To recover an incomplete read-only source inventory, start an
+  `inspect_lookup_source` workbook review before asking for the same download
+  confirmation. Stage the file with `purpose: "inspect"`. Call
+  `inspect_lookup_source` with `operation: "workbook"`, the
+  `workbook_upload_id`, `source_review_token`,
+  `confirmed_current_workbook: true` and `refresh_inventory: true`.
+  If HQ pauses requests, use the same completed upload and review token to
+  resume. The receipt is available after Nova checks the complete inventory.
+  If the user chooses to discard that check, send its original review token
+  and upload ID to `stage_lookup_source_workbook` with `purpose: "inspect"`
+  and `discard: true`.
+  If the tool returns an `error_type`, relay its `message` and stop. Both
+  calls need HQ Write, HQ Import and access to the Project.
   For a table result, read `ok` and `reason`. The change landed only where the
   second call answers `ok: true` with `managed_by: "nova"`; relay its
   `message`, then upload again. Where `ok` is false, nothing changed, and
@@ -750,6 +810,35 @@ they have already given in this upload, `confirm_plan_features`,
 `accept_placement_moves`, `adopt_resources` and `discard_hq_changes`
 together, plus the new one, until an upload goes ahead.
 Never ask the user the same question twice.
+
+## Returning lookup table management to CommCare HQ
+
+Read the management preview with `set_lookup_table_management` and
+`managed_by: "commcare-hq"`. Explain that the source columns and rows
+replace the Nova copy, including any unpublished Nova edits. Show the
+affected apps and confirm the change with the current `review_digest`.
+
+For a paused direct read, show `pending_hand_back.rows_read` if available.
+Use the same management confirmation to resume. When the user asks to cancel
+the direct read, send its `generation_id` as `cancel_hand_back_generation`
+with `managed_by: "commcare-hq"`.
+
+If CommCare HQ cannot list the rows, open the workbook review with
+`open_hand_back_workbook_review: true`, `managed_by: "commcare-hq"` and
+the current `review_digest`. Ask the user to download just this table after
+the review opens and confirm when they downloaded it. Stage larger files with
+`stage_lookup_source_workbook`, `purpose: "hand-back"`, the same digest and
+`source_review_token`. To confirm the hand-back, send the digest, token,
+`confirmed_current_workbook: true` and either `current_workbook_upload_id` or
+`current_workbook_base64`. If the check pauses, reopen the workbook review
+and continue with its returned upload ID. The management preview exposes
+`pending_hand_back_workbook` with the upload ID and checked row count. When
+the user asks to cancel the workbook check, send that ID in
+`cancel_hand_back_workbook_upload`, including when a later edit makes the
+workbook ineligible to resume. When the user chooses to replace a paused
+workbook, send `restart_workbook_review: true` when opening the review.
+`stage_lookup_source_workbook` needs HQ Import, and HQ Write as well when its
+`purpose` is `takeover` or `hand-back`.
 
 ## Changes made in CommCare HQ
 
@@ -920,10 +1009,15 @@ ToolSearch({query: "select:mcp__plugin_nova_nova__get_entry_points,mcp__nova__ge
 Read `get_entry_points` to choose the authored immutable `entryPointUuid` and
 its `requiredSelections`. Call `get_entry_point_link` with
 `{app_id, server, domain, entry_point_uuid, selections}`, using the exact
-selected server and project space. Each selection is `{module_uuid, case_ids}`;
-use external HQ case IDs, never Nova case row IDs. Preserve order and supply
-every required selection within its cardinality and maximum. If the form
-lists case creations under `caseCreations.supplied`, also send
+selected server and project space. Each selection supplies `module_uuid`
+and `case_ids`. Include `selection_uuid` from the required selection’s
+`selectionUuid` when present. A form can take two separately named choices
+from the same list. Use external HQ case IDs and supply every required
+selection. A single-case argument needs one ID. Web Apps can
+receive several cases in the supplied order, and an ID can occur more than
+once. A menu’s checkbox limit applies when the worker chooses cases on that
+list. Public HQ links change spaces in case IDs to plus signs. Use a case ID
+without spaces when sharing such a link. If the form lists case creations under `caseCreations.supplied`, also send
 `creations: [{operation_uuid, case_id}]` with a fresh external case ID for
 each supplied creation. A selected case's ID cannot also name a new case.
 

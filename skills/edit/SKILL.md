@@ -490,6 +490,9 @@ Keep the explicit formula when editing the lookup unless the builder wants
 the companion to match a different key.
 An argument or result formula can use `case-list-lookup-counts()` for earlier
 case selections. Its own result becomes available after that selection.
+A lookup value can read the worker's details. On Android, a list with a
+tile layout can send them only when something else on the list or its forms
+loads them, such as a tile cell that shows them. Nova says so on save.
 Keep the order and exact names of the lookup's rows. Android sends the
 last argument with a given name and checks fallback responses from first
 to last. Preserve saved spelling and evaluation controls on unrelated
@@ -734,6 +737,10 @@ use Web Apps, review an ASCII root before changing submitted paths.
 Use the case change tools for case effects. A case change brought in from HQ
 can have a position among the form's questions. Keep that position while
 editing its effect, unless the worker workflow calls for a different order.
+A change read with `get_case_operations` can list parts under `readOnly`.
+Nova keeps those parts as they are when the change is updated. Send the
+change back without `readOnly`, and tell the builder when the edit they
+want is one of those parts.
 Use `modifiedAt` and `modifiedBy` for a Save to Case change that supplies a
 particular modification time or worker ID. These values apply to that case
 change. A close records them as its closing time and worker. Use

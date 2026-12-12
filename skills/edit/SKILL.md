@@ -309,6 +309,12 @@ range. Test a historical value beside an ordinary number. For Search on a
 custom date-and-time property, check values within the same second whenever a
 bound has no fractional part.
 
+In a Search filter, `matches-pattern` can test a worker value to choose
+which condition the device sends to HQ. A pattern matches anywhere in
+the value. Use `^` for a prefix. Keep this test on the device. HQ cannot
+run a pattern against each candidate case. Check the returned cases for
+a matching worker and a worker who takes the other branch.
+
 In a Web Apps menu that workers can reach only through Search, a long Details
 calculation can read the submitted Search answers. Keep the calculation’s
 Search-only setting and its fallback when editing it. Test a Search with the
@@ -590,6 +596,15 @@ link’s `target` to `{"kind":"worker-record"}` and `targetType` to
 `commcare-user` for a new link. Preserve the saved label of a connection
 brought in from HQ. Preview resolves the worker record from the form’s
 opening. When none was available then, the connection is empty.
+
+Before editing a saved connection, check `get_case_operations` for
+`nativeIndex` in the read-only facts. Omit those facts from the update.
+With `lookup`, a case ID that finds no matching case of that type at
+form opening removes the connection on submission. Explain that effect
+before changing the calculation. Test a match and a miss. To retain an
+existing removal with a blank type in `update_case_operation`, keep the
+same identifier, `"targetType": ""` and `"target": null`. Supply a case
+type for any new connection or removal.
 
 When a create derives its case type from a worker’s answers, send
 `typeExpression` in place of `caseType`. Read the existing operation with

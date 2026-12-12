@@ -363,6 +363,15 @@ types, use the destination's worker-record setting and test with matching
 and nonmatching records. Keep project-space search matching and claims for
 a check in the connected project space.
 
+Keep the exact spelling of each case property you read. When a name
+doesn't fit a hashtag, use `record-property('first.name', 'patient', 'form')`
+for the patient loaded by a form and `property('patient', 'first.name')`
+for a row in a calculated column. A readable name may be unavailable for
+a Case Management preload or write. Use the saved name when addressing an
+existing property with `get_case_property`, `update_case_property`,
+`remove_case_properties` or `rename_case_properties`. Check a populated
+case and one with no value. Changing a read leaves existing HQ data in place.
+
 Keep literal index keys on a saved Search order. A plain index key such as
 `status` reads the stored property. The record status reads its open or closed
 state. A request row with `kind: "match-all"` keeps its place and leaves the

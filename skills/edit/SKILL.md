@@ -206,6 +206,12 @@ heading and field already share a worker label, keep that link by omitting
 to link the wording and `null` to separate it. An empty `searchGroups` array
 makes a flat list. Android keeps the fields in order.
 
+Use `count(#search/phone) > 0` in a Web Apps Search requirement or check
+to test whether an answer was supplied. Skipping the field gives zero.
+**Search for blank** and an empty starting value on opening each give one.
+Keep the complete condition and its message when editing a check brought
+in from CommCare HQ, including any rule about quotation marks.
+
 Address search on Web Apps needs advanced case search and the Geocoder plan
 feature. Preserve `allowBlank` on an address picker when it is already set.
 In Web Apps, ticking it leaves the receiving answers as they were. A receiving

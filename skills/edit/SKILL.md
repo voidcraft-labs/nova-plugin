@@ -480,6 +480,12 @@ the total. Check a numeric quantity and one the calculation cannot read as
 a number. The second saves a blank. If the update is skipped altogether,
 the earlier value stays in place.
 
+In a case operation, `selected-any(#form/colors, 'red')` checks whether
+the worker chose Red. `#form/colors = 'red'` checks the entire answer,
+so it fails when the worker also chose Blue. An exact comparison keeps
+the order of the choices. Preserve quoted codes such as `'01'` when
+the spelling matters. Compare with a number only for a numeric test.
+
 Use `case-list-lookup-count()` in a form reached through one physical
 Android companion lookup selection. Each route to that form or a shared
 copy must reach the same lookup detail. The formula counts distinct keys

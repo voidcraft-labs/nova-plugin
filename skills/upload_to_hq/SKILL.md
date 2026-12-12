@@ -141,6 +141,11 @@ message as the confirmation, before the user says yes, relay `lead`, then
 `workers.lines`, then `hq_only.lines`, each `sentence` as written, then
 `reassurance` where it is not null, then `note`.
 
+If the check also returns `lookup_session_notice`, the change lets an Android
+case lookup send configured worker details to a companion app. An automatic
+lookup can send them as soon as the list opens. Include that warning in the
+review. Keep the notice value for this app and project space only.
+
 Speak in app capabilities, not implementation settings: never show capability
 `id` values, private project-space setting names, or private setting slugs. This
 is a destination check, never a Nova authoring constraint. Do not remove, undo,
@@ -216,6 +221,10 @@ Wait for confirmation. If the user declines, stop. Then call Nova's
 `upload_app_to_hq` tool with
 `{app_id: "<resolved app_id>", domain: "<target>"}`. Always pass the exact
 target explicitly.
+
+After the user agrees to the worker sharing described in step 4, include the
+exact `lookup_session_notice` from that check on this upload and its retries.
+Omit it when the check returned none.
 
 If the upload returns `hq_lookup_publish_checkpoint`, Nova saved its progress
 on the lookup data. Call the tool again for the same app and project space,
@@ -663,7 +672,9 @@ On a failed upload, surface `error_type` and `message` from the response:
 - `app_changed_while_publishing`: the app, or where it publishes, kept
   changing while Nova got it ready, or another Nova app's publish to the same
   HQ app is still finishing. Nothing more was sent. Relay the `message`, which
-  says when to upload again.
+  says when to upload again. If it asks for a new compatibility check, repeat
+  step 4 and confirm the current changes with the user. Discard the earlier
+  `lookup_session_notice` and use only the one returned by the new check.
 - `not_found`: the app is not one the user can edit. Where the `message` says
   the app was deleted, or the user can no longer publish it, while the upload
   ran, CommCare HQ may hold part of what was sent and Nova recorded it. Relay

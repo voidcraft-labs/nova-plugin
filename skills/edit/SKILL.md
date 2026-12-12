@@ -112,6 +112,12 @@ language value. It defaults to the worker’s language code. An app can set a
 different value for each language, and Nova retains existing HQ overrides.
 Use the session language read when you need the device’s language code.
 
+A calculated column can show a date on one row and text such as “Pending”
+on another. When changing a heading, keep each result as it was returned,
+including quotes around text codes such as '02'. Check the displayed values
+and their order separately. A filter on the worker’s restored cases uses a
+number as a position before sorting. Text alone never selects a row.
+
 Use `configure_case_list` with `calculatedSorts` for a Default order rule that reads an independent value. Its priority is shared with the column rules. Keep the returned `calculatedSortUuids` for later edits. To change a rule, supply its `sortUuid` and its complete desired settings. To remove it, send the ID in `removeCalculatedSorts`. A hidden tile field can have a `sort.menuPosition` when its place among worker choices differs from its default priority. Independent choices follow the order of `calculatedSorts`. Check the worker’s order on two unequal values and a tie. Distance uses the worker’s location on Android.
 
 For a fixed tile that came from CommCare HQ, keep each order rule on its
@@ -438,9 +444,11 @@ A selected case value keeps its spelling when saved to a numeric property.
 A new Whole number or Decimal answer still has to be numeric. Use `if()` for
 two outcomes or `cond(condition, value, condition, value, fallback)` for several.
 
-In a case operation, a whole-number answer plus `numeric(a Text answer)` can
-save the sum to a Text property. The sum is blank when the Text answer cannot
-be read as a number.
+A case operation can calculate a Text property from Whole number, Decimal
+and Text answers. For example, `#form/price * numeric(#form/quantity)` saves
+the total. Check a numeric quantity and one the calculation cannot read as
+a number. The second saves a blank. If the update is skipped altogether,
+the earlier value stays in place.
 
 Use `case-list-lookup-count()` in a form reached through one physical
 Android companion lookup selection. Each route to that form or a shared

@@ -444,7 +444,7 @@ A selected case value keeps its spelling when saved to a numeric property.
 A new Whole number or Decimal answer still has to be numeric. Use `if()` for
 two outcomes or `cond(condition, value, condition, value, fallback)` for several.
 
-A case operation can calculate a Text property from Whole number, Decimal
+A case operation can calculate an ordinary Text property from Whole number, Decimal
 and Text answers. For example, `#form/price * numeric(#form/quantity)` saves
 the total. Check a numeric quantity and one the calculation cannot read as
 a number. The second saves a blank. If the update is skipped altogether,

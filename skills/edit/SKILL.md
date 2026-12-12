@@ -115,8 +115,9 @@ Use the session language read when you need the device’s language code.
 A calculated column can show a date on one row and text such as “Pending”
 on another. When changing a heading, keep each result as it was returned,
 including quotes around text codes such as '02'. Check the displayed values
-and their order separately. A filter on the worker’s restored cases uses a
-number as a position before sorting. Text alone never selects a row.
+and their order separately. A standalone numeric filter on the worker’s
+restored cases chooses a position before sorting. With an assigned-case
+exclusion in the same expression, the number acts as a condition.
 
 Use `configure_case_list` with `calculatedSorts` for a Default order rule that reads an independent value. Its priority is shared with the column rules. Keep the returned `calculatedSortUuids` for later edits. To change a rule, supply its `sortUuid` and its complete desired settings. To remove it, send the ID in `removeCalculatedSorts`. A hidden tile field can have a `sort.menuPosition` when its place among worker choices differs from its default priority. Independent choices follow the order of `calculatedSorts`. Check the worker’s order on two unequal values and a tie. Distance uses the worker’s location on Android.
 
@@ -325,8 +326,9 @@ bound has no fractional part.
 In a Search filter, `matches-pattern` can test a worker value to choose
 which condition the device sends to HQ. A pattern matches anywhere in
 the value. Use `^` for a prefix. Keep this test on the device. HQ cannot
-run a pattern against each candidate case. Check the returned cases for
-a matching worker and a worker who takes the other branch.
+run a pattern against each candidate case. Check the returned cases in
+browser Preview for a matching worker and a worker who takes the other
+branch. An isolated App Test stops when it reaches an authored pattern.
 
 In a Web Apps menu that workers can reach only through Search, a long Details
 calculation can read the submitted Search answers. Keep the calculation’s

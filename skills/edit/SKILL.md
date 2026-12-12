@@ -120,6 +120,13 @@ number as a position before sorting. Text alone never selects a row.
 
 Use `configure_case_list` with `calculatedSorts` for a Default order rule that reads an independent value. Its priority is shared with the column rules. Keep the returned `calculatedSortUuids` for later edits. To change a rule, supply its `sortUuid` and its complete desired settings. To remove it, send the ID in `removeCalculatedSorts`. A hidden tile field can have a `sort.menuPosition` when its place among worker choices differs from its default priority. Independent choices follow the order of `calculatedSorts`. Check the worker’s order on two unequal values and a tie. Distance uses the worker’s location on Android.
 
+On a menu with Search, HQ chooses which matching cases to send before
+Default order sorts the results. For a steady order across pages, prefer a
+case property. A calculation using `random()` or `uuid()` can show a case
+twice or skip it when Web Apps redraws the order on a new page. Android
+keeps the order for that load. A calculation using `sleep()` can delay
+the worker, even though Preview uses the result without waiting.
+
 For a fixed tile that came from CommCare HQ, keep each order rule on its
 existing column when editing its priority or comparison. Several source
 rules can use the same displayed value. The worker may see the arrow on

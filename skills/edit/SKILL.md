@@ -638,8 +638,9 @@ type for any new connection or removal.
 
 Try a shared form from each menu that opens it. Check the selected case
 ID, its type and its connections after submission. An ordinary answer
-goes to the selected case. A saved connection or conditional external ID
-change can also set the type from the original form. If the form checks
+goes to the selected case. A saved connection, a close that includes an
+update or an external ID check can also set the type from the original
+form. Keep worker records separate from changes of case type. If the form checks
 that a linked record has the required type, a missing match can stop
 submission.
 
@@ -963,6 +964,13 @@ main type for workers to open. Keep the saved choice when editing Search.
 Use `setCaseSearchAdvanced.resultRecordTypes: "primary-only"` when the builder
 wants that behavior, or `null` to request the menu's usual choices. Check the
 project-space compatibility result before publishing an app with this setup.
+
+Check a form’s opening choices on each platform it runs on. Android can
+keep a record supplied by a standalone Search or another form even when
+that record is outside the local list. Web Apps checks the list again and
+can ask the worker to choose another record. When a menu opens on Results,
+try both the initial list and a Search the worker submits. A starting value
+can affect a saved filter even when the prompt itself is omitted.
 
 For a Search question with a date range, use `default: {from, to}` with inclusive ISO calendar dates when the dates should stay fixed. Use a text calculation when the worker supplies the dates. `get_module` returns that distinction. In a form check, pass both `name:from` and `name:to` when changing the range.
 If another field already uses the exact name of a bound, use `=from:name`

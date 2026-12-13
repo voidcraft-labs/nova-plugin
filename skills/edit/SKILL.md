@@ -636,6 +636,13 @@ existing removal with a blank type in `update_case_operation`, keep the
 same identifier, `"targetType": ""` and `"target": null`. Supply a case
 type for any new connection or removal.
 
+Try a shared form from each menu that opens it. Check the selected case
+ID, its type and its connections after submission. An ordinary answer
+goes to the selected case. A saved connection or conditional external ID
+change can also set the type from the original form. If the form checks
+that a linked record has the required type, a missing match can stop
+submission.
+
 When a create derives its case type from a worker’s answers, send
 `typeExpression` in place of `caseType`. Read the existing operation with
 `get_case_operations` before replacing it. For a formula that can return an

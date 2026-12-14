@@ -829,6 +829,10 @@ Read the management preview with `set_lookup_table_management` and
 replace the Nova copy, including any unpublished Nova edits. Show the
 affected apps and confirm the change with the current `review_digest`.
 
+HQ supplies the columns as text. If Nova stops the transfer because an
+app uses a Date column for Date opened, keep the table in Nova. The user
+can choose another date source in the affected app before trying again.
+
 For a paused direct read, show `pending_hand_back.rows_read` if available.
 Use the same management confirmation to resume. When the user asks to cancel
 the direct read, send its `generation_id` as `cancel_hand_back_generation`

@@ -698,6 +698,10 @@ the original question in each calculation. A whole year such as `2024`
 can reach HQ as January 1 while the worker cannot open the updated case.
 For a new date, use a complete calendar day.
 
+For a lookup, check the column type even when a Hidden Value supplies the
+answer. A Text column can contain values that look like dates. Once the
+opening day reads a Date column, later edits must still supply a date.
+
 Use `ownerAfterCreate` to assign a later owner in the same create. Omit its
 `condition` for an unconditional assignment. When the condition is false,
 the create keeps its initial owner. Check both branches of a conditional

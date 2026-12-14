@@ -217,6 +217,9 @@ makes a flat list. Android keeps the fields in order.
 Use `count(#search/phone) > 0` in a Web Apps Search requirement or check
 to test whether an answer was supplied. Skipping the field gives zero.
 **Search for blank** and an empty starting value on opening each give one.
+On Android, a Search filter still sees an empty starting value after the
+worker edits a different field. Clearing the field removes that answer.
+Check both paths when a blank can change which cases workers find.
 Keep the complete condition and its message when editing a check brought
 in from CommCare HQ, including any rule about quotation marks.
 
@@ -908,6 +911,25 @@ Read the resolved navigation returned by form tools. After a submission,
 Previous resumes the preceding task or record selection. That can be the same
 form's record picker or a menu for the retained records. Ordinary Back follows
 visited screens. Check the actual next task after submitting.
+
+Web Apps can return to an empty list after a form passes a case the list
+doesn't offer, including a case the form just closed. A fresh request can
+show other cases. In an app test that offers `page` without `select` on that
+list, use `{kind: "page", offset: 0}` to request it. Check which case the next
+form actually updates. When the case comes before the form choice, the
+worker picks a form after selecting the replacement. If the form was
+already chosen, the worker continues in it. Android can keep the case
+the link supplied, even if a survey chose it through Search or a
+follow-up passed a different case from the one it just updated.
+
+When Android opens one linked form and leaves another waiting, submit
+the first form and check the next form's case too. Each link can carry
+its own choices. Web Apps opens only the first destination.
+
+An App Test can use the worker and table values that selected the link at
+submission. Android Preview checks the list again if the saved case ID
+alone cannot confirm which form received an automatic link. To check a
+conditional link, try both outcomes and verify which record changed.
 
 Refine the app privately, using focused operations rather than nested creation.
 Save complete progress with `save_work`: pass `work_id`, a unique `request_id`,

@@ -892,6 +892,12 @@ in the submission while a separate case property receives only the date.
 
 Keep `device-datetime-default()` when editing a brought-in starting value
 that uses it. This preserves the original clock cast when the form opens.
+When HQ loads a saved timestamp directly into a Date and time Hidden Value,
+the clock adjusts to the worker’s time zone but the supplied day stays
+the same, even across midnight. A Text preload keeps the original spelling.
+A starting calculation can already have adjusted the day. Check both sides
+of midnight before replacing a preload with a calculation.
+
 If a date-and-time Hidden Value calculates a clock in one branch and text in
 another, check both outcomes in Case Management. A direct native save can
 store the clock's day in one branch and the exact text in the other.
@@ -917,11 +923,20 @@ With **Save only if changed**, a direct Number answer to a Text case
 property compares numerically with the stored text. Entering `7` leaves a
 stored `007` as written. A genuinely changed answer is saved as text.
 
-In Basic Case Management the same comparison applies to a Whole Number
-question that updates the selected case’s name, external ID or location ID.
-Keep the question itself as the source. A nonblank owner update can still
-run when those digits match. Check who should see the case after a sync.
-Use a Text question when a code needs to keep its leading zeroes.
+In Basic Case Management the same rule applies when a follow-up or close
+form saves a Whole Number or Decimal answer directly to the selected case’s
+name, external ID or location ID. Keep the question itself as the source.
+With **Save only if changed**, `7.0` keeps `007` and `7.25` replaces it.
+The comparison happens before rounding for storage. A nonblank owner
+update can still run when the digits match. Verify the worker or group
+ID and who sees the case after a sync.
+
+A Basic registration can save an answer as the new case’s external ID.
+Check the case name separately. When a registration saves checkbox
+choices and a follow-up saves Text to the same ID, check both forms.
+The choices keep their codes in order, so `007 008` and `008 007`
+differ. Use Text for a typed code that needs leading zeroes. A direct
+Date and time answer as a location ID still stops the import.
 
 Read the resolved navigation returned by form tools. After a submission,
 Previous resumes the preceding task or record selection. That can be the same

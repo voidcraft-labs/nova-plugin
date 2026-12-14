@@ -935,8 +935,8 @@ from the menu. The new registration drops the waiting form.
 Web Apps opens the first applicable destination. An explicit assignment
 of a single case checks that the device holds that case with the required
 type. An automatic match adds no such check. If no destination with a
-condition or case check applies, **Otherwise** runs before any destination
-set to run every time.
+condition or case check applies, the app checks **Otherwise** before any
+destination set to run every time. **Otherwise** can have its own case check.
 
 An App Test can use the worker and table values that selected the link at
 submission. Android Preview checks the list again if the saved case ID

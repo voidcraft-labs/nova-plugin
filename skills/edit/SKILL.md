@@ -329,9 +329,10 @@ bound has no fractional part.
 In a Search filter, `matches-pattern` can test a worker value to choose
 which condition the device sends to HQ. A pattern matches anywhere in
 the value. Use `^` for a prefix. Keep this test on the device. HQ cannot
-run a pattern against each candidate case. Check the returned cases in
-browser Preview for a matching worker and a worker who takes the other
-branch. An isolated App Test stops when it reaches an authored pattern.
+run a pattern against each candidate case. Use an App Test or Preview
+to check the returned cases with a value that matches and one that
+doesn’t. If the chosen branch needs a missing worker detail, report
+which check stopped and what value it needs.
 
 In a Web Apps menu that workers can reach only through Search, a long Details
 calculation can read the submitted Search answers. Keep the calculation’s

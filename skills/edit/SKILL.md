@@ -352,10 +352,15 @@ When a child form reads an answer used to find its parent record, qualify it
 as `#search/<parent module id>/<prompt name>`. The child menu's own answers
 use `#search/<prompt name>`. Opening the form without that parent Search
 leaves its answer blank. Test the route through both searches, including a
-shared form through each menu that lists it. The original menu supplies the
-case types and selection order. A listing menu can keep its own columns,
-filters, and immediate parent screen. Check which cases the worker can pick
-and where they land after submitting. If Nova refuses an inline Search return that would need a
+shared form through each menu that opens it. When one menu lists another
+menu's forms, the original menu supplies the case types and selection order.
+The listing menu can keep its own columns, filters and immediate parent
+screen. When `get_form` reports `openingChoicesFrom: "shared-entry"`, use
+that entry's choices and IDs. It can replace a choice, add one or leave one
+out. Edit shared questions and case changes on the original form.
+
+Check which cases the worker can pick and where they land after submitting.
+If Nova refuses an inline Search return that would need a
 case the form creates only sometimes, follow the refusal. Choose First menu
 after submit to keep the conditional creation, or have the form always create
 the case when the workflow calls for it.
@@ -924,7 +929,14 @@ follow-up passed a different case from the one it just updated.
 
 When Android opens one linked form and leaves another waiting, submit
 the first form and check the next form's case too. Each link can carry
-its own choices. Web Apps opens only the first destination.
+its own choices. Try backing out of a registration and opening it again
+from the menu. The new registration drops the waiting form.
+
+Web Apps opens the first applicable destination. An explicit assignment
+of a single case checks that the device holds that case with the required
+type. An automatic match adds no such check. If no destination with a
+condition or case check applies, **Otherwise** runs before any destination
+set to run every time.
 
 An App Test can use the worker and table values that selected the link at
 submission. Android Preview checks the list again if the saved case ID

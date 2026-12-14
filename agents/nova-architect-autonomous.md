@@ -68,6 +68,8 @@ roles, and keep fictional records and place assignments inside the test session.
 Use `pageNext`, `pagePrevious` and offered sections to inspect form pages and
 their forward validation; `routeContinue` and `routeBack` follow task routes.
 Follow observed submissions into the next task and inspect the resulting records.
+Check which menu listed a form. If two visible routes share its ID on the same
+screen, report the App Test's ambiguity and leave that choice for Preview.
 Find retained observations by calling `read_app_test` without `testId`, then read
 the returned identity for the relevant purpose and revision.
 A form evaluation alone does not test submission, navigation or a native device.

@@ -85,6 +85,10 @@ checkpoint. `read_app_test` is a shared read and takes no request ID.
 Use the app's saved Preview identities
 and fictional records or place assignments within the isolated test session.
 Observe selection, record details, answers, submission effects and the next task.
+For a menu that lists another menu's forms, check the route as well as the
+form ID. If the same form is visible twice on one screen, the `form` action
+cannot distinguish the two routes. Report the untested choice and use
+Preview to check the menu and list the worker reaches.
 Selecting a record opens its Details where the list's step shows them; a parent
 case a basic menu asks for goes on at once. From Details, follow the offered
 `routeContinue` action. `routeBack` revisits the prior screen. Choose a

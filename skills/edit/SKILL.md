@@ -692,6 +692,11 @@ the device’s case database expects a day. In a form brought in with both a
 rename and a separate `name` write, keep both. The worker first sees the
 device’s case name, and the next restore uses the name that HQ saved.
 
+If several forms set `date_opened`, check each one separately. Preserve
+the original question in each calculation. A whole year such as `2024`
+can reach HQ as January 1 while the worker cannot open the updated case.
+For a new date, use a complete calendar day.
+
 Use `ownerAfterCreate` to assign a later owner in the same create. Omit its
 `condition` for an unconditional assignment. When the condition is false,
 the create keeps its initial owner. Check both branches of a conditional
@@ -911,6 +916,12 @@ as days from its date epoch.
 With **Save only if changed**, a direct Number answer to a Text case
 property compares numerically with the stored text. Entering `7` leaves a
 stored `007` as written. A genuinely changed answer is saved as text.
+
+In Basic Case Management the same comparison applies to a Whole Number
+question that updates the selected case’s name, external ID or location ID.
+Keep the question itself as the source. A nonblank owner update can still
+run when those digits match. Check who should see the case after a sync.
+Use a Text question when a code needs to keep its leading zeroes.
 
 Read the resolved navigation returned by form tools. After a submission,
 Previous resumes the preceding task or record selection. That can be the same

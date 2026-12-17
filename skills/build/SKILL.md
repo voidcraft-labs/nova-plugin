@@ -136,9 +136,11 @@ Search defaults to ordering by label. A starting value can depend on a
 worker or session value available before record selection. A visible text
 field can use a greater-than comparison between the worker name and fixed
 text. Both platforms interpret the operands as numbers. A check can read
-the worker's Search answers too. Web Apps enforces those checks and can
-collapse Search headings. Android shows the ordered fields without
-headings and runs Search without those checks. Test the intended platform,
+the worker's Search answers too. Both platforms evaluate required conditions
+and check nonempty starting answers when Search opens. An invalid pattern
+can prevent it from opening. Web Apps enforces the checks on submission
+and can collapse headings. Android shows the fields without headings and
+lets the worker submit even if a check fails. Test the intended platform,
 and use the connected project space to check its own Search and claims.
 
 

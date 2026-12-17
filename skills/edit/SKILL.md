@@ -375,8 +375,11 @@ Keep worker and session values distinct from a case that has yet to be
 selected. Starting values can use declared worker information or session
 values appropriate to the expression's scope. Read the active
 `get_authoring_guide` for expressions that read worker records and sessions.
-Web Apps enforces Search requirements and checks that read Search answers
-or count the worker’s restored cases. Use `count(device-records()) > 0` to
+Both platforms evaluate required conditions and check nonempty starting
+answers when Search opens. An invalid pattern can prevent it from opening.
+Web Apps enforces requirements and checks on submission. Android lets the
+worker submit even when a check fails. Checks can read Search answers and
+count the worker’s restored cases. Use `count(device-records()) > 0` to
 count across types or `count(cases('patient')) > 0` for one type. Either can
 filter its records. A count can compare each case's Text property with its
 named relationship ID, as in

@@ -686,12 +686,14 @@ after creation. Add `renameCondition` when only the rename depends on an
 answer. Other values in the same case change still save when the rename
 doesn't run.
 
-Use a `date_opened` write with a calendar date to correct when a record
-was opened. Preserve an existing timestamp calculation on an HQ form if
-the builder is editing something else. HQ can keep its full instant while
-the device’s case database expects a day. In a form brought in with both a
-rename and a separate `name` write, keep both. The worker first sees the
-device’s case name, and the next restore uses the name that HQ saved.
+To correct when a record was opened, save a calendar date to `date_opened`.
+Nova uses Save to Case for this write. If another answer needs **Save only
+if changed**, put the opening date in a separate change to the same record.
+
+Keep an existing opening timestamp calculation when editing another part
+of a form. A Hidden Value can supply just the day or the full timestamp.
+When HQ accepts the full timestamp, the worker may still be unable to open
+the updated case until the next sync. Check both before and after sync.
 
 If several forms set `date_opened`, check each one separately. Preserve
 the original question in each calculation. A whole year such as `2024`
@@ -701,6 +703,10 @@ For a new date, use a complete calendar day.
 For a lookup, check the column type even when a Hidden Value supplies the
 answer. A Text column can contain values that look like dates. Once the
 opening day reads a Date column, later edits must still supply a date.
+
+In a form brought in with both a rename and a separate `name` write, keep
+both. The worker first sees the device’s case name, and the next restore
+uses the name that HQ saved.
 
 Use `ownerAfterCreate` to assign a later owner in the same create. Omit its
 `condition` for an unconditional assignment. When the condition is false,

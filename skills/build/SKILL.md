@@ -230,10 +230,8 @@ form. A question asking the worker to choose a point records a separate answer.
 A test session can supply `locationFix` with latitude, longitude, altitude
 and accuracy, or leave it out to exercise a phone without a fix. Check the
 submission’s `submissionLocation` alongside any point answer.
-The same fix supplies `here()` in Android Search results and Details.
 
 For Android, calculate Search columns from the cases returned by Search.
 Reading a submitted prompt can stop the list, including when only some
-rows take that branch. Check both branches. When Search is separate from
-the list, keep a calculation for ordinary case openings and test a local
-case before running Search.
+rows take that branch. Check both branches and each way the worker can
+reach the list and Details.

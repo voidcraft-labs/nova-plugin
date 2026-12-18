@@ -112,12 +112,9 @@ language value. It defaults to the worker’s language code. An app can set a
 different value for each language, and Nova retains existing HQ overrides.
 Use the session language read when you need the device’s language code.
 
-A calculated column can show a date on one row and text such as “Pending”
-on another. When changing a heading, keep each result as it was returned,
-including quotes around text codes such as '02'. Check the displayed values
-and their order separately. A standalone numeric filter on the worker’s
-restored cases chooses a position before sorting. With an assigned-case
-exclusion in the same expression, the number acts as a condition.
+A standalone numeric filter on the worker’s restored cases chooses a
+position before sorting. With an assigned-case exclusion in the same
+expression, the number acts as a condition.
 
 Use `configure_case_list` with `calculatedSorts` for a Default order rule that reads an independent value. Its priority is shared with the column rules. Keep the returned `calculatedSortUuids` for later edits. To change a rule, supply its `sortUuid` and its complete desired settings. To remove it, send the ID in `removeCalculatedSorts`. A hidden tile field can have a `sort.menuPosition` when its place among worker choices differs from its default priority. Independent choices follow the order of `calculatedSorts`. Check the worker’s order on two unequal values and a tie. Distance uses the worker’s location on Android.
 
@@ -127,13 +124,14 @@ case property. A calculation using `random()` or `uuid()` can show a case
 twice or skip it when Web Apps redraws the order on a new page. Android
 keeps the order for that load. A calculation using `sleep()` can delay
 the worker, even though Preview uses the result without waiting.
-Nested `coalesce()` calls can repeat a random choice that affects whether
-a wait fails. In Android Search results they can also repeat `now()` or
-`today()`. Preview and App Tests stop if a cell needs more than 64 reads
-of the same clock value for one case, or if more than six fallback levels
-each double work that can change a wait. Explain which limit stopped the
-test. CommCare receives the saved formula. Keep it unless the builder wants
-to simplify it.
+
+In a date comparison, CommCare can read the hour and minutes separately.
+If a random choice supplies the date and time, those reads can choose
+different values. A `coalesce()` can also evaluate a fallback that never
+supplies the result. Check each date and any `sleep()` in the alternatives.
+If Preview or an App Test stops repeated calculations for a case, explain
+which formula reached the limit. Offer to simplify nested date conversions
+or fallbacks. Import, editing, export and publishing keep the saved formula.
 
 For a fixed tile that came from CommCare HQ, keep each order rule on its
 existing column when editing its priority or comparison. Several source
@@ -346,8 +344,8 @@ doesn’t. If the chosen branch needs a missing worker detail, report
 which check stopped and what value it needs.
 
 In a Web Apps menu that workers can reach only through Search, a long Details
-calculation can read the submitted Search answers. Keep the calculation’s
-Search-only setting and its fallback when editing it. Test a Search with the
+calculation can read the submitted Search answers. Preserve the existing
+formulas and Search-only setting when editing it. Test a Search with the
 answer present and one where the worker leaves it blank.
 
 A visible text Search field's starting value can compare the worker name
@@ -421,6 +419,17 @@ existing property with `get_case_property`, `update_case_property`,
 `remove_case_properties` or `rename_case_properties`. Check a populated
 case and one with no value. Changing a read leaves existing HQ data in place.
 
+In `rename_case_properties`, use the saved name for `from`. Choose a
+`to` name Nova accepts for a new property. The rename moves references
+and saved values in Nova. If a question or Search checks all case types,
+review how it uses both names before renaming either one.
+
+Check each place a property appears. A calculation can display
+`first.name` where a Children tab filter or mapping condition cannot use
+it. Some names need Web Apps when the device reads them. After hiding a
+field or changing tiles to rows, check List search and Default order.
+Open each Details tab and check the case and translated labels it shows.
+
 Keep literal index keys on a saved Search order. A plain index key such as
 `status` reads the stored property. The record status reads its open or closed
 state. A request row with `kind: "match-all"` keeps its place and leaves the
@@ -441,8 +450,8 @@ position starting at 1. Use `count(#search/age) > 0` to check for an
 answer without selecting by position. Inside a property filter,
 `choice-value()` reads the value and `stored-property('ward')` reads the
 ward on the case that holds it. In a Search validation, use the value
-in a condition such as `choice-value() = '17'`. Text by itself selects
-no value, even when the property holds an answer.
+in a condition such as `choice-value() = '17'`. Nova requires a condition
+or a numeric position here and refuses text on its own.
 For a requirement, filter the records before selecting the property or
 select by position. Inside a `linked-record-id(...)` filter,
 `record-attribute('case_type')` and `record-attribute('relationship')`
@@ -616,7 +625,7 @@ of date. Review or replace it explicitly.
 
 In a standalone Web Apps menu that opens with Search, a calculated column
 can show one submitted Search value on the result's Details screen. Set
-`notOnList: true`, use a literal Text expression for an ordinary case opening,
+`notOnList: true`, keep the column's literal Text expression,
 and point `searchResultDetail.inputUuid` to a Text, Date, Date range,
 Barcode, single-choice or multiple-choice field. When a worker selects several
 choices, Details shows their submitted values in question order separated by
@@ -625,12 +634,12 @@ connection's request key. Keep the prompt's UUID on the column so its
 Details text follows that prompt when the builder renames it. A hidden Text
 or choice field can show its submitted starting value. A missing value
 contributes empty text. Use `searchResultDetail.text`
-for fixed wording on Search results. Test a submitted value, an empty value,
-and an ordinary opening of the same case.
+for fixed wording. Test a submitted value and an empty value. Check the
+same case on every route that can open Details.
 
 Use `searchResultCalculation.expression` for calculations over completed
-Search results. The column's ordinary `expression` continues to run outside
-Search. Use `search-results('displayed')` for the case on screen,
+Search results. Preserve the column’s existing `expression` and check
+the same case outside Search. Use `search-results('displayed')` for the case on screen,
 `search-results('matches')` for the matches, or `search-results('all')` to
 include supporting records. Use `search-result-at('matches', 2)` for the
 second match in the order Search returned. A filter works on each returned
@@ -643,19 +652,10 @@ omitted answer. Keep the column and prompt identities when changing the
 formula. Check different responses, a missing answer, and an ordinary
 opening of the same case.
 
-Android can read the cases returned by Search. It does not keep the
-submitted answers, even when an inline Search column has a sort or a tile.
-If a calculation always reads one, keep the app on Web Apps. A conditional
-read can stop the list when a particular case takes that branch, even on a
-later page. An optimized column can show an error in the cell instead.
-Check both branches, the order and the list filter in Preview. For Android,
-prefer a value on the returned case and confirm it means the same thing
-as the submitted answer.
-
-Keep a calculation for ordinary case openings on Android when Search
-is separate from the list. Workers can open local cases even if Web Apps
-opens Search first. Check a local case before running Search, then the
-returned case, its Details and the tile above the form.
+Android can read the cases returned by Search. A calculation that
+reaches for a submitted answer can stop the screen. Check both branches
+in Preview. For Android, prefer a value on the returned case and confirm
+it means the same thing as the submitted answer.
 
 A brought-in Web Apps list can keep a Short calculated column that shows a
 text property from a row returned by its preceding inline Search. Edit the
@@ -1213,8 +1213,6 @@ form. A question asking the worker to choose a point records a separate answer.
 A test session can supply `locationFix` with latitude, longitude, altitude
 and accuracy, or leave it out to exercise a phone without a fix. Check the
 submission’s `submissionLocation` alongside any point answer.
-The same fix supplies `here()` in Android Search results and Details.
-Check the order by distance with two cases at different locations.
 
 
 When the project space supplies a menu's search, use `configure_project_search`

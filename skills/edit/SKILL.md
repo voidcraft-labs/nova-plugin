@@ -112,9 +112,12 @@ language value. It defaults to the worker’s language code. An app can set a
 different value for each language, and Nova retains existing HQ overrides.
 Use the session language read when you need the device’s language code.
 
-A standalone numeric filter on the worker’s restored cases chooses a
-position before sorting. With an assigned-case exclusion in the same
-expression, the number acts as a condition.
+A calculated column can show a date on one row and text such as “Pending”
+on another. When changing a heading, keep each result as it was returned,
+including quotes around text codes such as '02'. Check the displayed values
+and their order separately. A standalone numeric filter on the worker’s
+restored cases chooses a position before sorting. With an assigned-case
+exclusion in the same expression, the number acts as a condition.
 
 Use `configure_case_list` with `calculatedSorts` for a Default order rule that reads an independent value. Its priority is shared with the column rules. Keep the returned `calculatedSortUuids` for later edits. To change a rule, supply its `sortUuid` and its complete desired settings. To remove it, send the ID in `removeCalculatedSorts`. A hidden tile field can have a `sort.menuPosition` when its place among worker choices differs from its default priority. Independent choices follow the order of `calculatedSorts`. Check the worker’s order on two unequal values and a tie. Distance uses the worker’s location on Android.
 
@@ -344,8 +347,8 @@ doesn’t. If the chosen branch needs a missing worker detail, report
 which check stopped and what value it needs.
 
 In a Web Apps menu that workers can reach only through Search, a long Details
-calculation can read the submitted Search answers. Preserve the existing
-formulas and Search-only setting when editing it. Test a Search with the
+calculation can read the submitted Search answers. Keep the calculation’s
+Search-only setting or saved alternative when editing it. Test a Search with the
 answer present and one where the worker leaves it blank.
 
 A visible text Search field's starting value can compare the worker name
@@ -625,7 +628,7 @@ of date. Review or replace it explicitly.
 
 In a standalone Web Apps menu that opens with Search, a calculated column
 can show one submitted Search value on the result's Details screen. Set
-`notOnList: true`, keep the column's literal Text expression,
+`notOnList: true`, use a literal Text expression for the saved alternative,
 and point `searchResultDetail.inputUuid` to a Text, Date, Date range,
 Barcode, single-choice or multiple-choice field. When a worker selects several
 choices, Details shows their submitted values in question order separated by
@@ -634,12 +637,13 @@ connection's request key. Keep the prompt's UUID on the column so its
 Details text follows that prompt when the builder renames it. A hidden Text
 or choice field can show its submitted starting value. A missing value
 contributes empty text. Use `searchResultDetail.text`
-for fixed wording. Test a submitted value and an empty value. Check the
-same case on every route that can open Details.
+for fixed wording. Test a submitted value and an empty value. CommCare can
+also show the fixed wording when the worker opens a local case.
 
 Use `searchResultCalculation.expression` for calculations over completed
-Search results. Preserve the column’s existing `expression` and check
-the same case outside Search. Use `search-results('displayed')` for the case on screen,
+Search results. Preserve the column’s `expression` as a saved alternative.
+It takes effect if you remove the Search calculation. Use
+`search-results('displayed')` for the case on screen,
 `search-results('matches')` for the matches, or `search-results('all')` to
 include supporting records. Use `search-result-at('matches', 2)` for the
 second match in the order Search returned. A filter works on each returned
@@ -652,16 +656,28 @@ omitted answer. Keep the column and prompt identities when changing the
 formula. Check different responses, a missing answer, and an ordinary
 opening of the same case.
 
-Android can read the cases returned by Search. A calculation that
-reaches for a submitted answer can stop the screen. Check both branches
-in Preview. For Android, prefer a value on the returned case and confirm
-it means the same thing as the submitted answer.
+With **Forms read the search**, Android can read the returned cases.
+It drops the submitted answers even when a column has a sort or a tile.
+If a calculation always reads one, keep the app on Web Apps. A conditional
+read can stop the list when a particular case takes that branch, even on a
+later page. An optimized column can show an error in the cell instead.
+Check both branches, the order and the list filter in Preview. For Android,
+prefer a value on the returned case and confirm it means the same thing
+as the submitted answer.
 
-A brought-in Web Apps list can keep a Short calculated column that shows a
-text property from a row returned by its preceding inline Search. Edit the
-column wording without changing the calculation. Check the same case after
-Search and when opening the ordinary list. An ordinary opening has no Search
-value for that column.
+With a separate Search, Android can show local cases before the worker
+runs Search. CommCare can evaluate the Search calculation there even when
+the column has a saved alternative. Keep the app on Web Apps if that
+column needs Search to run first. This includes a count of returned cases.
+If Android matters, look for an equivalent property on the selected case.
+Check where the worker opens the list, Details and the tile above a form.
+A form that borrows a layout needs the same Search for answers and results.
+
+An imported Results column can show a text property of the case returned
+by the preceding inline Search. To change just the label, keep the
+calculation. Adding a Results calculation replaces that property lookup.
+Check the value after Search and on each route the worker uses to open
+the list.
 
 Use the address picker’s `default` expression for its starting calculation.
 An automatic Web Apps Search can use that value as the screen opens. The
@@ -1213,7 +1229,8 @@ form. A question asking the worker to choose a point records a separate answer.
 A test session can supply `locationFix` with latitude, longitude, altitude
 and accuracy, or leave it out to exercise a phone without a fix. Check the
 submission’s `submissionLocation` alongside any point answer.
-
+The same fix supplies `here()` in Android Search results and Details.
+Check the order by distance with two cases at different locations.
 
 When the project space supplies a menu's search, use `configure_project_search`
 to name it or reuse its UUID. Preserve existing named values and their order,

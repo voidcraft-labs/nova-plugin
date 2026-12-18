@@ -390,6 +390,17 @@ types, use the destination's worker-record setting and test with matching
 and nonmatching records. Keep project-space search matching and claims for
 a check in the connected project space.
 
+When checking a form with `evaluate_form`, Android treats `searchAnswers`
+as edits. Leave a field out to keep its starting value, even a blank
+answer that counts as one. Supply an empty string to clear a text answer.
+Android lets the worker edit hidden values too. Supply each answer key
+once, in the order the worker edits the fields. If the worker changes
+the same field twice, check that sequence in Preview. Changing a dropdown
+can clear a choice in another field, even if a later edit makes that
+choice available again.
+On Web Apps, Search supplies hidden values automatically. For a form that
+reads only the Search answers, supply the visible answers together.
+
 Keep the exact spelling of each case property you read. When a name
 doesn't fit a hashtag, use `record-property('first.name', 'patient', 'form')`
 for the patient loaded by a form and `property('patient', 'first.name')`
@@ -411,6 +422,19 @@ read the stored property in that case, or `record-attribute('external_id')`
 to read its external ID. The position follows the worker's restored case
 order. Verify with distinct values and with too few matching cases to reach
 the position.
+
+In a Search check, filters on restored records belong inside
+`device-records(...)` or `cases(...)`. Filters on a property follow
+the property inside `row-value(...)`. A numeric filter selects a
+position starting at 1. Use `count(#search/age) > 0` to check for an
+answer without selecting by position. Inside a property filter,
+`choice-value()` reads the value and `stored-property('ward')` reads the
+ward on the case that holds it. Use these two reads in a Search validation.
+For a requirement, filter the records before selecting the property or
+select by position. Inside a `linked-record-id(...)` filter,
+`record-attribute('case_type')` and `record-attribute('relationship')`
+read the link's target type and relationship. A nested query reads its
+own records.
 
 Use `edit_search_filter` to order the cases the server returns. In a built-in Search, each `indexed-fallback` term replaces every earlier ordering term. Later terms and the separate order break ties. It sorts by number, date and text in the chosen direction,
 with missing values last. Check the cases a worker receives at the result
@@ -1187,6 +1211,14 @@ to Search first or Results first. Use `null` when the builder wants to turn
 it off. A saved Search button condition still belongs to the ordinary case
 list. Opening the form and choosing **Search again** follow the inline Search
 workflow while the forms read Search.
+
+In a Web Apps test, check the available actions for `clearSearch`. It clears
+hidden and blank starting answers too. If a rule stops the first Search,
+try clearing the answers and check the next result. Reopening the menu
+from Home starts a fresh Search with the configured starting answers.
+When Results replaces the fields, the next `search` action opens **Search
+again** with the starting answers. When the fields stay beside Results,
+the action edits the answers on screen.
 
 Read the table definition before editing records that use row details or
 repeated values. Keep the returned column and detail IDs, types, exact text

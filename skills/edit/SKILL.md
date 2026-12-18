@@ -438,7 +438,9 @@ the property inside `row-value(...)`. A numeric filter selects a
 position starting at 1. Use `count(#search/age) > 0` to check for an
 answer without selecting by position. Inside a property filter,
 `choice-value()` reads the value and `stored-property('ward')` reads the
-ward on the case that holds it. Use these two reads in a Search validation.
+ward on the case that holds it. In a Search validation, use the value
+in a condition such as `choice-value() = '17'`. Text by itself selects
+no value, even when the property holds an answer.
 For a requirement, filter the records before selecting the property or
 select by position. Inside a `linked-record-id(...)` filter,
 `record-attribute('case_type')` and `record-attribute('relationship')`
@@ -1233,8 +1235,9 @@ hidden and blank starting answers too. If a rule stops the first Search,
 try clearing the answers and check the next result. Reopening the menu
 from Home starts a fresh Search with the configured starting answers.
 When Results replaces the fields, the next `search` action opens **Search
-again** with the starting answers. When the fields stay beside Results,
-the action edits the answers on screen.
+again** with the starting answers. If those fields have a starting answer
+to clear, `clearSearch` opens **Search again** and clears it. When the
+fields stay beside Results, both actions use the answers on screen.
 
 Read the table definition before editing records that use row details or
 repeated values. Keep the returned column and detail IDs, types, exact text

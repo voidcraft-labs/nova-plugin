@@ -127,20 +127,29 @@ case property. A calculation using `random()` or `uuid()` can show a case
 twice or skip it when Web Apps redraws the order on a new page. Android
 keeps the order for that load. A calculation using `sleep()` can delay
 the worker, even though Preview uses the result without waiting.
+When a random choice can affect whether a wait fails, nested `coalesce()`
+calls can repeat the calculation for every case. Preview and App Tests
+can stop at Nova’s repetition limit. Report that limit separately from a
+negative wait on the device. Keep the saved formula unless the builder
+wants to simplify it.
 
 For a fixed tile that came from CommCare HQ, keep each order rule on its
 existing column when editing its priority or comparison. Several source
 rules can use the same displayed value. The worker may see the arrow on
 an earlier tile slot. Check Preview's default order and each affected
 choice in Sort by after editing the priorities.
+If a fixed tile shows coordinates with a heading, both platforms can read
+the heading as part of the location and lose the map marker. Check the
+marker as well as the saved coordinates.
 
 When `configure_case_selection` enables several-case selection, keep the
 Results tile setting. Web Apps shows the tile above forms again when the
 list returns to one-case selection, if the tile setting is on.
 
-In a grouped tile for an app that runs on Web Apps, place map locations and
-fields marked Android-only in the group heading. Web Apps shows those values
-when they sit below the heading.
+Web Apps hides map locations and Search Only fields in a grouped tile’s
+heading. Below the heading it shows the saved values for every case.
+Preserve the placement when editing a grouped tile. Check that the
+builder intends to show those values before moving them into the body.
 Use a saved connection name such as `parent` or `site.parent`, or `*` to
 consider all direct connections. Use `grouping.predicates` for ordered
 connection tests and positions. A position of `1` picks the first connection

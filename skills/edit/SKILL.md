@@ -127,11 +127,13 @@ case property. A calculation using `random()` or `uuid()` can show a case
 twice or skip it when Web Apps redraws the order on a new page. Android
 keeps the order for that load. A calculation using `sleep()` can delay
 the worker, even though Preview uses the result without waiting.
-When a random choice can affect whether a wait fails, nested `coalesce()`
-calls can repeat the calculation for every case. Preview and App Tests
-can stop at Nova’s repetition limit. Report that limit separately from a
-negative wait on the device. Keep the saved formula unless the builder
-wants to simplify it.
+Nested `coalesce()` calls can repeat a random choice that affects whether
+a wait fails. In Android Search results they can also repeat `now()` or
+`today()`. Preview and App Tests stop if a cell needs more than 64 reads
+of the same clock value for one case, or if more than six fallback levels
+each double work that can change a wait. Explain which limit stopped the
+test. CommCare receives the saved formula. Keep it unless the builder wants
+to simplify it.
 
 For a fixed tile that came from CommCare HQ, keep each order rule on its
 existing column when editing its priority or comparison. Several source
@@ -642,11 +644,18 @@ formula. Check different responses, a missing answer, and an ordinary
 opening of the same case.
 
 Android can read the cases returned by Search. It does not keep the
-submitted answers. If a calculation always reads one, keep the app on
-Web Apps. A conditional read can fail when a particular case takes that
-branch, even on a later page. Check both branches in Preview. When a
-builder wants the list to work on Android, prefer a value on the
-returned case and confirm it means the same thing as the submitted answer.
+submitted answers, even when an inline Search column has a sort or a tile.
+If a calculation always reads one, keep the app on Web Apps. A conditional
+read can stop the list when a particular case takes that branch, even on a
+later page. An optimized column can show an error in the cell instead.
+Check both branches, the order and the list filter in Preview. For Android,
+prefer a value on the returned case and confirm it means the same thing
+as the submitted answer.
+
+Keep a calculation for ordinary case openings on Android when Search
+is separate from the list. Workers can open local cases even if Web Apps
+opens Search first. Check a local case before running Search, then the
+returned case, its Details and the tile above the form.
 
 A brought-in Web Apps list can keep a Short calculated column that shows a
 text property from a row returned by its preceding inline Search. Edit the
@@ -1204,6 +1213,8 @@ form. A question asking the worker to choose a point records a separate answer.
 A test session can supply `locationFix` with latitude, longitude, altitude
 and accuracy, or leave it out to exercise a phone without a fix. Check the
 submission’s `submissionLocation` alongside any point answer.
+The same fix supplies `here()` in Android Search results and Details.
+Check the order by distance with two cases at different locations.
 
 
 When the project space supplies a menu's search, use `configure_project_search`

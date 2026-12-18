@@ -639,6 +639,13 @@ omitted answer. Keep the column and prompt identities when changing the
 formula. Check different responses, a missing answer, and an ordinary
 opening of the same case.
 
+Android can read the cases returned by Search. It does not keep the
+submitted answers. If a calculation always reads one, keep the app on
+Web Apps. A conditional read can fail when a particular case takes that
+branch, even on a later page. Check both branches in Preview. When a
+builder wants the list to work on Android, prefer a value on the
+returned case and confirm it means the same thing as the submitted answer.
+
 A brought-in Web Apps list can keep a Short calculated column that shows a
 text property from a row returned by its preceding inline Search. Edit the
 column wording without changing the calculation. Check the same case after

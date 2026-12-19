@@ -653,7 +653,9 @@ In Search results, `date_opened` gives the UTC day. Indexed results in
 Web Apps also give the UTC day for `last_modified`. Android and unindexed
 results in Web Apps keep the modification time. When order matters within
 a day, check two cases changed on the same day and use a second sort key
-to break ties. Forms and lists of local cases read both as calendar dates.
+to break ties. A form that reads the Search results directly sees the
+same values. When a form or list reads a local case, both values are
+calendar dates.
 
 In Web Apps, the same calculation can combine returned records with submitted
 answers. Refer to prompts as `#search/<name>` or `search('<prompt UUID>')`.

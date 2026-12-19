@@ -143,9 +143,10 @@ In a date comparison, CommCare can read the hour and minutes separately.
 If a random choice supplies the date and time, those reads can choose
 different values. A `coalesce()` can also evaluate a fallback that never
 supplies the result. Check each date and any `sleep()` in the alternatives.
-If Preview or an App Test stops repeated calculations for a case, explain
-which formula reached the limit. Offer to simplify nested date conversions
-or fallbacks. Import, editing, export and publishing keep the saved formula.
+If Preview or an App Test stops repeated calculations for a case or a
+Search field, check which formula reached the limit. Offer to simplify
+nested date conversions or fallbacks. Import, editing, export and
+publishing keep the saved formula.
 
 For a fixed tile that came from CommCare HQ, keep each order rule on its
 existing column when editing its priority or comparison. Several source

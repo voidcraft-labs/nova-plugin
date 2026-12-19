@@ -120,10 +120,11 @@ checklist membership.
 
 Check Search through the worker's real entry menu. Distinguish its own Search
 answers from those that selected a parent record. A shared form can open
-through separately configured menus, so exercise each route. Use Project
-table identities for Search choices and the right scope for worker and
-session values. Preview can show prompts for a search supplied by a project
-space. Verify its actual matches and claims in that space.
+through separately configured menus, so exercise each route. Check both the
+editor’s Project table and the formula supplying Search choices. The choices
+can depend on the worker’s cases or case-sharing groups. Check the scope of
+worker and session values. Preview can show prompts for a search supplied
+by a project space. Verify its actual matches and claims in that space.
 
 
 Journey tests accept a configured worker language at start and a `language`

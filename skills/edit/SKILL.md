@@ -112,21 +112,52 @@ language value. It defaults to the worker’s language code. An app can set a
 different value for each language, and Nova retains existing HQ overrides.
 Use the session language read when you need the device’s language code.
 
+A calculated column can show a date on one row and text such as “Pending”
+on another. When changing a heading, keep each result as it was returned,
+including quotes around text codes such as '02'. In a calculated column,
+`concat` can add a label to the selected result and `string` can display
+its text. For example, `concat('Visit ', if((#case/case_name = 'Ada'), 2, 'pending'))`
+preserves the number and the wording for later edits. Arithmetic still
+needs numeric values. Check the displayed values and their order separately.
+
+A standalone numeric filter on the worker’s
+restored cases chooses a position before sorting. With an assigned-case
+exclusion in the same expression, the number acts as a condition.
+
 Use `configure_case_list` with `calculatedSorts` for a Default order rule that reads an independent value. Its priority is shared with the column rules. Keep the returned `calculatedSortUuids` for later edits. To change a rule, supply its `sortUuid` and its complete desired settings. To remove it, send the ID in `removeCalculatedSorts`. A hidden tile field can have a `sort.menuPosition` when its place among worker choices differs from its default priority. Independent choices follow the order of `calculatedSorts`. Check the worker’s order on two unequal values and a tie. Distance uses the worker’s location on Android.
+
+On a menu with Search, HQ chooses which matching cases to send before
+Default order sorts the results. For a steady order across pages, prefer a
+case property. A calculation using `random()` or `uuid()` can show a case
+twice or skip it when Web Apps redraws the order on a new page. Android
+keeps the order for that load. A calculation using `sleep()` can delay
+the worker, even though Preview uses the result without waiting.
+
+In a date comparison, CommCare can read the hour and minutes separately.
+If a random choice supplies the date and time, those reads can choose
+different values. A `coalesce()` can also evaluate a fallback that never
+supplies the result. Check each date and any `sleep()` in the alternatives.
+If Preview or an App Test stops repeated calculations for a case, explain
+which formula reached the limit. Offer to simplify nested date conversions
+or fallbacks. Import, editing, export and publishing keep the saved formula.
 
 For a fixed tile that came from CommCare HQ, keep each order rule on its
 existing column when editing its priority or comparison. Several source
 rules can use the same displayed value. The worker may see the arrow on
 an earlier tile slot. Check Preview's default order and each affected
 choice in Sort by after editing the priorities.
+If a fixed tile shows coordinates with a heading, both platforms can read
+the heading as part of the location and lose the map marker. Check the
+marker as well as the saved coordinates.
 
 When `configure_case_selection` enables several-case selection, keep the
 Results tile setting. Web Apps shows the tile above forms again when the
 list returns to one-case selection, if the tile setting is on.
 
-In a grouped tile for an app that runs on Web Apps, place map locations and
-fields marked Android-only in the group heading. Web Apps shows those values
-when they sit below the heading.
+Web Apps hides map locations and Search Only fields in a grouped tile’s
+heading. Below the heading it shows the saved values for every case.
+Preserve the placement when editing a grouped tile. Check that the
+builder intends to show those values before moving them into the body.
 Use a saved connection name such as `parent` or `site.parent`, or `*` to
 consider all direct connections. Use `grouping.predicates` for ordered
 connection tests and positions. A position of `1` picks the first connection
@@ -199,6 +230,15 @@ heading and field already share a worker label, keep that link by omitting
 `sharedLabelWith`. The later row supplies the shared wording. Nova keeps any hint saved on the heading when you rearrange the groups. Use the field UUID
 to link the wording and `null` to separate it. An empty `searchGroups` array
 makes a flat list. Android keeps the fields in order.
+
+Use `count(#search/phone) > 0` in a Web Apps Search requirement or check
+to test whether an answer was supplied. Skipping the field gives zero.
+**Search for blank** and an empty starting value on opening each give one.
+On Android, a Search filter still sees an empty starting value after the
+worker edits a different field. Clearing the field removes that answer.
+Check both paths when a blank can change which cases workers find.
+Keep the complete condition and its message when editing a check brought
+in from CommCare HQ, including any rule about quotation marks.
 
 Address search on Web Apps needs advanced case search and the Geocoder plan
 feature. Preserve `allowBlank` on an address picker when it is already set.
@@ -303,9 +343,17 @@ range. Test a historical value beside an ordinary number. For Search on a
 custom date-and-time property, check values within the same second whenever a
 bound has no fractional part.
 
+In a Search filter, `matches-pattern` can test a worker value to choose
+which condition the device sends to HQ. A pattern matches anywhere in
+the value. Use `^` for a prefix. Keep this test on the device. HQ cannot
+run a pattern against each candidate case. Use an App Test or Preview
+to check the returned cases with a value that matches and one that
+doesn’t. If the chosen branch needs a missing worker detail, report
+which check stopped and what value it needs.
+
 In a Web Apps menu that workers can reach only through Search, a long Details
 calculation can read the submitted Search answers. Keep the calculation’s
-Search-only setting and its fallback when editing it. Test a Search with the
+Search-only setting or saved alternative when editing it. Test a Search with the
 answer present and one where the worker leaves it blank.
 
 A visible text Search field's starting value can compare the worker name
@@ -322,10 +370,15 @@ When a child form reads an answer used to find its parent record, qualify it
 as `#search/<parent module id>/<prompt name>`. The child menu's own answers
 use `#search/<prompt name>`. Opening the form without that parent Search
 leaves its answer blank. Test the route through both searches, including a
-shared form through each menu that lists it. The original menu supplies the
-case types and selection order. A listing menu can keep its own columns,
-filters, and immediate parent screen. Check which cases the worker can pick
-and where they land after submitting. If Nova refuses an inline Search return that would need a
+shared form through each menu that opens it. When one menu lists another
+menu's forms, the original menu supplies the case types and selection order.
+The listing menu can keep its own columns, filters and immediate parent
+screen. When `get_form` reports `openingChoicesFrom: "shared-entry"`, use
+that entry's choices and IDs. It can replace a choice, add one or leave one
+out. Edit shared questions and case changes on the original form.
+
+Check which cases the worker can pick and where they land after submitting.
+If Nova refuses an inline Search return that would need a
 case the form creates only sometimes, follow the refusal. Choose First menu
 after submit to keep the conditional creation, or have the form always create
 the case when the workflow calls for it.
@@ -339,8 +392,11 @@ Keep worker and session values distinct from a case that has yet to be
 selected. Starting values can use declared worker information or session
 values appropriate to the expression's scope. Read the active
 `get_authoring_guide` for expressions that read worker records and sessions.
-Web Apps enforces Search requirements and checks that read Search answers
-or count the worker’s restored cases. Use `count(device-records()) > 0` to
+Both platforms evaluate required conditions and check nonempty starting
+answers when Search opens. An invalid pattern can prevent it from opening.
+Web Apps enforces requirements and checks on submission. Android lets the
+worker submit even when a check fails. Checks can read Search answers and
+count the worker’s restored cases. Use `count(device-records()) > 0` to
 count across types or `count(cases('patient')) > 0` for one type. Either can
 filter its records. A count can compare each case's Text property with its
 named relationship ID, as in
@@ -350,6 +406,37 @@ interprets the period when building a requirement. When Previewing across
 types, use the destination's worker-record setting and test with matching
 and nonmatching records. Keep project-space search matching and claims for
 a check in the connected project space.
+
+When checking a form with `evaluate_form`, Android treats `searchAnswers`
+as edits. Leave a field out to keep its starting value, even a blank
+answer that counts as one. Supply an empty string to clear a text answer.
+Android lets the worker edit hidden values too. Supply each answer key
+once, in the order the worker edits the fields. If the worker changes
+the same field twice, check that sequence in Preview. Changing a dropdown
+can clear a choice in another field, even if a later edit makes that
+choice available again.
+On Web Apps, Search supplies hidden values automatically. For a form that
+reads only the Search answers, supply the visible answers together.
+
+Keep the exact spelling of each case property you read. When a name
+doesn't fit a hashtag, use `record-property('first.name', 'patient', 'form')`
+for the patient loaded by a form and `property('patient', 'first.name')`
+for a row in a calculated column. A readable name may be unavailable for
+a Case Management preload or write. Use the saved name when addressing an
+existing property with `get_case_property`, `update_case_property`,
+`remove_case_properties` or `rename_case_properties`. Check a populated
+case and one with no value. Changing a read leaves existing HQ data in place.
+
+In `rename_case_properties`, use the saved name for `from`. Choose a
+`to` name Nova accepts for a new property. The rename moves references
+and saved values in Nova. If a question or Search checks all case types,
+review how it uses both names before renaming either one.
+
+Check each place a property appears. A calculation can display
+`first.name` where a Children tab filter or mapping condition cannot use
+it. Some names need Web Apps when the device reads them. After hiding a
+field or changing tiles to rows, check List search and Default order.
+Open each Details tab and check the case and translated labels it shows.
 
 Keep literal index keys on a saved Search order. A plain index key such as
 `status` reads the stored property. The record status reads its open or closed
@@ -363,6 +450,21 @@ read the stored property in that case, or `record-attribute('external_id')`
 to read its external ID. The position follows the worker's restored case
 order. Verify with distinct values and with too few matching cases to reach
 the position.
+
+In a Search check, filters on restored records belong inside
+`device-records(...)` or `cases(...)`. Filters on a property follow
+the property inside `row-value(...)`. A numeric filter selects a
+position starting at 1. Use `count(#search/age) > 0` to check for an
+answer without selecting by position. Inside a property filter,
+`choice-value()` reads the value and `stored-property('ward')` reads the
+ward on the case that holds it. In a Search validation, use the value
+in a condition such as `choice-value() = '17'`. Nova requires a condition
+or a numeric position here and refuses text on its own.
+For a requirement, filter the records before selecting the property or
+select by position. Inside a `linked-record-id(...)` filter,
+`record-attribute('case_type')` and `record-attribute('relationship')`
+read the link's target type and relationship. A nested query reads its
+own records.
 
 Use `edit_search_filter` to order the cases the server returns. In a built-in Search, each `indexed-fallback` term replaces every earlier ordering term. Later terms and the separate order break ties. It sorts by number, date and text in the chosen direction,
 with missing values last. Check the cases a worker receives at the result
@@ -438,9 +540,17 @@ A selected case value keeps its spelling when saved to a numeric property.
 A new Whole number or Decimal answer still has to be numeric. Use `if()` for
 two outcomes or `cond(condition, value, condition, value, fallback)` for several.
 
-In a case operation, a whole-number answer plus `numeric(a Text answer)` can
-save the sum to a Text property. The sum is blank when the Text answer cannot
-be read as a number.
+A case operation can calculate an ordinary Text property from Whole number, Decimal
+and Text answers. For example, `#form/price * numeric(#form/quantity)` saves
+the total. Check a numeric quantity and one the calculation cannot read as
+a number. The second saves a blank. If the update is skipped altogether,
+the earlier value stays in place.
+
+In a case operation, `selected-any(#form/colors, 'red')` checks whether
+the worker chose Red. `#form/colors = 'red'` checks the entire answer,
+so it fails when the worker also chose Blue. An exact comparison keeps
+the order of the choices. Preserve quoted codes such as `'01'` when
+the spelling matters. Compare with a number only for a numeric test.
 
 Use `case-list-lookup-count()` in a form reached through one physical
 Android companion lookup selection. Each route to that form or a shared
@@ -523,7 +633,7 @@ of date. Review or replace it explicitly.
 
 In a standalone Web Apps menu that opens with Search, a calculated column
 can show one submitted Search value on the result's Details screen. Set
-`notOnList: true`, use a literal Text expression for an ordinary case opening,
+`notOnList: true`, use a literal Text expression for the saved alternative,
 and point `searchResultDetail.inputUuid` to a Text, Date, Date range,
 Barcode, single-choice or multiple-choice field. When a worker selects several
 choices, Details shows their submitted values in question order separated by
@@ -532,16 +642,25 @@ connection's request key. Keep the prompt's UUID on the column so its
 Details text follows that prompt when the builder renames it. A hidden Text
 or choice field can show its submitted starting value. A missing value
 contributes empty text. Use `searchResultDetail.text`
-for fixed wording on Search results. Test a submitted value, an empty value,
-and an ordinary opening of the same case.
+for fixed wording. Test a submitted value and an empty value. CommCare can
+also show the fixed wording when the worker opens a local case.
 
 Use `searchResultCalculation.expression` for calculations over completed
-Search results. The column's ordinary `expression` continues to run outside
-Search. Use `search-results('displayed')` for the case on screen,
+Search results. Preserve the column’s `expression` as a saved alternative.
+It takes effect if you remove the Search calculation. Use
+`search-results('displayed')` for the case on screen,
 `search-results('matches')` for the matches, or `search-results('all')` to
 include supporting records. Use `search-result-at('matches', 2)` for the
 second match in the order Search returned. A filter works on each returned
 record before the position is chosen.
+
+In Search results, `date_opened` gives the UTC day. Indexed results in
+Web Apps also give the UTC day for `last_modified`. Android and unindexed
+results in Web Apps keep the modification time. When order matters within
+a day, check two cases changed on the same day and use a second sort key
+to break ties. A form that reads the Search results directly sees the
+same values. When a form or list reads a local case, both values are
+calendar dates.
 
 In Web Apps, the same calculation can combine returned records with submitted
 answers. Refer to prompts as `#search/<name>` or `search('<prompt UUID>')`.
@@ -550,11 +669,28 @@ omitted answer. Keep the column and prompt identities when changing the
 formula. Check different responses, a missing answer, and an ordinary
 opening of the same case.
 
-A brought-in Web Apps list can keep a Short calculated column that shows a
-text property from a row returned by its preceding inline Search. Edit the
-column wording without changing the calculation. Check the same case after
-Search and when opening the ordinary list. An ordinary opening has no Search
-value for that column.
+With **Forms read the search**, Android can read the returned cases.
+It drops the submitted answers even when a column has a sort or a tile.
+If a calculation always reads one, keep the app on Web Apps. A conditional
+read can stop the list when a particular case takes that branch, even on a
+later page. An optimized column can show an error in the cell instead.
+Check both branches, the order and the list filter in Preview. For Android,
+prefer a value on the returned case and confirm it means the same thing
+as the submitted answer.
+
+With a separate Search, Android can show local cases before the worker
+runs Search. CommCare can evaluate the Search calculation there even when
+the column has a saved alternative. Keep the app on Web Apps if that
+column needs Search to run first. This includes a count of returned cases.
+If Android matters, look for an equivalent property on the selected case.
+Check where the worker opens the list, Details and the tile above a form.
+A form that borrows a layout needs the same Search for answers and results.
+
+An imported Results column can show a text property of the case returned
+by the preceding inline Search. To change just the label, keep the
+calculation. Adding a Results calculation replaces that property lookup.
+Check the value after Search and on each route the worker uses to open
+the list.
 
 Use the address picker’s `default` expression for its starting calculation.
 An automatic Web Apps Search can use that value as the screen opens. The
@@ -582,6 +718,23 @@ link’s `target` to `{"kind":"worker-record"}` and `targetType` to
 `commcare-user` for a new link. Preserve the saved label of a connection
 brought in from HQ. Preview resolves the worker record from the form’s
 opening. When none was available then, the connection is empty.
+
+Before editing a saved connection, check `get_case_operations` for
+`nativeIndex` in the read-only facts. Omit those facts from the update.
+With `lookup`, a case ID that finds no matching case of that type at
+form opening removes the connection on submission. Explain that effect
+before changing the calculation. Test a match and a miss. To retain an
+existing removal with a blank type in `update_case_operation`, keep the
+same identifier, `"targetType": ""` and `"target": null`. Supply a case
+type for any new connection or removal.
+
+Try a shared form from each menu that opens it. Check the selected case
+ID, its type and its connections after submission. An ordinary answer
+goes to the selected case. A saved connection, a close that includes an
+update or an external ID check can also set the type from the original
+form. Keep worker records separate from changes of case type. If the form checks
+that a linked record has the required type, a missing match can stop
+submission.
 
 When a create derives its case type from a worker’s answers, send
 `typeExpression` in place of `caseType`. Read the existing operation with
@@ -616,12 +769,27 @@ after creation. Add `renameCondition` when only the rename depends on an
 answer. Other values in the same case change still save when the rename
 doesn't run.
 
-Use a `date_opened` write with a calendar date to correct when a record
-was opened. Preserve an existing timestamp calculation on an HQ form if
-the builder is editing something else. HQ can keep its full instant while
-the device’s case database expects a day. In a form brought in with both a
-rename and a separate `name` write, keep both. The worker first sees the
-device’s case name, and the next restore uses the name that HQ saved.
+To correct when a record was opened, save a calendar date to `date_opened`.
+Nova uses Save to Case for this write. If another answer needs **Save only
+if changed**, put the opening date in a separate change to the same record.
+
+Keep an existing opening timestamp calculation when editing another part
+of a form. A Hidden Value can supply just the day or the full timestamp.
+When HQ accepts the full timestamp, the worker may still be unable to open
+the updated case until the next sync. Check both before and after sync.
+
+If several forms set `date_opened`, check each one separately. Preserve
+the original question in each calculation. A whole year such as `2024`
+can reach HQ as January 1 while the worker cannot open the updated case.
+For a new date, use a complete calendar day.
+
+For a lookup, check the column type even when a Hidden Value supplies the
+answer. A Text column can contain values that look like dates. Once the
+opening day reads a Date column, later edits must still supply a date.
+
+In a form brought in with both a rename and a separate `name` write, keep
+both. The worker first sees the device’s case name, and the next restore
+uses the name that HQ saved.
 
 Use `ownerAfterCreate` to assign a later owner in the same create. Omit its
 `condition` for an unconditional assignment. When the condition is false,
@@ -818,6 +986,12 @@ in the submission while a separate case property receives only the date.
 
 Keep `device-datetime-default()` when editing a brought-in starting value
 that uses it. This preserves the original clock cast when the form opens.
+When HQ loads a saved timestamp directly into a Date and time Hidden Value,
+the clock adjusts to the worker’s time zone but the supplied day stays
+the same, even across midnight. A Text preload keeps the original spelling.
+A starting calculation can already have adjusted the day. Check both sides
+of midnight before replacing a preload with a calculation.
+
 If a date-and-time Hidden Value calculates a clock in one branch and text in
 another, check both outcomes in Case Management. A direct native save can
 store the clock's day in one branch and the exact text in the other.
@@ -843,10 +1017,51 @@ With **Save only if changed**, a direct Number answer to a Text case
 property compares numerically with the stored text. Entering `7` leaves a
 stored `007` as written. A genuinely changed answer is saved as text.
 
+In Basic Case Management the same rule applies when a follow-up or close
+form saves a Whole Number or Decimal answer directly to the selected case’s
+name, external ID or location ID. Keep the question itself as the source.
+With **Save only if changed**, `7.0` keeps `007` and `7.25` replaces it.
+The comparison happens before rounding for storage. A nonblank owner
+update can still run when the digits match. Verify the worker or group
+ID and who sees the case after a sync.
+
+A Basic registration can save an answer as the new case’s external ID.
+Check the case name separately. When a registration saves checkbox
+choices and a follow-up saves Text to the same ID, check both forms.
+The choices keep their codes in order, so `007 008` and `008 007`
+differ. Use Text for a typed code that needs leading zeroes. A direct
+Date and time answer as a location ID still stops the import.
+
 Read the resolved navigation returned by form tools. After a submission,
 Previous resumes the preceding task or record selection. That can be the same
 form's record picker or a menu for the retained records. Ordinary Back follows
 visited screens. Check the actual next task after submitting.
+
+Web Apps can return to an empty list after a form passes a case the list
+doesn't offer, including a case the form just closed. A fresh request can
+show other cases. In an app test that offers `page` without `select` on that
+list, use `{kind: "page", offset: 0}` to request it. Check which case the next
+form actually updates. When the case comes before the form choice, the
+worker picks a form after selecting the replacement. If the form was
+already chosen, the worker continues in it. Android can keep the case
+the link supplied, even if a survey chose it through Search or a
+follow-up passed a different case from the one it just updated.
+
+When Android opens one linked form and leaves another waiting, submit
+the first form and check the next form's case too. Each link can carry
+its own choices. Try backing out of a registration and opening it again
+from the menu. The new registration drops the waiting form.
+
+Web Apps opens the first applicable destination. An explicit assignment
+of a single case checks that the device holds that case with the required
+type. An automatic match adds no such check. If no destination with a
+condition or case check applies, the app checks **Otherwise** before any
+destination set to run every time. **Otherwise** can have its own case check.
+
+An App Test can use the worker and table values that selected the link at
+submission. Android Preview checks the list again if the saved case ID
+alone cannot confirm which form received an automatic link. To check a
+conditional link, try both outcomes and verify which record changed.
 
 Refine the app privately, using focused operations rather than nested creation.
 Save complete progress with `save_work`: pass `work_id`, a unique `request_id`,
@@ -903,6 +1118,13 @@ main type for workers to open. Keep the saved choice when editing Search.
 Use `setCaseSearchAdvanced.resultRecordTypes: "primary-only"` when the builder
 wants that behavior, or `null` to request the menu's usual choices. Check the
 project-space compatibility result before publishing an app with this setup.
+
+Check a form’s opening choices on each platform it runs on. Android can
+keep a record supplied by a standalone Search or another form even when
+that record is outside the local list. Web Apps checks the list again and
+can ask the worker to choose another record. When a menu opens on Results,
+try both the initial list and a Search the worker submits. A starting value
+can affect a saved filter even when the prompt itself is omitted.
 
 For a Search question with a date range, use `default: {from, to}` with inclusive ISO calendar dates when the dates should stay fixed. Use a text calculation when the worker supplies the dates. `get_module` returns that distinction. In a form check, pass both `name:from` and `name:to` when changing the range.
 If another field already uses the exact name of a bound, use `=from:name`
@@ -1020,7 +1242,8 @@ form. A question asking the worker to choose a point records a separate answer.
 A test session can supply `locationFix` with latitude, longitude, altitude
 and accuracy, or leave it out to exercise a phone without a fix. Check the
 submission’s `submissionLocation` alongside any point answer.
-
+The same fix supplies `here()` in Android Search results and Details.
+Check the order by distance with two cases at different locations.
 
 When the project space supplies a menu's search, use `configure_project_search`
 to name it or reuse its UUID. Preserve existing named values and their order,
@@ -1045,6 +1268,15 @@ to Search first or Results first. Use `null` when the builder wants to turn
 it off. A saved Search button condition still belongs to the ordinary case
 list. Opening the form and choosing **Search again** follow the inline Search
 workflow while the forms read Search.
+
+In a Web Apps test, check the available actions for `clearSearch`. It clears
+hidden and blank starting answers too. If a rule stops the first Search,
+try clearing the answers and check the next result. Reopening the menu
+from Home starts a fresh Search with the configured starting answers.
+When Results replaces the fields, the next `search` action opens **Search
+again** with the starting answers. If those fields have a starting answer
+to clear, `clearSearch` opens **Search again** and clears it. When the
+fields stay beside Results, both actions use the answers on screen.
 
 Read the table definition before editing records that use row details or
 repeated values. Keep the returned column and detail IDs, types, exact text

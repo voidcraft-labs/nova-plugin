@@ -165,6 +165,12 @@ routes, detail tab wording, companion lookup counts, and named Android
 installations. It requires the paired Nova server release. Publish this plugin
 after that server is live and verified.
 
+Version 2.9 covers saved case calculations, case lists, Search, and the
+worker details a lookup can share with an Android companion app. The upload
+command passes the notice from the compatibility check after the user
+reviews the change and agrees. Publish this version once the paired Nova
+server changes are live and verified.
+
 A saved app is distinct from a tested workflow or a deployment to CommCare HQ.
 Publishing checks the selected target with `check_project_space_compatibility`;
 automations return setup guidance for the remaining work in HQ. Project data,

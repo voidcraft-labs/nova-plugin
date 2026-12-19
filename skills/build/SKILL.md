@@ -85,6 +85,10 @@ checkpoint. `read_app_test` is a shared read and takes no request ID.
 Use the app's saved Preview identities
 and fictional records or place assignments within the isolated test session.
 Observe selection, record details, answers, submission effects and the next task.
+For a menu that lists another menu's forms, check the route as well as the
+form ID. If the same form is visible twice on one screen, the `form` action
+cannot distinguish the two routes. Report the untested choice and use
+Preview to check the menu and list the worker reaches.
 Selecting a record opens its Details where the list's step shows them; a parent
 case a basic menu asks for goes on at once. From Details, follow the offered
 `routeContinue` action. `routeBack` revisits the prior screen. Choose a
@@ -132,9 +136,11 @@ Search defaults to ordering by label. A starting value can depend on a
 worker or session value available before record selection. A visible text
 field can use a greater-than comparison between the worker name and fixed
 text. Both platforms interpret the operands as numbers. A check can read
-the worker's Search answers too. Web Apps enforces those checks and can
-collapse Search headings. Android shows the ordered fields without
-headings and runs Search without those checks. Test the intended platform,
+the worker's Search answers too. Both platforms evaluate required conditions
+and check nonempty starting answers when Search opens. An invalid pattern
+can prevent it from opening. Web Apps enforces the checks on submission
+and can collapse headings. Android shows the fields without headings and
+lets the worker submit even if a check fails. Test the intended platform,
 and use the connected project space to check its own Search and claims.
 
 
@@ -224,3 +230,13 @@ form. A question asking the worker to choose a point records a separate answer.
 A test session can supply `locationFix` with latitude, longitude, altitude
 and accuracy, or leave it out to exercise a phone without a fix. Check the
 submission’s `submissionLocation` alongside any point answer.
+The same fix supplies `here()` in Android Search results and Details.
+
+For Android, calculate Search columns from the cases returned by Search.
+Reading a submitted prompt can stop the list, including when only some
+rows take that branch. Check both branches. When Search is separate from
+the list, Android can evaluate the Search calculation on local cases
+before Search runs. A saved alternative cannot supply the missing answers
+or results. Keep a column that depends on a separate Search on Web Apps.
+For Android, use a property on the selected case when it means the same
+thing. Check how the worker reaches the list and Details.

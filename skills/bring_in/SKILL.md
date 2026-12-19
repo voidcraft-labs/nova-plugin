@@ -275,3 +275,7 @@ A refusal comes back with `error_type` and `message`:
   Where its `refusal` is `publish_in_flight`, a publish to that HQ app is
   still finishing: no app was created and the review stands, so offer to send
   the same call again in a few minutes.
+  For `table_opening_day`, taking the table from HQ would change a date
+  column to text and break a case opening date in this Project. Keep the
+  review open. If the Project table is an option, ask the user before
+  choosing it. They can also change where the affected app gets the date.

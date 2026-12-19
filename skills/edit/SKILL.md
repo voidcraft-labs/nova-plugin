@@ -117,8 +117,14 @@ on another. When changing a heading, keep each result as it was returned,
 including quotes around text codes such as '02'. In a calculated column,
 `concat` can add a label to the selected result and `string` can display
 its text. For example, `concat('Visit ', if((#case/case_name = 'Ada'), 2, 'pending'))`
-preserves the number and the wording for later edits. Arithmetic still
-needs numeric values. Check the displayed values and their order separately.
+preserves the number and the wording for later edits. Adding 1 to the
+result of the `if` gives 3 or `NaN`. To keep “pending” visible, add 1
+inside the numeric branch. Check the displayed values and their order separately.
+
+On a case list without Search, `count(*)` counts the entries loaded for
+the current case, including system values and blanks. Reading a missing
+property can add a blank entry, so field order can affect the count.
+To count linked cases, use `count(children('CaseType'))`.
 
 A standalone numeric filter on the worker’s
 restored cases chooses a position before sorting. With an assigned-case
@@ -240,6 +246,14 @@ Check both paths when a blank can change which cases workers find.
 Keep the complete condition and its message when editing a check brought
 in from CommCare HQ, including any rule about quotation marks.
 
+Search checks and required conditions can use `count(table-rows('Districts')) > 0`
+or compare joined answers such as `join(' ', #search/village, #search/district)`.
+Use `count(search-answers())` to count answers on the current Search. Keep
+any saved names such as `'legacy'` or `'legacy-all'` and references to
+an earlier menu such as `search-answers('earlier', 'Households')`.
+If a disabled rule reads `search-answers('unavailable', 'inline')`,
+choose an available source before enabling it.
+
 Address search on Web Apps needs advanced case search and the Geocoder plan
 feature. Preserve `allowBlank` on an address picker when it is already set.
 In Web Apps, ticking it leaves the receiving answers as they were. A receiving
@@ -274,7 +288,9 @@ For calculated Search choices, keep `options.kind: "query"` and the
 editor's `tableId`. Use the returned device expressions for `rows`,
 `rowLabel`, `rowValue`, and `rowSort` when replacing the field through
 `update_search_input`. The choice rows may read another available source,
-including a lookup table or the Search answers. A filter on a selected
+including a lookup table, Search answers, open cases on the device or
+the worker’s case-sharing groups. When the field needs groups, a worker
+with none can’t open Search. Check that path in Preview. A filter on a selected
 lookup value can read a sibling column in the same row. A fixture read only
 by the label, value, or sort needs another expression in the same Search
 entry to load it. Starting values and hidden answers can read restored
@@ -345,7 +361,8 @@ bound has no fractional part.
 
 In a Search filter, `matches-pattern` can test a worker value to choose
 which condition the device sends to HQ. A pattern matches anywhere in
-the value. Use `^` for a prefix. Keep this test on the device. HQ cannot
+the value. Use `^` for a prefix. An empty pattern matches any text.
+Keep this test on the device. HQ cannot
 run a pattern against each candidate case. Use an App Test or Preview
 to check the returned cases with a value that matches and one that
 doesn’t. If the chosen branch needs a missing worker detail, report
@@ -530,6 +547,10 @@ from the assigned-list filter when the app uses different rules for them.
 
 To copy a value from a restored record identified by a Text answer, use
 `row-value(device-records(record-id() = #form/source_id), stored-property('score'))`.
+When a form reads across several case types, keep the exact property name
+from the returned formula. Choosing a type from one example can exclude
+other records.
+
 When an Android app brings in a Unicode case property name, keep the exact
 key when editing its write or any reads. Web Apps cannot open a generated
 form that writes a Unicode property name. HQ's Data Dictionary can list
@@ -549,8 +570,11 @@ the earlier value stays in place.
 In a case operation, `selected-any(#form/colors, 'red')` checks whether
 the worker chose Red. `#form/colors = 'red'` checks the entire answer,
 so it fails when the worker also chose Blue. An exact comparison keeps
-the order of the choices. Preserve quoted codes such as `'01'` when
-the spelling matters. Compare with a number only for a numeric test.
+the order of the choices. Keep each comparison and its quotes in an
+imported Save to Case formula. A Whole number answer of 1 matches both
+`'1'` and `'01'`. A Text answer of 01 matches the number 1 but differs
+from the text `'1'`. Test a second choice too. The single code 01 matches
+the number 1 and the combined answer `01 2` does not.
 
 Use `case-list-lookup-count()` in a form reached through one physical
 Android companion lookup selection. Each route to that form or a shared
@@ -647,7 +671,9 @@ also show the fixed wording when the worker opens a local case.
 
 Use `searchResultCalculation.expression` for calculations over completed
 Search results. Preserve the column’s `expression` as a saved alternative.
-It takes effect if you remove the Search calculation. Use
+It takes effect if you remove the Search calculation. A sort on this column
+uses the Search result calculation. Keep the sort when changing a heading
+and check the order on every route into the list. Use
 `search-results('displayed')` for the case on screen,
 `search-results('matches')` for the matches, or `search-results('all')` to
 include supporting records. Use `search-result-at('matches', 2)` for the
@@ -686,9 +712,10 @@ If Android matters, look for an equivalent property on the selected case.
 Check where the worker opens the list, Details and the tile above a form.
 A form that borrows a layout needs the same Search for answers and results.
 
-An imported Results column can show a text property of the case returned
-by the preceding inline Search. To change just the label, keep the
-calculation. Adding a Results calculation replaces that property lookup.
+An imported Results column can show a property of the case returned by
+the preceding inline Search. Even a numeric property can keep the spelling
+returned by Search. To change just the label, keep the calculation.
+Adding a Results calculation replaces that property lookup.
 Check the value after Search and on each route the worker uses to open
 the list.
 
@@ -721,12 +748,19 @@ opening. When none was available then, the connection is empty.
 
 Before editing a saved connection, check `get_case_operations` for
 `nativeIndex` in the read-only facts. Omit those facts from the update.
-With `lookup`, a case ID that finds no matching case of that type at
-form opening removes the connection on submission. Explain that effect
-before changing the calculation. Test a match and a miss. To retain an
-existing removal with a blank type in `update_case_operation`, keep the
-same identifier, `"targetType": ""` and `"target": null`. Supply a case
-type for any new connection or removal.
+The saved label `targetType` can differ from the type a lookup checks.
+With `nativeIndex: "lookup"`, the lookup checks the saved type. When
+`nativeIndex.lookupType` is present, the lookup checks that type. If the
+ID finds no match at form opening, submission removes the connection.
+Explain that effect before changing the calculation. Test a match and a miss.
+To retain a blank label in `update_case_operation`, keep `"targetType": ""`
+with the same identifier and target, including `null` for an existing
+removal. Supply a type for any new connection or removal.
+
+Create a case before updating or closing it, even when the form already
+knows its ID. Check any Save to Case update that can send a blank owner.
+The device clears the local owner and HQ assigns the case to the worker
+who submitted the form. Skipping that update leaves the owner unchanged.
 
 Try a shared form from each menu that opens it. Check the selected case
 ID, its type and its connections after submission. An ordinary answer

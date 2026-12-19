@@ -130,8 +130,12 @@ contains spaces or punctuation outside the reference syntax, use
 the actual route, including any other menu that lists the same form. On a
 route that never ran the parent Search, its answer is blank.
 
-Search choices come from a Project table. Read `get_lookup_tables` before
-creating or reusing one, and use the actual column or detail selectors.
+For lookup-backed Search choices, read `get_lookup_tables` before creating
+or reusing a Project table, and use its actual column or detail selectors.
+An imported Search can keep an editor table while drawing choices from
+open cases on the device or the worker’s case-sharing groups. Preserve
+both sources. If the field needs groups, try a worker with none too.
+
 Search defaults to ordering by label. A starting value can depend on a
 worker or session value available before record selection. A visible text
 field can use a greater-than comparison between the worker name and fixed

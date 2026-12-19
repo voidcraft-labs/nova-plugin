@@ -649,6 +649,12 @@ include supporting records. Use `search-result-at('matches', 2)` for the
 second match in the order Search returned. A filter works on each returned
 record before the position is chosen.
 
+In Search results, `date_opened` gives the UTC day. Indexed results in
+Web Apps also give the UTC day for `last_modified`. Android and unindexed
+results in Web Apps keep the modification time. When order matters within
+a day, check two cases changed on the same day and use a second sort key
+to break ties. Forms and lists of local cases read both as calendar dates.
+
 In Web Apps, the same calculation can combine returned records with submitted
 answers. Refer to prompts as `#search/<name>` or `search('<prompt UUID>')`.
 Use `string(...)` for the submitted text and `count(...)` to distinguish an

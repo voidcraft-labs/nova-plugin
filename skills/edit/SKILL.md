@@ -251,6 +251,9 @@ or compare joined answers such as `join(' ', #search/village, #search/district)`
 Use `count(search-answers())` to count answers on the current Search. Keep
 any saved names such as `'legacy'` or `'legacy-all'` and references to
 an earlier menu such as `search-answers('earlier', 'Households')`.
+Web Apps keeps earlier answers. Android keeps only the results. When a
+child Search needs those answers to open or submit, use Web Apps or offer
+a check on a property of the selected case for Android.
 If a disabled rule reads `search-answers('unavailable', 'inline')`,
 choose an available source before enabling it.
 

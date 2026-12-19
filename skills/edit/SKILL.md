@@ -114,8 +114,13 @@ Use the session language read when you need the device’s language code.
 
 A calculated column can show a date on one row and text such as “Pending”
 on another. When changing a heading, keep each result as it was returned,
-including quotes around text codes such as '02'. Check the displayed values
-and their order separately. A standalone numeric filter on the worker’s
+including quotes around text codes such as '02'. In a calculated column,
+`concat` can add a label to the selected result and `string` can display
+its text. For example, `concat('Visit ', if((#case/case_name = 'Ada'), 2, 'pending'))`
+preserves the number and the wording for later edits. Arithmetic still
+needs numeric values. Check the displayed values and their order separately.
+
+A standalone numeric filter on the worker’s
 restored cases chooses a position before sorting. With an assigned-case
 exclusion in the same expression, the number acts as a condition.
 
